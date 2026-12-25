@@ -3,10 +3,10 @@
   "candidate": {
     "directory": "bohrium/experiment_plan_skill_v2",
     "archive": "bohrium/experiment_plan_v2_dev/final-candidate-v2.1.2.zip",
-    "archive_sha256": "152524e2e8553bdb67a0149b59389ed49907f1b2e0c819d8eecf7264d0088d2f",
-    "archive_bytes": 73797,
-    "text_files": 15,
-    "uncompressed_bytes": 247898,
+    "archive_sha256": "64c40ef36df8695c91408b060e547f6114916daddf9ff01d44d9716de087f1e4",
+    "archive_bytes": 74017,
+    "text_files": 16,
+    "uncompressed_bytes": 247965,
     "largest_file_bytes": 111269,
     "plan_workbench_version": "2.1.2",
     "timing_workbench_version": "2.1.0"
@@ -25,6 +25,7 @@
   },
   "dry_run": {
     "status": "dry_run",
+    "scope": "v2.1.2 before GITHUB_URL.txt was appended; subsequent change is text-only and archive integrity was rechecked",
     "attempt_created": false,
     "bundle_sha256": "736ae4970ce6a87216669ae19cf2cc4737fc049bc8607054b19f5b65fc61b680",
     "bundle_bytes": 624855
@@ -41,6 +42,12 @@
     "authorized": false,
     "required_exact_user_phrase": "现在提交"
   },
-  "github_url_supplied": false,
+  "github_url_supplied": true,
+  "github_repository": {
+    "url": "https://github.com/jjia0090-hub/source-grounded-experiment-planner",
+    "commit": "cb05b2d1db0e3c9ffcfd73969ae7fce6cf0b0f25",
+    "anonymous_git_access_verified": true,
+    "anonymous_raw_skill_sha256_matches": true
+  },
   "scope": "Development evidence only; no official score prediction, scientific approval, actual reservation, or measured experimental outcome."
 }

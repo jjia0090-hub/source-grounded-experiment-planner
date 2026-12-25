@@ -4,11 +4,12 @@
 
 - Candidate directory: `bohrium/experiment_plan_skill_v2/`
 - Candidate archive: `bohrium/experiment_plan_v2_dev/final-candidate-v2.1.2.zip`
-- Archive SHA-256: `152524e2e8553bdb67a0149b59389ed49907f1b2e0c819d8eecf7264d0088d2f`
-- Archive size: 73,797 bytes
-- Contents: 15 UTF-8 text files, 247,898 uncompressed bytes; largest file 111,269 bytes
+- Archive SHA-256: `64c40ef36df8695c91408b060e547f6114916daddf9ff01d44d9716de087f1e4`
+- Archive size: 74,017 bytes
+- Contents: 16 UTF-8 text files, 247,965 uncompressed bytes; largest file 111,269 bytes
+- Public repository: `https://github.com/jjia0090-hub/source-grounded-experiment-planner` (commit `cb05b2d1db0e3c9ffcfd73969ae7fce6cf0b0f25`)
 - Helper versions: `plan_workbench.py` 2.1.2; `timing_workbench.py` 2.1.0
-- No symlinks, caches, secret-pattern matches, broken relative links, binary documents, official answers, or `GITHUB_URL.txt`
+- No symlinks, caches, secret-pattern matches, broken relative links, binary documents, or official answers; `GITHUB_URL.txt` contains the anonymously verified public repository URL
 
 The candidate was not formally submitted. The earlier `现在提交` authorization was consumed by attempt 180684; no second authorization has been given.
 
@@ -75,9 +76,10 @@ The second-generation review contains **50 deduplicated targeted sources**:
 
 - Archive integrity: `unzip -t` passed.
 - CLI trajectory validation: 13/13 events usable.
-- CLI dry-run: passed; no attempt created and no upload performed.
+- CLI dry-run: passed before the text-only `GITHUB_URL.txt` addition; no attempt was created and no upload was performed.
 - Dry-run ARM bundle SHA-256: `736ae4970ce6a87216669ae19cf2cc4737fc049bc8607054b19f5b65fc61b680`
 - Dry-run ARM bundle size: 624,855 bytes
+- After adding the public URL, the candidate archive was rebuilt and `unzip -t` passed again. A further CLI dry-run was unavailable after the runtime removed the CLI; no new dry-run result is claimed.
 
 ## Remaining limits
 
@@ -86,4 +88,4 @@ The second-generation review contains **50 deduplicated targeted sources**:
 - No helper proves causal adequacy, scientific validity, source entailment, actual equipment capability, safety/ethics approval, real reservations or schedule optimality.
 - Generic init is a recovery scaffold, not necessarily a schema-valid result until real values replace non-nullable placeholders.
 - Deltas are not universally smaller; historical future-value text still requires case-scoped review beyond lexical version-ID checks.
-- No public GitHub URL was supplied, so no repository bonus file was fabricated.
+- The public GitHub repository was created with user device authorization; anonymous Git and raw-file access were verified. Repository bonus eligibility remains subject to the official evaluator.
