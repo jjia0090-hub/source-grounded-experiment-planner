@@ -1,0 +1,581 @@
+{
+  "plan_id": "P01",
+  "case_id": "skill-improvement-180684",
+  "subquestion_ids": ["SQ02", "SQ03"],
+  "diagnostic_ids": ["D02", "D03"],
+  "status": "completed_with_access_limits",
+  "research_date_utc": "2026-12-24",
+  "source_count": 12,
+  "deduplicated_source_count": 12,
+  "scope": "Deadline-aware, resource-constrained scheduling and per-unit/batch start-stop-read timing witnesses for experiment plans. The Skill was not modified.",
+  "inputs_read": [
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/research/result.json",
+      "locators": ["SQ02", "SQ03", "search_plan[P01]"],
+      "operative_requirements": [
+        "Check per-item completion rather than booking start.",
+        "Make start/stop/read dependencies and full makespan explicit.",
+        "Retrieve 12 deduplicated eligible sources with deadline, batch and timing evidence."
+      ]
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/diagnostics/ten_round_diagnosis.md",
+      "locators": ["D02", "D03", "implementation priority paragraph"],
+      "operative_requirements": [
+        "Generate an earliest-deadline-oriented per-item or constrained-batch timing proof.",
+        "Declare only conditional feasibility when throughput is unknown.",
+        "Serialize well/batch start, stop, addition/termination effort and read dependencies.",
+        "Avoid mandatory networking, heavy solvers and undeclared dependencies within the 900 s/64 request budget."
+      ]
+    }
+  ],
+  "access_statement": "All quotations below were actually returned by paper_search abstracts or web_search excerpts. No source is represented as full-text read. web_fetch failed for all four attempted pages and a direct curl attempt timed out; exact failures are in P01_run_record.jsonl. Search excerpts are evidence of only the quoted text, not of uninspected surrounding context.",
+  "source_registry": [
+    {
+      "source_id": "P01-S01",
+      "subquestion_ids": ["SQ02"],
+      "source_type": "original_scheduling_paper",
+      "title": "Multiproject Scheduling with Limited Resources: A Zero-One Programming Approach",
+      "authors": ["A. Alan B. Pritsker", "Lawrence J. Waiters", "Philip M. Wolfe"],
+      "year": 1969,
+      "venue": "Management Science 16(1), 93-108",
+      "doi": "10.1287/mnsc.16.1.93",
+      "original_url": "https://pubsonline.informs.org/doi/10.1287/mnsc.16.1.93",
+      "citation_url": "https://doi.org/10.1287/mnsc.16.1.93",
+      "dedup_key": "doi:10.1287/mnsc.16.1.93",
+      "access_scope": "paper_search metadata and abstract; publisher full text not read",
+      "retrieved_via": "paper_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S01-Q1",
+          "locator": "paper_search result 1, abstract, sentence 2",
+          "quote": "It can accommodate a wide range of real-world situations including multiple resource constraints, due dates, job splitting, resource, substitutability, and concurrency and nonconcurrency of job performance requirements."
+        },
+        {
+          "quote_id": "P01-S01-Q2",
+          "locator": "paper_search result 1, abstract, sentence 3",
+          "quote": "Three possible objective functions are discussed; minimizing total throughput time for all projects: minimizing the time by which all projects are completed (i.e., minimizing makespan); and minimizing total lateness or lateness penalty for all projects."
+        }
+      ],
+      "transferable_implementation_rule": "Represent resources and due dates jointly; expose completion, makespan and lateness as distinct computed quantities rather than treating an early booking start as success.",
+      "limitations": "The abstract does not supply the formulation's equations or an implementable earliest-deadline-first proof. The retrieved index and RAND record conflict on two author name forms; see conflicts_gaps."
+    },
+    {
+      "source_id": "P01-S02",
+      "subquestion_ids": ["SQ02"],
+      "source_type": "original_scheduling_paper",
+      "title": "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment",
+      "authors": ["C. L. Liu", "James W. Layland"],
+      "year": 1973,
+      "venue": "Journal of the ACM",
+      "doi": "10.1145/321738.321743",
+      "original_url": "https://dl.acm.org/doi/10.1145/321738.321743",
+      "citation_url": "https://doi.org/10.1145/321738.321743",
+      "dedup_key": "doi:10.1145/321738.321743",
+      "access_scope": "paper_search metadata and abstract; ACM full text not read",
+      "retrieved_via": "paper_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S02-Q1",
+          "locator": "paper_search result 1, abstract, sentence 3",
+          "quote": "It is also shown that full processor utilization can be achieved by dynamically assigning priorities on the basis of their current deadlines."
+        }
+      ],
+      "transferable_implementation_rule": "Deadline-aware dynamic priority is an admissible scheduling principle; use earliest remaining deadline as a deterministic priority/seed, then independently verify every resource and dependency constraint.",
+      "limitations": "The paper concerns hard-real-time multiprogram scheduling on a single processor. Its utilization result is not a feasibility guarantee for nonpreemptive, multi-resource laboratory RCPSP instances, and the abstract alone does not establish EDD optimality for the Skill's problem."
+    },
+    {
+      "source_id": "P01-S03",
+      "subquestion_ids": ["SQ02"],
+      "source_type": "original_scheduling_paper",
+      "title": "A branch-and-bound algorithm for the resource-constrained project scheduling problem",
+      "authors": ["U. Dorndorf", "E. Pesch", "T. Phan-Huy"],
+      "year": 2000,
+      "venue": "Mathematical Methods of Operations Research 52, 413-439",
+      "doi": "10.1007/s001860000091",
+      "original_url": "https://link.springer.com/article/10.1007/s001860000091",
+      "citation_url": "https://doi.org/10.1007/s001860000091",
+      "dedup_key": "doi:10.1007/s001860000091",
+      "access_scope": "paper_search metadata and abstract; Springer full text not read",
+      "retrieved_via": "paper_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S03-Q1",
+          "locator": "paper_search result 2, abstract, sentences 1-2",
+          "quote": "We describe a time-oriented branch-and-bound algorithm for the resource-constrained project scheduling problem which explores the set of active schedules by enumerating possible activity start times. The algorithm uses constraint-propagation techniques that exploit the temporal and resource constraints of the problem in order to reduce the search space."
+        }
+      ],
+      "transferable_implementation_rule": "Search over activity start times while propagating both temporal and resource constraints; pruning or prioritization must never substitute for checking both constraint classes in the final witness.",
+      "limitations": "No algorithm details, complexity bound or deadline-specific rule were retrieved beyond the abstract. An exact branch-and-bound implementation is not recommended inside the Skill's runtime budget."
+    },
+    {
+      "source_id": "P01-S04",
+      "subquestion_ids": ["SQ02"],
+      "source_type": "official_solver_documentation",
+      "title": "CP-SAT Solver",
+      "authors": ["Google OR-Tools"],
+      "year": 2026,
+      "date_basis": "web_search displayed page date 2026-11-21",
+      "venue": "OR-Tools official documentation",
+      "doi": null,
+      "original_url": "https://developers.google.com/optimization/cp/cp_solver",
+      "citation_url": "https://developers.google.com/optimization/cp/cp_solver",
+      "dedup_key": "url:https://developers.google.com/optimization/cp/cp_solver",
+      "access_scope": "official-page web_search excerpts only; page full text not read",
+      "retrieved_via": "web_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S04-Q1",
+          "locator": "official search result, CP-SAT solver status excerpt",
+          "quote": "The solver returns statuses like OPTIMAL, FEASIBLE, INFEASIBLE, MODEL_INVALID, or UNKNOWN to indicate the solution state."
+        },
+        {
+          "quote_id": "P01-S04-Q2",
+          "locator": "official search result, solver-status table excerpt, FEASIBLE row",
+          "quote": "FEASIBLE, A feasible solution was found, but we don't know if it's optimal."
+        }
+      ],
+      "transferable_implementation_rule": "Preserve the raw solver status. Emit a witness for a returned solution, but do not label FEASIBLE optimal or UNKNOWN feasible/infeasible; reserve infeasible for a solver/model result that actually establishes it.",
+      "limitations": "Only status excerpts were retrieved. No solver version-specific API, timeout behavior or optimality-gap details were inspected. CP-SAT must be optional if it is not already installed."
+    },
+    {
+      "source_id": "P01-S05",
+      "subquestion_ids": ["SQ02", "SQ03"],
+      "source_type": "official_solver_documentation",
+      "title": "The Job Shop Problem",
+      "authors": ["Google OR-Tools"],
+      "year": 2024,
+      "date_basis": "web_search displayed page date 2024-08-28",
+      "venue": "OR-Tools official documentation",
+      "doi": null,
+      "original_url": "https://developers.google.com/optimization/scheduling/job_shop",
+      "citation_url": "https://developers.google.com/optimization/scheduling/job_shop",
+      "dedup_key": "url:https://developers.google.com/optimization/scheduling/job_shop",
+      "access_scope": "official-page web_search excerpts only; page full text and code not read",
+      "retrieved_via": "web_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S05-Q1",
+          "locator": "official search result, objective-definition excerpt; retrieved excerpt ends after the word 'end'",
+          "quote": "The objective of the job shop problem is to minimize the makespan: the length of time from the earliest start time of the jobs to the latest end"
+        }
+      ],
+      "transferable_implementation_rule": "Compute and report makespan over all required operations, from the earliest start through the latest end; include final stops and reads instead of stopping at the nominal reaction booking.",
+      "limitations": "The excerpt is truncated and does not define the complete job-shop model. It supports the makespan boundary, not a claim that minimizing makespan guarantees every deadline."
+    },
+    {
+      "source_id": "P01-S06",
+      "subquestion_ids": ["SQ02", "SQ03"],
+      "source_type": "official_solver_documentation",
+      "title": "Functions",
+      "authors": ["IBM"],
+      "year": null,
+      "date_basis": "No publication/update year was exposed in the retrieved excerpt; documentation version 22.1.0 is verified.",
+      "venue": "IBM ILOG CPLEX Optimization Studio 22.1.0, CP Optimizer CPO functions",
+      "doi": null,
+      "original_url": "https://www.ibm.com/docs/en/icos/22.1.0?topic=manual-functions",
+      "citation_url": "https://www.ibm.com/docs/en/icos/22.1.0?topic=manual-functions",
+      "dedup_key": "url:https://www.ibm.com/docs/en/icos/22.1.0?topic=manual-functions",
+      "access_scope": "official-page web_search excerpts only; page full text not read",
+      "retrieved_via": "web_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S06-Q1",
+          "locator": "official Functions search excerpt, endBeforeStart entry",
+          "quote": "endBeforeStart. Constrains minimum delay between the end of one interval variable and start of another one."
+        },
+        {
+          "quote_id": "P01-S06-Q2",
+          "locator": "official Functions search excerpt, noOverlap entry; excerpt ends after 'overlap'",
+          "quote": "noOverlap. Constrains a set of interval variables not to overlap"
+        }
+      ],
+      "transferable_implementation_rule": "Model each operation as an interval, encode predecessor/transfer delays with end-to-start constraints, and enforce non-overlap for unit-capacity instruments. Reimplement equivalent checks in the verifier even when no solver is used.",
+      "limitations": "The excerpts do not define optional intervals, cumulative capacity, setup times or solver statuses. noOverlap alone is insufficient for instruments with capacity greater than one."
+    },
+    {
+      "source_id": "P01-S07",
+      "subquestion_ids": ["SQ03"],
+      "source_type": "official_metrology_guide",
+      "title": "Stopwatch and Timer Calibrations (2009 edition)",
+      "authors": ["Jeff C. Gust", "Robert M. Graham", "Michael A. Lombardi"],
+      "year": 2009,
+      "date_basis": "NIST publication record: 2009-01-28",
+      "venue": "NIST Special Publication 960-12, 2009 edition",
+      "doi": null,
+      "original_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-12e2.pdf",
+      "citation_url": "https://www.nist.gov/publications/stopwatch-and-timer-calibrations-2009-edition",
+      "dedup_key": "url:https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-12e2.pdf",
+      "access_scope": "official NIST PDF and publication-record web_search excerpts only; PDF full text not read",
+      "retrieved_via": "web_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S07-Q1",
+          "locator": "official PDF search excerpt, introductory time-interval definition",
+          "quote": "Stopwatches and timers are instruments used to measure time interval, which is defined as the elapsed time between two events."
+        },
+        {
+          "quote_id": "P01-S07-Q2",
+          "locator": "official PDF search excerpt, direct-comparison calibration procedure",
+          "quote": "Subtract the start time from the stop time to get the time interval"
+        }
+      ],
+      "transferable_implementation_rule": "Store explicit start and stop instants for every unit/operation and recompute duration as stop minus start in one declared time unit; do not copy nominal incubation time as if it were measured elapsed time.",
+      "limitations": "This is timing metrology, not an assay protocol. It does not specify biological tolerances, timestamp uncertainty, clock synchronization or reaction endpoint semantics."
+    },
+    {
+      "source_id": "P01-S08",
+      "subquestion_ids": ["SQ03"],
+      "source_type": "official_protocol_guidance",
+      "title": "HTS Assay Validation",
+      "authors": ["Philip W. Iversen", "Benoit Beck", "Yun-Fei Chen", "Walthere Dere", "Viswanath Devanarayan"],
+      "author_list_complete": false,
+      "author_note": "These five names were directly visible in the NCBI excerpt; the chapter has additional authors whose complete, version-consistent list was not reliably retrieved.",
+      "year": 2012,
+      "date_basis": "NCBI excerpt: published 2012-05-01; last update 2012-10-01",
+      "venue": "Assay Guidance Manual, NCBI Bookshelf NBK83783",
+      "doi": null,
+      "original_url": "https://www.ncbi.nlm.nih.gov/books/NBK83783/",
+      "citation_url": "https://www.ncbi.nlm.nih.gov/books/NBK83783/",
+      "dedup_key": "url:https://www.ncbi.nlm.nih.gov/books/NBK83783/",
+      "access_scope": "NCBI/PubMed web_search excerpts only; chapter full text not read",
+      "retrieved_via": "web_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S08-Q1",
+          "locator": "NCBI Bookshelf search excerpt, incubation-step time-course recommendation",
+          "quote": "Conduct time-course experiments to determine the range of acceptable times for each incubation step in the assay."
+        }
+      ],
+      "transferable_implementation_rule": "Treat incubation tolerance as validated assay data: store minimum/target/maximum acceptable duration and its evidence; when that range is unknown, flag it instead of inventing a tolerance.",
+      "limitations": "The excerpt does not provide a universal time window or prove that a nominal time is acceptable for a new assay. It also does not by itself specify staggered start/stop sequencing."
+    },
+    {
+      "source_id": "P01-S09",
+      "subquestion_ids": ["SQ03"],
+      "source_type": "official_assay_protocol",
+      "title": "Quant-iT Endotoxin Detection Assay Kit — User Guide",
+      "authors": ["Thermo Fisher Scientific"],
+      "year": 2023,
+      "date_basis": "MAN0029394 A.0 revision history: 2023-05-23",
+      "venue": "Thermo Fisher Scientific user guide MAN0029394 A.0",
+      "doi": null,
+      "original_url": "https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0029394-QuantiTEndotoxinDetectAssay-UG-EN.pdf",
+      "citation_url": "https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0029394-QuantiTEndotoxinDetectAssay-UG-EN.pdf",
+      "dedup_key": "url:https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0029394-QuantiTEndotoxinDetectAssay-UG-EN.pdf",
+      "access_scope": "official PDF web_search excerpts only; PDF full text not read",
+      "retrieved_via": "web_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S09-Q1",
+          "locator": "official PDF search excerpt, Stop Solution addition instruction",
+          "quote": "For optimal results, add the Stop Solution to the standards and samples in the same order and at the same speed as the lysate reagent was added."
+        }
+      ],
+      "transferable_implementation_rule": "For serial starts/stops, record unit order and pacing for both operations and check that stop order/rate matches the protocol; derive each unit's elapsed reaction time rather than checking only the batch's first start.",
+      "limitations": "This instruction is specific to one endotoxin kit. It does not prove that identical order/speed is sufficient for every assay, nor does it supply actual pipetting durations or reader throughput."
+    },
+    {
+      "source_id": "P01-S10",
+      "subquestion_ids": ["SQ03"],
+      "source_type": "official_laboratory_protocol",
+      "title": "Manual for the laboratory diagnosis and virological surveillance of influenza",
+      "authors": ["World Health Organization"],
+      "year": 2011,
+      "date_basis": "WHO publication page: 2011-01-01",
+      "venue": "WHO guidance (normative)",
+      "doi": null,
+      "original_url": "https://www.who.int/publications/i/item/manual-for-the-laboratory-diagnosis-and-virological-surveillance-of-influenza",
+      "evidence_url": "https://iris.who.int/server/api/core/bitstreams/caddade1-ce40-446e-9267-ddecddcfc943/content",
+      "citation_url": "https://www.who.int/publications/i/item/manual-for-the-laboratory-diagnosis-and-virological-surveillance-of-influenza",
+      "dedup_key": "url:https://www.who.int/publications/i/item/manual-for-the-laboratory-diagnosis-and-virological-surveillance-of-influenza",
+      "access_scope": "WHO publication metadata and official-PDF web_search excerpts only; manual full text not read",
+      "retrieved_via": "web_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S10-Q1",
+          "locator": "official PDF search excerpt, printed PDF page 121 (manual page 108), NA-Star plate-reading instructions; source hyphenation retained",
+          "quote": "approximately 7 minutes for each plate to be read. The addition of NA-Star substrate buffer to each subse- quent plate is therefore staggered by 7 minutes."
+        }
+      ],
+      "transferable_implementation_rule": "When one reader processes plates serially, derive inter-plate starts from measured read occupancy and carry the stagger through substrate addition, stop/read dependencies and the last plate; do not collapse all plates into one nominal incubation timestamp.",
+      "limitations": "Seven minutes is specific to this protocol and equipment. It is not a default throughput; the excerpt does not establish well-level timing or a universal batching rule."
+    },
+    {
+      "source_id": "P01-S11",
+      "subquestion_ids": ["SQ03"],
+      "source_type": "official_assay_specification",
+      "title": "Endo-1,4-β-xylanase from Rasamsonia emersonii expressed in Aspergillus niger (JECFA99-3)",
+      "authors": ["Joint FAO/WHO Expert Committee on Food Additives (JECFA)"],
+      "year": 2024,
+      "date_basis": "Retrieved compendium excerpt identifies the 99th JECFA as 2024; meeting dates 2024-06-11 to 2024-06-20",
+      "venue": "Compendium of Food Additive Specifications, 99th JECFA monograph",
+      "doi": null,
+      "original_url": "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/JECFA99-3.pdf",
+      "citation_url": "https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/JECFA99-3.pdf",
+      "dedup_key": "url:https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/JECFA99-3.pdf",
+      "access_scope": "official FAO PDF/compendium web_search excerpts only; monograph full text not read",
+      "retrieved_via": "web_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S11-Q1",
+          "locator": "official JECFA99-3 PDF search excerpt, xylanase assay stop-solution instruction; PDF page not exposed",
+          "quote": "Starting at t = 1 000 s (16.7 min) and with the same time intervals as before, add 800 µl sodium carbonate stop solution"
+        }
+      ],
+      "transferable_implementation_rule": "Represent stagger spacing explicitly and reuse the validated start spacing for stops when required; a witness should show stop_i = start_i + target elapsed time for each tube under that protocol's timing model.",
+      "limitations": "The exact time and reagent volume are assay-specific. The retrieved fragment does not expose the preceding start instruction, tolerance or page number, so those must not be reconstructed."
+    },
+    {
+      "source_id": "P01-S12",
+      "subquestion_ids": ["SQ02", "SQ03"],
+      "source_type": "official_quality_standard",
+      "title": "OECD Principles on Good Laboratory Practice (as revised in 1997)",
+      "authors": ["Organisation for Economic Co-operation and Development (OECD)"],
+      "year": 1998,
+      "date_basis": "Official document distribution date 1998-01-26; revision adopted 1997-11-26",
+      "venue": "OECD, ENV/MC/CHEM(98)17; C(97)186/FINAL",
+      "doi": null,
+      "original_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/1998/01/oecd-principles-on-good-laboratory-practice_g1gh32e8/9789264078536-en.pdf",
+      "citation_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/1998/01/oecd-principles-on-good-laboratory-practice_g1gh32e8/9789264078536-en.pdf",
+      "dedup_key": "url:https://www.oecd.org/content/dam/oecd/en/publications/reports/1998/01/oecd-principles-on-good-laboratory-practice_g1gh32e8/9789264078536-en.pdf",
+      "access_scope": "official OECD PDF/legal-text web_search excerpts only; standard full text not read",
+      "retrieved_via": "web_search",
+      "evidence": [
+        {
+          "quote_id": "P01-S12-Q1",
+          "locator": "OECD GLP section 1, definitions, clause 10, as returned in official legal-text excerpt",
+          "quote": "Experimental completion date means the last date on which data are collected from the study."
+        }
+      ],
+      "transferable_implementation_rule": "Keep study completion distinct from reaction start or administrative sign-off and include the last required data-collection/read event in the schedule and witness.",
+      "limitations": "GLP gives quality-system definitions, not a scheduling algorithm or well-level duration tolerance. The excerpt does not justify claiming regulatory compliance for the Skill."
+    }
+  ],
+  "evidence_matrix": [
+    {
+      "requirement_id": "R01",
+      "maps_to": ["SQ02", "D02"],
+      "question": "Can a booking start prove timely completion?",
+      "answer": "No. Compute each item's required terminal completion and deadline slack; separately report makespan and lateness.",
+      "source_quote_ids": ["P01-S01-Q1", "P01-S01-Q2", "P01-S02-Q1"],
+      "evidence_level": "abstract-supported implementation inference",
+      "residual_gap": "No retrieved source defines the Skill's exact deadline field semantics; terminal events must be declared per operation protocol."
+    },
+    {
+      "requirement_id": "R02",
+      "maps_to": ["SQ02", "D02"],
+      "question": "What must a resource/dependency schedule check?",
+      "answer": "Activity intervals/start times, end-to-start dependencies and delays, and simultaneous resource occupancy/capacity.",
+      "source_quote_ids": ["P01-S03-Q1", "P01-S06-Q1", "P01-S06-Q2"],
+      "evidence_level": "abstract plus official solver semantics",
+      "residual_gap": "Cumulative multi-capacity semantics were not retrieved; implement a simple event-sweep capacity check independently."
+    },
+    {
+      "requirement_id": "R03",
+      "maps_to": ["SQ02", "D02"],
+      "question": "When may the plan claim feasibility or optimality?",
+      "answer": "Only a complete constraint-replayed assignment supports feasible; FEASIBLE is not OPTIMAL; UNKNOWN is not a feasibility or infeasibility proof.",
+      "source_quote_ids": ["P01-S04-Q1", "P01-S04-Q2"],
+      "evidence_level": "official solver status semantics plus implementation inference",
+      "residual_gap": "No retrieved timeout/optimality-gap details; store raw solver output and limits."
+    },
+    {
+      "requirement_id": "R04",
+      "maps_to": ["SQ03", "D03"],
+      "question": "How is per-unit incubation calculated?",
+      "answer": "From explicit unit-level start and stop instants, checked against an evidence-backed acceptable duration range.",
+      "source_quote_ids": ["P01-S07-Q1", "P01-S07-Q2", "P01-S08-Q1"],
+      "evidence_level": "official metrology and assay-validation excerpts",
+      "residual_gap": "No universal tolerance exists in the retrieved evidence; missing tolerance remains unknown."
+    },
+    {
+      "requirement_id": "R05",
+      "maps_to": ["SQ03", "D03"],
+      "question": "How should staggered starts and stops be serialized?",
+      "answer": "Preserve unit order and pacing; where the protocol requires it, match stop order/spacing to starts and compute every stop_i.",
+      "source_quote_ids": ["P01-S09-Q1", "P01-S11-Q1"],
+      "evidence_level": "two assay-specific official protocol excerpts",
+      "residual_gap": "These examples cannot be generalized into a universal biological requirement without assay-specific validation."
+    },
+    {
+      "requirement_id": "R06",
+      "maps_to": ["SQ03", "D03"],
+      "question": "How should shared-reader batching affect the schedule?",
+      "answer": "Use measured per-plate read occupancy to stagger subsequent plates and retain the mapping from every plate/batch to its member units.",
+      "source_quote_ids": ["P01-S10-Q1", "P01-S09-Q1"],
+      "evidence_level": "official protocol excerpt plus implementation inference",
+      "residual_gap": "Actual reader throughput, pipetting time and plate capacity must come from the plan/laboratory, not from these examples."
+    },
+    {
+      "requirement_id": "R07",
+      "maps_to": ["SQ02", "SQ03", "D02", "D03"],
+      "question": "What is the full temporal boundary of the operation?",
+      "answer": "Earliest required start through latest required end, including final termination and data collection/read events.",
+      "source_quote_ids": ["P01-S05-Q1", "P01-S10-Q1", "P01-S12-Q1"],
+      "evidence_level": "official documentation and standard excerpts",
+      "residual_gap": "Administrative study completion/sign-off is outside the retrieved scheduling scope and should remain a separate field."
+    },
+    {
+      "requirement_id": "R08",
+      "maps_to": ["SQ02", "D02"],
+      "question": "What if throughput or timing is unknown?",
+      "answer": "Return conditionally_feasible only with explicit symbolic assumptions and a replayable conditional schedule; otherwise unknown. Never silently substitute a nominal throughput.",
+      "source_quote_ids": ["P01-S04-Q1", "P01-S08-Q1", "P01-S10-Q1"],
+      "evidence_level": "diagnosis-driven rule constrained by official status/protocol evidence",
+      "residual_gap": "No source supplies the missing laboratory-specific parameters."
+    }
+  ],
+  "claim_anchors": [
+    {
+      "claim_id": "P01-C01",
+      "claim": "Deadline compliance must be evaluated at each item's required completion event, not its booking start.",
+      "anchor_quote_ids": ["P01-S01-Q1", "P01-S01-Q2"],
+      "diagnostic_anchor": "D02",
+      "claim_type": "implementation inference"
+    },
+    {
+      "claim_id": "P01-C02",
+      "claim": "A feasible witness needs both temporal/dependency checks and resource non-overlap/capacity checks.",
+      "anchor_quote_ids": ["P01-S03-Q1", "P01-S06-Q1", "P01-S06-Q2"],
+      "diagnostic_anchor": "D02",
+      "claim_type": "direct semantics plus synthesis"
+    },
+    {
+      "claim_id": "P01-C03",
+      "claim": "FEASIBLE, OPTIMAL and UNKNOWN must remain distinct in output status.",
+      "anchor_quote_ids": ["P01-S04-Q1", "P01-S04-Q2"],
+      "diagnostic_anchor": "D02",
+      "claim_type": "official semantics"
+    },
+    {
+      "claim_id": "P01-C04",
+      "claim": "Reaction duration is recomputed as stop minus start for every unit, not inherited from a nominal booking.",
+      "anchor_quote_ids": ["P01-S07-Q1", "P01-S07-Q2"],
+      "diagnostic_anchor": "D03",
+      "claim_type": "metrology-backed rule"
+    },
+    {
+      "claim_id": "P01-C05",
+      "claim": "Acceptable incubation ranges are assay-specific validated inputs; unknown ranges cannot be fabricated.",
+      "anchor_quote_ids": ["P01-S08-Q1"],
+      "diagnostic_anchor": "D03",
+      "claim_type": "protocol-validation inference"
+    },
+    {
+      "claim_id": "P01-C06",
+      "claim": "For serial start/stop protocols, order and spacing are part of the per-unit timing witness.",
+      "anchor_quote_ids": ["P01-S09-Q1", "P01-S11-Q1"],
+      "diagnostic_anchor": "D03",
+      "claim_type": "protocol-backed rule"
+    },
+    {
+      "claim_id": "P01-C07",
+      "claim": "Reader occupancy can determine inter-batch stagger, and the final read belongs inside full makespan/completion.",
+      "anchor_quote_ids": ["P01-S05-Q1", "P01-S10-Q1", "P01-S12-Q1"],
+      "diagnostic_anchor": "D03",
+      "claim_type": "cross-source synthesis"
+    },
+    {
+      "claim_id": "P01-C08",
+      "claim": "Earliest-deadline priority is a useful seed/heuristic, not a general proof of optimality for laboratory RCPSP.",
+      "anchor_quote_ids": ["P01-S02-Q1", "P01-S03-Q1", "P01-S04-Q2"],
+      "diagnostic_anchor": "D02",
+      "claim_type": "bounded transfer with explicit limitation"
+    }
+  ],
+  "implementation_recommendation": {
+    "summary": "Use a lightweight, deterministic per-unit interval model with earliest-deadline-first list scheduling by default, optional CP-SAT only when already available, and an independent pure-data witness verifier. Preserve UNKNOWN/conditional outcomes instead of manufacturing feasibility.",
+    "normalization": [
+      "Declare one integer time unit and horizon; preserve original timestamps and timezone when supplied.",
+      "Create stable unit_id values for every sample/well and explicit batch_id-to-member_ids mappings; assert exactly-once coverage of required units.",
+      "Expand each required operation into start/end intervals for start/addition, incubation, stop/termination, read and measurement_complete as applicable.",
+      "Record predecessors, transfer/setup delays, resource_id, demand, capacity, duration target/min/max and deadline for every item. Unknown values remain null plus an entry in unknowns."
+    ],
+    "constraint_rules": [
+      "For each interval: end = start + processing_duration; for incubation: observed_duration = stop_time - start_time and min_duration <= observed_duration <= max_duration when bounds are known.",
+      "For every dependency a -> b with delay d: start_b >= end_a + d. Read/measurement completion must follow the required stop/termination event.",
+      "For every item: completion_time = the declared terminal event (normally measurement/read completion, if required), completion_time <= deadline, and slack = deadline - completion_time.",
+      "For unit-capacity instruments: no two assigned intervals overlap. For capacity C: at every event boundary, sum of active demands <= C; include setup/cleanup intervals when specified.",
+      "For serial stop protocols: preserve required order and spacing. Under an exact matched-spacing model, stop_i - start_i is constant across units; otherwise check each unit against its own validated window.",
+      "makespan = max(end of all required operations) - min(start of all required operations); explicitly expose last_stop and last_read/measurement_complete."
+    ],
+    "solver_policy": [
+      "Default: deterministic earliest-deadline-first, then stable unit ID, list scheduling with dependency-ready tasks and resource-event checks; construct a candidate, not an optimality claim.",
+      "Optional: if CP-SAT is already installed and the bounded instance fits the time limit, use interval/no-overlap/capacity constraints and retain raw solver status, wall time and objective bound.",
+      "Accept feasible only after independent replay. A FEASIBLE solver result without a complete assignment is insufficient; UNKNOWN/timeout remains unknown; never convert it to infeasible.",
+      "When throughput or durations are missing, provide a conditional schedule parameterized by named assumptions and the exact values/ranges needed, with status conditionally_feasible only if the conditional arithmetic is otherwise valid."
+    ],
+    "minimal_witness_schema": {
+      "status": "feasible | conditionally_feasible | infeasible | unknown",
+      "time_unit": "second | minute",
+      "assumptions": ["named values/ranges required only for conditional feasibility"],
+      "unknowns": ["throughput, durations, capacities or tolerances not supplied"],
+      "solver": {"name": "string|null", "raw_status": "string|null", "time_limit": "number|null", "objective": "number|null", "bound": "number|null"},
+      "operations": [{"operation_id": "string", "unit_id": "string", "batch_id": "string|null", "operation": "start|stop|read|measurement_complete", "start": "integer", "end": "integer", "resource_id": "string|null", "demand": "number", "predecessors": ["operation_id"]}],
+      "unit_checks": [{"unit_id": "string", "incubation_start": "integer", "stop": "integer", "observed_duration": "integer", "duration_bounds": ["number|null", "number|null"], "read_end": "integer|null", "completion_time": "integer", "deadline": "number|null", "slack": "number|null", "dependencies_ok": "boolean", "timing_ok": "boolean"}],
+      "resource_checks": [{"resource_id": "string", "capacity": "number", "max_observed_demand": "number", "overlap_or_overcapacity_count": "integer"}],
+      "coverage": {"required_unit_count": "integer", "covered_unit_count": "integer", "missing_unit_ids": [], "duplicate_unit_ids": []},
+      "summary": {"first_start": "integer", "last_stop": "integer|null", "last_read": "integer|null", "makespan": "integer", "late_unit_ids": []}
+    },
+    "independent_verifier": "Replay all arithmetic and event-sweep capacity checks from the emitted operations; do not trust solver/heuristic labels. Verify unit coverage, dependency edges, per-unit duration windows, read-after-stop, deadline completion, last stop/read and makespan.",
+    "mutation_tests": [
+      "Move one sample completion past its deadline while leaving its booking start early: must fail D02 check.",
+      "Introduce an instrument overlap or capacity overflow: must fail resource replay.",
+      "Delete the final well stop or final plate read: must fail coverage and makespan checks.",
+      "Make one well's stop-start shorter/longer than its validated range: must fail that unit even if batch average is nominal.",
+      "Reverse stop order or change stop spacing where matched pacing is required: must fail protocol pacing check.",
+      "Remove reader throughput: must not produce unconditional feasible.",
+      "Return solver FEASIBLE and UNKNOWN fixtures: only FEASIBLE plus a replayed assignment is feasible; neither is labeled optimal.",
+      "Overflow a batch's member capacity or omit a member from batch mapping: must fail batch coverage/capacity."
+    ],
+    "runtime_note": "The default verifier and list scheduler require no network or new dependency, consistent with the diagnosis's 900 s/64 request constraint. Do not add a mandatory solver or fetch protocols at run time."
+  },
+  "conflicts_gaps": [
+    {
+      "id": "G01",
+      "type": "metadata_conflict",
+      "detail": "paper_search/INFORMS-index metadata for P01-S01 gives 'Lawrence J. Waiters' and 'Philip M. Wolfe', whereas the retrieved RAND P-3800 excerpt gives 'Lawrence J. Watters' and 'Philip S. Wolfe'. The registry preserves the journal-index forms and does not silently reconcile them."
+    },
+    {
+      "id": "G02",
+      "type": "access_limit",
+      "detail": "Evidence is limited to structured abstracts and search excerpts. web_fetch failed on four URLs; direct curl timed out. No equations, full protocol context or unexposed PDF pages are claimed as read."
+    },
+    {
+      "id": "G03",
+      "type": "metadata_gap",
+      "detail": "IBM Functions 22.1.0 exposed no publication/update year in retrieved text, so year is null. The HTS chapter excerpt exposed five lead authors but not a stable complete author list, which is explicitly marked incomplete."
+    },
+    {
+      "id": "G04",
+      "type": "external_validity",
+      "detail": "Liu/Layland's single-processor real-time result and Dorndorf's RCPSP algorithm do not establish that earliest-deadline-first is optimal for the Skill's mixed laboratory resources, dependencies and batches."
+    },
+    {
+      "id": "G05",
+      "type": "protocol_specificity",
+      "detail": "WHO's 7 min, JECFA's 1 000 s and Thermo Fisher's matched order/speed are assay-specific examples, not defaults. Actual throughput, addition/termination durations, batch capacities and timing tolerances remain laboratory inputs."
+    },
+    {
+      "id": "G06",
+      "type": "semantic_gap",
+      "detail": "The sources do not define one universal terminal completion event. Each assay must declare whether completion means stop, read end, validated result availability or another downstream event; read end is used when measurement is required."
+    },
+    {
+      "id": "G07",
+      "type": "solver_gap",
+      "detail": "No full CP-SAT timeout/gap documentation or cumulative-capacity API text was retrieved. The recommendation therefore uses raw status preservation and an independent event-sweep verifier rather than relying on uninspected solver behavior."
+    },
+    {
+      "id": "G08",
+      "type": "evaluation_boundary",
+      "detail": "These sources address D02/D03 mechanisms only. They do not establish official-case score improvements or regulatory compliance."
+    }
+  ],
+  "stop_condition_assessment": {
+    "target": "12 deduplicated eligible sources with deadline/batch/timing evidence and no new implementation mechanism after two refinements",
+    "met": true,
+    "detail": "Exactly 12 unique DOI/URL keys cover original scheduling, official solver semantics, metrology and protocols. The final two refinement rounds verified dates, author forms and exact excerpts and added no new scheduling/timing mechanism."
+  }
+}

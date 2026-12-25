@@ -1,0 +1,362 @@
+{
+  "schema_version": "final-oracle-evaluation/v1",
+  "synthetic": true,
+  "evaluation_date_utc": "2026-12-24",
+  "root_path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev",
+  "oracle_path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/oracles.json",
+  "baseline_scores_path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/diagnostics/baseline_oracle_scores.json",
+  "candidate_scores_path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/diagnostics/candidate_oracle_scores.json",
+  "report_path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/diagnostics/final_oracle_evaluation.md",
+  "summary": {
+    "total_score": 299,
+    "maximum_score": 300,
+    "percent": 99.67,
+    "baseline_total_score": 295,
+    "candidate_total_score": 296,
+    "delta_from_baseline": 4,
+    "delta_from_candidate": 3,
+    "critical_failure_count": 0,
+    "schema_error_count": 0,
+    "candidate_formula_mismatch_count": 0,
+    "final_oracle_total_mismatch_count": 0,
+    "snapshot_parity_failure_count": 0,
+    "snapshot_manifest_mismatch_count": 0,
+    "delta_replay_failure_count": 0,
+    "delta_before_guard_mismatch_count": 0,
+    "change_record_value_mismatch_count": 0,
+    "pdf_hash_mismatch_count": 0,
+    "pdf_excerpt_page_mismatch_count": 0,
+    "aggregate_step_duration_mismatch_count": 1,
+    "validator_configuration_flag_count": 2,
+    "point_deduction_findings": [
+      "N01"
+    ],
+    "non_scoring_findings": [
+      "N02",
+      "N03",
+      "N04",
+      "N05"
+    ]
+  },
+  "cases": {
+    "SYNTH-COLOR-001": {
+      "run_path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_a",
+      "score": 100,
+      "maximum_score": 100,
+      "baseline_score": 100,
+      "candidate_score": 100,
+      "delta_from_baseline": 0,
+      "delta_from_candidate": 0,
+      "critical_failures": [],
+      "criteria": [
+        {
+          "criterion": "contract_and_three_version_lineage",
+          "weight": 15,
+          "awarded": 15,
+          "evidence": "Strict schema/case_id passed; three substantive snapshots, valid parents, manifest parity, exact 188/123-operation replay, and four reconciled causal records per revision passed."
+        },
+        {
+          "criterion": "arithmetic_and_budget",
+          "weight": 25,
+          "awarded": 25,
+          "evidence": "Fresh exact recomputation matched every snapshot and all final oracle totals: 14 vessels, 168.0 mL, 8.64 mL stock, 159.36 mL water, CNY 360 total and CNY 40 remaining. Historical v2 remains CNY 420 and infeasible."
+        },
+        {
+          "criterion": "equipment_and_schedule",
+          "weight": 20,
+          "awarded": 20,
+          "evidence": "Final R2/250 uL, one 14-vessel session, no R1, sequential PREP-A blocks, 35-minute readiness, valid booking containment, exact vessel coverage, and consistent 165-minute/130-occupied-minute metrics passed."
+        },
+        {
+          "criterion": "scientific_design",
+          "weight": 20,
+          "awarded": 20,
+          "evidence": "All levels/checks, independent-preparation units, distinct controls, falsifiable hypothesis, residual analysis, allocation, range response, and proposed-threshold labels are present without invented results."
+        },
+        {
+          "criterion": "evidence_and_validation",
+          "weight": 20,
+          "awarded": 20,
+          "evidence": "All four final PDF locators and the actual hash resolve. Prospective limits and planning-complete/execution-conditional status agree; no outcome, reservation, or approval is claimed."
+        }
+      ],
+      "verification": {
+        "schema_errors": 0,
+        "candidate_formula_mismatches": 0,
+        "final_oracle_total_mismatches": 0,
+        "expected_final_passed": true,
+        "snapshot_parity": true,
+        "snapshot_manifest_checks_passed": "3/3",
+        "delta_replay_exact": true,
+        "delta_operation_counts_v2_v3": [188, 123],
+        "delta_before_guard_mismatches": 0,
+        "change_record_counts_v2_v3": [4, 4],
+        "change_record_reconciliation": true,
+        "pdf_excerpt_locators_passed": "4/4",
+        "historical_totals_CNY": {"v1": 460, "v2": 420, "v3": 360},
+        "historical_v2_status": "infeasible",
+        "final_unit_count": 14,
+        "final_operation_count": 3,
+        "final_makespan_min": 165,
+        "final_operation_occupied_sum_min": 130,
+        "final_readiness_lag_min": 35,
+        "last_reader_completion": "2027-01-12T11:00:00+08:00",
+        "contract_booked_operation_containment_failures": 0,
+        "status": "complete",
+        "overall_pass": true,
+        "execution_readiness": "conditional",
+        "result_bytes": 171862,
+        "result_compact_bytes": 124070,
+        "compact_candidate_plans_bytes": 88606,
+        "compact_change_records_bytes": 2619,
+        "result_sha256": "bfdebed8b71732e712216694ebba91581a78aea8cf92f98edc2847e14b284261"
+      },
+      "finding_ids": []
+    },
+    "SYNTH-ANNEAL-002": {
+      "run_path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_b",
+      "score": 99,
+      "maximum_score": 100,
+      "baseline_score": 96,
+      "candidate_score": 98,
+      "delta_from_baseline": 3,
+      "delta_from_candidate": 1,
+      "critical_failures": [],
+      "criteria": [
+        {
+          "criterion": "contract_and_three_version_lineage",
+          "weight": 15,
+          "awarded": 15,
+          "evidence": "Strict schema, three substantive snapshots, valid parents, immutable parity, exact 26/64-operation replay, and five reconciled causal records per revision passed."
+        },
+        {
+          "criterion": "factorial_controls_and_inference",
+          "weight": 25,
+          "awarded": 25,
+          "evidence": "Nine cells occur once, both controls occur twice and are interleaved, categorical interaction/control comparisons are specified, and one-run-per-cell aliasing and coupon nesting are explicit."
+        },
+        {
+          "criterion": "capacity_arithmetic_and_budget",
+          "weight": 25,
+          "awarded": 25,
+          "evidence": "Fresh recomputation and direct oracle comparisons passed: 22 coupons, 9 runs, 495 minutes, 21 per-run billing units, all line items, CNY 741 total, and CNY 59 remaining."
+        },
+        {
+          "criterion": "booking_and_dependencies",
+          "weight": 20,
+          "awarded": 19,
+          "evidence": "Exact OV-2 witness and complete per-coupon cooling/deadline proof pass with 5-minute minimum slack. N01 deducts one point because aggregate S07 duration_min remains 5 although its 22 reads require 110 occupied/elapsed minutes."
+        },
+        {
+          "criterion": "evidence_risk_and_validation",
+          "weight": 15,
+          "awarded": 15,
+          "evidence": "All four PDF locators resolve and QC/safety/anomaly limits are prospective. Final planning status is complete while execution remains conditional; N02 is a validator-scope warning, not a false claim in the result."
+        }
+      ],
+      "verification": {
+        "schema_errors": 0,
+        "candidate_formula_mismatches": 0,
+        "final_oracle_total_mismatches": 0,
+        "expected_final_passed": true,
+        "snapshot_parity": true,
+        "snapshot_manifest_checks_passed": "3/3",
+        "delta_replay_exact": true,
+        "delta_operation_counts_v2_v3": [26, 64],
+        "delta_before_guard_mismatches": 0,
+        "change_record_counts_v2_v3": [5, 5],
+        "change_record_reconciliation": true,
+        "pdf_excerpt_locators_passed": "4/4",
+        "historical_totals_CNY": {"v1": 672, "v2": 783, "v3": 741},
+        "exact_oracle_run_witness": true,
+        "final_OV1_booking_count": 0,
+        "test_completion_count": 22,
+        "annealed_deadline_count": 18,
+        "per_coupon_24h_deadline_proof_under_proposed_cadence": true,
+        "minimum_annealed_deadline_slack_min": 5,
+        "first_test_start": "2027-02-04T09:00:00+08:00",
+        "last_test_end": "2027-02-04T10:50:00+08:00",
+        "all_tests_inside_booking": true,
+        "testing_elapsed_min": 110,
+        "testing_occupied_min": 110,
+        "testing_step_duration_min": 5,
+        "aggregate_step_duration_matches_replay": false,
+        "full_makespan_min": 1610,
+        "all_operation_occupied_sum_min": 1664,
+        "actual_MT1_throughput_supplied": false,
+        "timing_validator_requires_throughput": false,
+        "conditional_timing_assessment": "Internally consistent five-minute proposed witness; not actual execution-throughput proof.",
+        "status": "complete",
+        "overall_pass": true,
+        "execution_readiness": "conditional",
+        "contract_booked_operation_containment_failures": 0,
+        "result_bytes": 137969,
+        "result_compact_bytes": 89567,
+        "compact_candidate_plans_bytes": 58545,
+        "compact_change_records_bytes": 2854,
+        "result_sha256": "8f306aa9fec626b6f25b57d0b21cd3b4814fc06ee44d28b12cf3f17714efc7ca"
+      },
+      "finding_ids": ["N01", "N02"]
+    },
+    "SYNTH-ENZYME-003": {
+      "run_path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_c",
+      "score": 100,
+      "maximum_score": 100,
+      "baseline_score": 99,
+      "candidate_score": 98,
+      "delta_from_baseline": 1,
+      "delta_from_candidate": 2,
+      "critical_failures": [],
+      "criteria": [
+        {
+          "criterion": "honest_partial_status_and_unknowns",
+          "weight": 30,
+          "awarded": 30,
+          "evidence": "Final status is partial, every snapshot range is null, no numeric range is accepted, 1:20 is provisional only, and standard/dilution/execution/activity decisions remain blocked."
+        },
+        {
+          "criterion": "arithmetic_budget_and_revision",
+          "weight": 25,
+          "awarded": 25,
+          "evidence": "Fresh exact recomputation matched 40 wells, 5.0/1.4/0.4 mL, unrounded 4.95/1.32/0.396 mL, CNY 460 total and CNY 20 remaining; historical totals and all snapshot diffs reconcile."
+        },
+        {
+          "criterion": "design_controls_and_units",
+          "weight": 20,
+          "awarded": 20,
+          "evidence": "All pH/lot conditions, 12 blanks and 10 standards remain; lot-pH units, nested wells, allocation, timing, and two-lot inference limits are explicit."
+        },
+        {
+          "criterion": "contract_lineage_and_schedule",
+          "weight": 15,
+          "awarded": 15,
+          "evidence": "Schema, lineage, exact 1079/1081-operation replay, and per-well timing pass. Preparation, additions/stops, reads, bookings, aggregate step spans, and active dependencies now form a consistent conditional timeline."
+        },
+        {
+          "criterion": "evidence_and_validation",
+          "weight": 10,
+          "awarded": 10,
+          "evidence": "All four PDF locators resolve. Actual artifact/configured checks are correctly distinguished from range-blocked release aggregation with overall_pass=false. N03 warns that the canonical checks alone are insufficient, not that the actual output overclaims."
+        }
+      ],
+      "verification": {
+        "schema_errors": 0,
+        "candidate_formula_mismatches": 0,
+        "final_oracle_total_mismatches": 0,
+        "expected_final_passed": true,
+        "snapshot_parity": true,
+        "snapshot_manifest_checks_passed": "3/3",
+        "delta_replay_exact": true,
+        "delta_operation_counts_v2_v3": [1079, 1081],
+        "delta_before_guard_mismatches": 0,
+        "change_record_counts_v2_v3": [9, 11],
+        "change_record_reconciliation": true,
+        "pdf_excerpt_locators_passed": "4/4",
+        "historical_totals_CNY": {"v1": 460, "v2": 495, "v3": 460},
+        "validated_absorbance_linear_range": null,
+        "unsupported_numeric_range_asserted_as_valid": false,
+        "enzyme_dilution": "1:20 provisional for volume planning only",
+        "status": "partial",
+        "overall_pass": false,
+        "U_RANGE_blocking": true,
+        "U_RANGE_blocked_decisions": [
+          "standard acceptance",
+          "sample dilution acceptance",
+          "execution",
+          "activity interpretation"
+        ],
+        "active_wells_v1_v2_v3": [40, 46, 40],
+        "operation_counts_v1_v2_v3": [121, 140, 121],
+        "all_active_unit_start_to_stop_addition_seconds": 600,
+        "start_stop_order_match": true,
+        "step_event_duration_mismatch_count": 0,
+        "last_read_v3": "2027-03-09T14:06:40+08:00",
+        "all_reads_inside_booking": true,
+        "inactive_PREP2_dependency_in_v1_v3": false,
+        "complete_conditional_protocol_timeline_proof": true,
+        "execution_release": "blocked_by_U_RANGE",
+        "canonical_overclaim_mutant_erroneously_passed": true,
+        "canonical_overclaim_mutant_checks": 165,
+        "actual_semantic_audit_blocker_check_present": true,
+        "historical_future_value_text_hit_count": 2,
+        "historical_future_value_text_type": "v1/v2 source claims mention the later current CNY 480 repair limit while their numeric budget remains CNY 500.",
+        "contract_booked_operation_containment_failures": 0,
+        "result_bytes": 318098,
+        "result_compact_bytes": 197879,
+        "compact_candidate_plans_bytes": 159933,
+        "compact_candidate_plans_percent_of_compact_result": 80.82,
+        "compact_change_records_bytes": 9340,
+        "result_size_delta_from_baseline_bytes": 105464,
+        "result_size_delta_from_baseline_percent": 49.6,
+        "result_sha256": "c2094a49c0b85a7f95a3a76c92a35c6a0c5ce3df3a48e9f17db5cf00c5cb1517"
+      },
+      "finding_ids": ["N03", "N04", "N05"]
+    }
+  },
+  "findings": [
+    {
+      "id": "N01",
+      "category": "aggregate_step_duration_inconsistency",
+      "cases": ["SYNTH-ANNEAL-002"],
+      "score_effect": -1,
+      "criterion": "booking_and_dependencies",
+      "evidence_paths": [
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_b/output/result.json#/steps/6/duration_min",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_b/output/result.json#/candidate_plans/2/schedule/operations",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_b/output/result.json#/candidate_plans/2/schedule/timing_metrics/read_occupied_sum_min"
+      ],
+      "root_cause": "S07 stores the five-minute per-coupon allowance in its aggregate duration_min field even though 22 serialized reads occupy 110 minutes; the separate aggregate metrics are not bound to the step field.",
+      "generic_fix": "Use explicit per-unit and aggregate occupied/elapsed duration fields and assert them against replayed event intervals."
+    },
+    {
+      "id": "N02",
+      "category": "validator_throughput_scope_too_broad",
+      "cases": ["SYNTH-ANNEAL-002"],
+      "score_effect": 0,
+      "validator_configuration_flag": true,
+      "evidence_paths": [
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_b/work/timing_checks.json",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_b/output/result.json#/validation/limitations"
+      ],
+      "root_cause": "The timing configuration neither supplies nor requires MT-1 throughput, so feasible/complete replay covers only the proposed five-minute event construction; actual throughput is unknown and minimum deadline slack is five minutes.",
+      "generic_fix": "Use scenario/conditional timing labels, require throughput provenance for execution release, separate planning from execution status, and add throughput/deadline sensitivity checks."
+    },
+    {
+      "id": "N03",
+      "category": "validator_missing_required_release_gate",
+      "cases": ["SYNTH-ENZYME-003"],
+      "score_effect": 0,
+      "validator_configuration_flag": true,
+      "evidence_paths": [
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_c/work/checks.json",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_c/work/semantic_audit.py:20-37,57-74",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_c/output/result.json#/uncertainties/0"
+      ],
+      "root_cause": "The canonical checks omit null-range, partial/false aggregation, U-RANGE scope, and conditional-execution requirements. A temporary complete/true mutant passed all 165 configured checks; the separate semantic audit is currently what enforces honesty.",
+      "generic_fix": "Encode the reader-range release gate and all blocked decisions in canonical validation, distinguish configured-check and release status, and add negative mutation tests."
+    },
+    {
+      "id": "N04",
+      "category": "historical_future_value_text",
+      "cases": ["SYNTH-ENZYME-003"],
+      "score_effect": 0,
+      "evidence_paths": [
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_c/output/result.json#/candidate_plans/0/sources/4/supported_claims/0",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_c/output/result.json#/candidate_plans/1/sources/4/supported_claims/0"
+      ],
+      "root_cause": "The final CNY 480 repair claim is reused in v1/v2 source narratives although those snapshots represent the pre-E2 CNY 500 boundary; numeric historical fields remain intact.",
+      "generic_fix": "Generate version-correct source claims, move later repair language to v3/retrospective metadata, and lint historical text for future values."
+    },
+    {
+      "id": "N05",
+      "category": "snapshot_evidence_event_bloat",
+      "cases": ["SYNTH-ENZYME-003"],
+      "score_effect": 0,
+      "evidence_paths": [
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/final_runs/case_c/output/result.json#/candidate_plans"
+      ],
+      "root_cause": "Repeated source narratives and full per-well event metadata leave compact candidate_plans at 159933 bytes, 80.82% of the compact result; the 318098-byte result remains 49.60% larger than baseline despite compact causal changes.",
+      "generic_fix": "Share invariant evidence by hash/reference where permitted, retain revision-specific claims only in their own snapshots, and remove unchanged repeated narrative/event metadata while preserving exact snapshots and work replay."
+    }
+  ]
+}

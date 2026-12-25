@@ -1,0 +1,44 @@
+{
+  "case_id": "SYNTH-EXAMPLE-001",
+  "synthetic_example": true,
+  "objective": "Illustrate the interface only; no real experiment or official case is represented.",
+  "output_contract": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["case_id", "status", "plans", "sources", "uncertainties", "change_records", "validation"],
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["partial", "complete", "execution_failure"]},
+      "plans": {
+        "type": "array", "minItems": 3, "maxItems": 3,
+        "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["version", "parent", "temperature_c", "replicates", "total_cost_cny", "duration_min"],
+          "properties": {
+            "version": {"type": "string"},
+            "parent": {"type": ["string", "null"]},
+            "temperature_c": {"type": "number"},
+            "replicates": {"type": "integer"},
+            "total_cost_cny": {"type": "number"},
+            "duration_min": {"type": "number"}
+          }
+        }
+      },
+      "sources": {"type": "array"},
+      "uncertainties": {"type": "array"},
+      "change_records": {"type": "array"},
+      "validation": {"type": "object"}
+    }
+  },
+  "finite_parameter_domains": {
+    "temperature_c": {"unit": "degC", "allowed_values": [20, 25, 30]},
+    "replicates": {"unit": "count", "allowed_values": [2, 3]}
+  },
+  "prospective_resource_contract": {
+    "scenario_only": true,
+    "currency": "CNY",
+    "fixed_session_fee": "12.00",
+    "cost_per_replicate": "2.50",
+    "budget": "20.00"
+  }
+}

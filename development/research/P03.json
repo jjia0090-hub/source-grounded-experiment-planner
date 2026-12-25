@@ -1,0 +1,730 @@
+{
+  "plan_id": "P03",
+  "case_id": "skill-improvement-180684",
+  "title": "Causally aligned, resource-constrained experimental design and revision",
+  "executed_on_utc": "2026-12-24",
+  "status": "complete",
+  "subquestion_ids": ["SQ08", "SQ09"],
+  "scope": {
+    "SQ08": "Operational hypotheses and variables, causal controls, nested experimental units, and sample-size justification under resource revision.",
+    "SQ09": "Finite candidate sets, constrained factorial design, sequential revision, and preservation of inferential scope when budget, capacity, or accumulating information changes."
+  },
+  "provided_materials_read": [
+    "research/result.json#/question_decomposition SQ08-SQ09",
+    "diagnostics/ten_round_diagnosis.md D02-D03 and implementation constraints",
+    "diagnostics/baseline_oracle_evaluation.md F02-F03",
+    "oracles.json scientific-design and inference anchors for the three synthetic cases",
+    "/bohr-workspace/user-files/boer/bohrium/experiment_plan_dev/literature_review.md"
+  ],
+  "stop_condition": "14 deduplicated sources with method-to-rule mapping and evidence-level labels.",
+  "stop_condition_met": true,
+  "source_count": 14,
+  "deduplicated_source_count": 14,
+  "deduplication": {
+    "keys": ["DOI normalized to lowercase", "official document URL when no DOI", "title plus year as a secondary check"],
+    "duplicate_count_removed": 0,
+    "note": "Search results repeatedly returned the same records; only one entry per work is retained. A 2024 reprint of Simmons et al. was not counted separately from the 2011 original."
+  },
+  "evidence_level_definitions": {
+    "F": "Full paper or publisher/author manuscript read through the extracted full text.",
+    "A": "Abstract only, including abstract snippets; full text was not read and no full-text algorithmic claim is made.",
+    "OF": "Complete official guideline read through extracted full text.",
+    "O": "Official document identified, but only official-page/official-document snippets were read; not full text."
+  },
+  "evidence_counts": {"F": 8, "A": 4, "OF": 1, "O": 1, "full_text_papers_or_guidelines": 9, "abstract_only": 4, "official_snippets_only": 1},
+  "previous_review_reuse": {
+    "reused_records": 10,
+    "new_records": 4,
+    "fit_check": "A previous record was reused only if it addressed a diagnosed causal-unit, control, sample-size, finite-domain, or revision-inference problem and its metadata/evidence level was rechecked in this run.",
+    "excluded_example": "Previous #19 Box and Wilson (1951) was not retained: only abstract/OCR snippets were accessible, while Pallmann, Mehta-Pocock, FDA, and Simmons et al. gave more direct revision/inference rules. Previous #27 de Aguiar et al. was retained but its candidate-set implementation claim was narrowed to the abstract and supplemented by the full Uciński paper."
+  },
+  "diagnosed_problem_anchors": [
+    {
+      "anchor": "D02/F02 and SYNTH-ANNEAL-002",
+      "problem": "A capacity-driven change from OV-1 to OV-2 and r=3 to r=2 must preserve nine temperature-time cells and both controls, while recognizing one run per cell and coupons nested in runs; a feasible booking is not an inference justification.",
+      "claim_ids": ["C04", "C06", "C07", "C08", "C09"],
+      "locators": ["diagnostics/ten_round_diagnosis.md:12", "diagnostics/baseline_oracle_evaluation.md:34-39", "oracles.json:228-240"]
+    },
+    {
+      "anchor": "D03/F03 and SYNTH-ENZYME-003",
+      "problem": "Wells are nested within lot-pH conditions; reducing technical wells for budget does not create independent lot replication, and an unresolved reader range still blocks release despite feasible arithmetic.",
+      "claim_ids": ["C01", "C04", "C05", "C08", "C11"],
+      "locators": ["diagnostics/ten_round_diagnosis.md:13", "diagnostics/baseline_oracle_evaluation.md:41-45", "oracles.json:331-345"]
+    },
+    {
+      "anchor": "SYNTH-COLOR-001",
+      "problem": "Budget and reader revisions must retain independent preparation units, all calibration levels, blank and check purposes, and a falsifiable residual interpretation rather than silently exchanging scientific content for feasibility.",
+      "claim_ids": ["C01", "C02", "C03", "C05", "C08"],
+      "locators": ["oracles.json:45-59"]
+    },
+    {
+      "anchor": "Runtime constraint",
+      "problem": "Mechanisms must be implementable within the diagnosed 900-second/64-request setting without mandatory network access or an undeclared heavy solver.",
+      "claim_ids": ["C07", "C10"],
+      "locators": ["diagnostics/ten_round_diagnosis.md:22-24"]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "P03-S01",
+      "subquestion_ids": ["SQ08"],
+      "topics": ["operational hypotheses", "variables", "construct validity"],
+      "title": "Construct Validity in Psychological Tests",
+      "authors": ["Lee J. Cronbach", "Paul E. Meehl"],
+      "year": 1955,
+      "venue": "Psychological Bulletin",
+      "volume_issue_pages": "52(4), 281-302",
+      "doi": "10.1037/h0040957",
+      "canonical_url": "https://doi.org/10.1037/h0040957",
+      "retrieval_url": "https://meehl.umn.edu/sites/meehl.umn.edu/files/files/036constructvalidityidx.pdf",
+      "source_type": "original method paper",
+      "evidence_level": "F",
+      "full_text_status": "Full author-institution PDF extraction read; publication metadata cross-checked against PubMed/PsycNet search records.",
+      "local_extraction_path": "/bohr-workspace/user-files/boer/web/Working file-4otvq49k.md",
+      "previous_review": {"reused": true, "record": "#2", "fit": "Directly addresses observable operationalization and falsification, not merely generic hypothesis wording."},
+      "evidence": [
+        {
+          "locator": "p. 12, 'The Nomological Net', propositions 2-3; extraction lines 77-80",
+          "quote": "A necessary condition for a construct to be scientifically admissible is that it occur in a nomological net, at least some of whose laws involve observables.",
+          "quote_basis": "verbatim full text; whitespace normalized"
+        }
+      ],
+      "transferable_rule": "Serialize construct -> operational indicator -> expected relation/direction -> observable falsifier. A variable name or significant test alone does not validate the construct.",
+      "limitation": "Psychological-measurement origin; a single operationalization does not exhaust a construct, and analytical validity/calibration must be established separately for physical, chemical, and biological assays.",
+      "claim_anchors": ["C01"],
+      "implementation_implication": "Require every hypothesis to reference an observable outcome, unit, comparison, and falsification condition; flag an unobservable construct or an endpoint that cannot express the claimed construct."
+    },
+    {
+      "source_id": "P03-S02",
+      "subquestion_ids": ["SQ08"],
+      "topics": ["causal controls", "confounding", "colliders"],
+      "title": "Causal Diagrams for Epidemiologic Research",
+      "authors": ["Sander Greenland", "Judea Pearl", "James M. Robins"],
+      "year": 1999,
+      "venue": "Epidemiology",
+      "volume_issue_pages": "10(1), 37-48",
+      "doi": "10.1097/00001648-199901000-00008",
+      "canonical_url": "https://doi.org/10.1097/00001648-199901000-00008",
+      "retrieval_url": "https://www.stat.cmu.edu/~brian/463-2012/week05/Greenland1999.pdf",
+      "source_type": "original method paper",
+      "evidence_level": "F",
+      "full_text_status": "Full author-hosted course copy PDF extraction read; DOI, journal, date, and pages cross-checked with PubMed/Europe PMC/Ovid records.",
+      "local_extraction_path": "/bohr-workspace/user-files/boer/web/3702180-yn121299.md",
+      "previous_review": {"reused": true, "record": "#4", "fit": "Directly supports causal control selection and warns against mechanically adjusting every available covariate."},
+      "evidence": [
+        {
+          "locator": "p. 37, Abstract; extraction line 3",
+          "quote": "Causal diagrams can provide a starting point for identifying variables that must be measured and controlled to obtain unconfounded effect estimates.",
+          "quote_basis": "verbatim full text; PDF spacing normalized"
+        }
+      ],
+      "transferable_rule": "Represent treatment, outcome, common causes, mediators, selection nodes, and colliders in a dated DAG; derive 'measure/control', 'do not adjust', and 'unmeasured assumption' lists from that declared graph.",
+      "limitation": "The graph encodes domain assumptions rather than discovering them; unmeasured confounding and incorrect arrows are not repaired automatically, and the paper largely excludes measurement error and random variation from its presentation.",
+      "claim_anchors": ["C02"],
+      "implementation_implication": "Add a causal-role review before adding a covariate/control. Record graph version and rationale; never infer adjustment solely from correlation or availability."
+    },
+    {
+      "source_id": "P03-S03",
+      "subquestion_ids": ["SQ08"],
+      "topics": ["causal controls", "control-threat mapping", "comparability"],
+      "title": "ICH E10: Choice of Control Group and Related Issues in Clinical Trials",
+      "authors": ["International Council for Harmonisation of Technical Requirements for Registration of Pharmaceuticals for Human Use"],
+      "year": 2000,
+      "venue": "ICH Harmonised Tripartite Guideline, Current Step 4 version dated 20 July 2000",
+      "volume_issue_pages": "E10",
+      "doi": null,
+      "canonical_url": "https://database.ich.org/sites/default/files/E10_Guideline.pdf",
+      "retrieval_url": "https://database.ich.org/sites/default/files/E10_Guideline.pdf",
+      "source_type": "official standard/guideline",
+      "evidence_level": "OF",
+      "full_text_status": "Complete official Step 4 PDF extraction read.",
+      "local_extraction_path": "/bohr-workspace/user-files/boer/web/ICH E10-mcci1krn.md",
+      "previous_review": {"reused": true, "record": "#5", "fit": "Directly maps a control to the alternative explanation it excludes and to inference quality."},
+      "evidence": [
+        {
+          "locator": "Section 1.2, p. 2, 'Purpose of Control Group'; extraction line 148",
+          "quote": "Control groups have one major purpose: to allow discrimination of patient outcomes (for example, changes in symptoms, signs, or other morbidity) caused by the test treatment from outcomes caused by other factors, such as the natural progression of the disease, observer or patient expectations, or other treatment.",
+          "quote_basis": "verbatim official full text"
+        }
+      ],
+      "transferable_rule": "For every control, declare the treatment contrast, threat excluded, required comparability, acceptance evidence, and conclusion enabled; distinguish blank, sham, positive, dose, and external controls rather than using a generic control flag.",
+      "limitation": "Clinical drug-development guidance, not a universal wet-lab recipe. External controls have comparability risks, and assay sensitivity/non-inferiority requirements must not be silently transferred to calibration or materials experiments.",
+      "claim_anchors": ["C03"],
+      "implementation_implication": "Make controls mandatory revision invariants unless their scientific purpose is explicitly retired. Link blank/check/sham controls to distinct threats and QC actions."
+    },
+    {
+      "source_id": "P03-S04",
+      "subquestion_ids": ["SQ08", "SQ09"],
+      "topics": ["nested experimental units", "replication", "pseudoreplication"],
+      "title": "What exactly is 'N' in cell culture and animal experiments?",
+      "authors": ["Stanley E. Lazic", "Charlie J. Clarke-Williams", "Marcus R. Munafò"],
+      "year": 2018,
+      "venue": "PLoS Biology",
+      "volume_issue_pages": "16(4), e2005282",
+      "doi": "10.1371/journal.pbio.2005282",
+      "canonical_url": "https://doi.org/10.1371/journal.pbio.2005282",
+      "retrieval_url": "https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.2005282&type=printable",
+      "source_type": "original method/perspective paper with empirical survey",
+      "evidence_level": "F",
+      "full_text_status": "Full publisher printable PDF extraction read; metadata cross-checked with PubMed and publisher records.",
+      "local_extraction_path": "/bohr-workspace/user-files/boer/web/What exactly is #_#x2018;N#_#x2019; in c-onjv3ojr.md",
+      "previous_review": {"reused": false, "record": null, "fit": "Added specifically for the diagnosed run/coupon and lot/well nesting problems."},
+      "evidence": [
+        {
+          "locator": "Box 2, p. 6, 'Types of units'; extraction lines 43-46",
+          "quote": "Experimental unit (EU): the entity that is randomly and independently assigned to experimental conditions. The sample size (N) is equal to the number of EUs.",
+          "quote_basis": "verbatim full text; whitespace normalized"
+        },
+        {
+          "locator": "Box 2, p. 6, 'Types of units'; extraction line 46",
+          "quote": "Increasing the number of OUs does not increase the sample size.",
+          "quote_basis": "verbatim full text"
+        }
+      ],
+      "transferable_rule": "Model biological/inferential unit, allocation/treatment unit, and observational unit separately. Genuine replication requires independent allocation, independent treatment application, and no relevant interference; nested readings are subsamples unless those conditions hold.",
+      "limitation": "Biological focus; hierarchical analysis and generalization require scientific judgment. A multilevel model cannot retrospectively create independent treatment units or useful power, and a well is not automatically an EU in every design.",
+      "claim_anchors": ["C04", "C05"],
+      "implementation_implication": "Store parent-child IDs and allocation/treatment/measurement levels. Count N at the justified EU level and emit a pseudoreplication error when wells/coupons/reads are silently substituted for runs/lots/preparations."
+    },
+    {
+      "source_id": "P03-S05",
+      "subquestion_ids": ["SQ08", "SQ09"],
+      "topics": ["sample-size justification", "resource constraints", "sensitivity"],
+      "title": "Sample Size Justification",
+      "authors": ["Daniël Lakens"],
+      "year": 2022,
+      "venue": "Collabra: Psychology",
+      "volume_issue_pages": "8(1), Article 33267",
+      "doi": "10.1525/collabra.33267",
+      "canonical_url": "https://doi.org/10.1525/collabra.33267",
+      "retrieval_url": "https://pure.tue.nl/ws/portalfiles/portal/214011492/collabra_2022_8_1_33267.pdf",
+      "source_type": "original methodological review",
+      "evidence_level": "F",
+      "full_text_status": "Full publisher version-of-record repository PDF extraction read; DOI/date cross-checked with the publisher record.",
+      "local_extraction_path": "/bohr-workspace/user-files/boer/web/collabra_2022_8_1_33267-pdf-j9v98jlg.md",
+      "previous_review": {"reused": true, "record": "#13", "fit": "Directly resolves the difference between a resource-limited N and a statistically justified N."},
+      "evidence": [
+        {
+          "locator": "p. 1, Abstract; extraction lines 13-20",
+          "quote": "In this overview article six approaches are discussed to justify the sample size in a quantitative empirical study: 1) collecting data from (almost) the entire population, 2) choosing a sample size based on resource constraints, 3) performing an a-priori power analysis, 4) planning for a desired accuracy, 5) using heuristics, or 6) explicitly acknowledging the absence of a justification.",
+          "quote_basis": "verbatim full text"
+        },
+        {
+          "locator": "p. 4, Table 3; extraction lines 412-421",
+          "quote": "Report and interpret the width of the confidence interval. What will an estimate with this much uncertainty be useful for?",
+          "quote_basis": "verbatim full text"
+        }
+      ],
+      "transferable_rule": "Declare one or more justification types and the inferential goal. For a resource-limited N, report the cap, critical effect, expected interval width, sensitivity power, and whether the information is still worthwhile; never relabel affordability as power.",
+      "limitation": "No universal numeric N is supplied. Effect size, variance, attrition, and future-meta-analysis assumptions need sources or explicit uncertainty; a small study can be honestly resource-limited yet uninformative for the intended claim.",
+      "claim_anchors": ["C05", "C08"],
+      "implementation_implication": "Add justification_type, goal, effect/variance basis, alpha/power or precision target, attrition, cap, and sensitivity fields. Missing assumptions produce 'not evaluated', never an invented power value."
+    },
+    {
+      "source_id": "P03-S06",
+      "subquestion_ids": ["SQ08", "SQ09"],
+      "topics": ["sample-size justification", "power", "precision"],
+      "title": "Sample Size Planning for Statistical Power and Accuracy in Parameter Estimation",
+      "authors": ["Scott E. Maxwell", "Ken Kelley", "Joseph R. Rausch"],
+      "year": 2008,
+      "venue": "Annual Review of Psychology",
+      "volume_issue_pages": "59, 537-563",
+      "doi": "10.1146/annurev.psych.59.103006.093735",
+      "canonical_url": "https://doi.org/10.1146/annurev.psych.59.103006.093735",
+      "retrieval_url": "https://kenkelley.org/wp-content/uploads/publications/articles/Maxwell_Kelley_Rausch_2008.pdf",
+      "source_type": "original methodological review",
+      "evidence_level": "F",
+      "full_text_status": "Full author-hosted PDF extraction read; structured literature record and PDF metadata agree.",
+      "local_extraction_path": "/bohr-workspace/user-files/boer/web/Sample Size Planning for Statistical Pow-wey1mk5n.md",
+      "previous_review": {"reused": true, "record": "#16", "fit": "Adds a precision alternative to power for calibration/estimation goals and for resource-revision sensitivity."},
+      "evidence": [
+        {
+          "locator": "p. 542, 'Conceptual Foundation for Sample Size Planning for Accuracy'; extraction lines 39-40",
+          "quote": "The basic idea of sample size planning for accuracy (i.e., accuracy in parameter estimation, or AIPE) is based on controlling the width of the confidence interval of interest.",
+          "quote_basis": "verbatim full text; line-break hyphenation normalized"
+        },
+        {
+          "locator": "pp. 542-543; extraction line 51",
+          "quote": "As a result, AIPE requires the specification of 'tolerance,' which is the probability that the interval will be wider than desired.",
+          "quote_basis": "verbatim full text; quotation marks normalized"
+        }
+      ],
+      "transferable_rule": "Permit N to be justified by power, confidence-interval width, or both. Store the parameter, confidence level, target half-width/full-width, variance model, and tolerance for exceeding the desired width, then recompute under each resource scenario.",
+      "limitation": "Formulas are design/model specific and conditional on variance and distributional assumptions; narrow intervals do not ensure unbiased measurement, causal identification, or external validity.",
+      "claim_anchors": ["C05", "C08"],
+      "implementation_implication": "Do not force a power calculation for a calibration-estimation objective. Offer an AIPE target and sensitivity output, but label it unevaluated when model/variance inputs are absent."
+    },
+    {
+      "source_id": "P03-S07",
+      "subquestion_ids": ["SQ08", "SQ09"],
+      "topics": ["factorial designs", "resource management", "interactions", "aliasing"],
+      "title": "Design of Experiments With Multiple Independent Variables: A Resource Management Perspective on Complete and Reduced Factorial Designs",
+      "authors": ["Linda M. Collins", "John J. Dziak", "Runze Li"],
+      "year": 2009,
+      "venue": "Psychological Methods",
+      "volume_issue_pages": "14(3), 202-224",
+      "doi": "10.1037/a0015826",
+      "canonical_url": "https://doi.org/10.1037/a0015826",
+      "retrieval_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2796056/",
+      "source_type": "original method paper",
+      "evidence_level": "A",
+      "full_text_status": "Abstract only in this run: structured PsycInfo abstract plus PubMed/PMC abstract snippets. PMC full text was identified but extraction failed; no worked-table or formula claim is made.",
+      "local_extraction_path": null,
+      "previous_review": {"reused": true, "record": "#22", "fit": "Directly addresses resource reduction without losing sight of interactions and alias structure; evidence level downgraded from previous P to current A."},
+      "evidence": [
+        {
+          "locator": "PsycInfo/PubMed abstract, DOI 10.1037/a0015826",
+          "quote": "Considerations in making design decisions include whether research questions are framed as main effects or simple effects; whether and which effects are aliased (confounded) in a particular design; the number of experimental conditions that must be implemented in a particular design and the number of experimental subjects the design requires to maintain the desired level of statistical power; and the costs associated with implementing experimental conditions and obtaining experimental subjects.",
+          "quote_basis": "verbatim structured abstract returned by paper_search"
+        }
+      ],
+      "transferable_rule": "Choose complete/reduced factorial, single-factor, or separate experiments by jointly comparing scientific estimands, interaction/simple-effect questions, aliases, condition count, independent N/power, and costs—not run count alone.",
+      "limitation": "Abstract-only evidence here; design-specific resolution and worked calculations require full text. Fractional economy is conditional on alias assumptions, and fewer runs do not imply equal information or total cost.",
+      "claim_anchors": ["C06", "C08"],
+      "implementation_implication": "Require an estimand/alias/cost comparison before dropping cells. For Case B, the contract fixes all nine cells, so fractional reduction is not an allowed budget repair."
+    },
+    {
+      "source_id": "P03-S08",
+      "subquestion_ids": ["SQ09"],
+      "topics": ["D-optimal design", "irregular finite domains"],
+      "title": "D-optimal designs",
+      "authors": ["P. F. de Aguiar", "B. Bourguignon", "M. S. Khots", "D. L. Massart", "R. Phan-Than-Luu"],
+      "year": 1995,
+      "venue": "Chemometrics and Intelligent Laboratory Systems",
+      "volume_issue_pages": "30(2), 199-210",
+      "doi": "10.1016/0169-7439(94)00076-X",
+      "canonical_url": "https://doi.org/10.1016/0169-7439(94)00076-X",
+      "retrieval_url": "https://www.sciencedirect.com/science/article/abs/pii/016974399400076X",
+      "source_type": "original tutorial paper",
+      "evidence_level": "A",
+      "full_text_status": "Abstract and abstract snippets only; publisher full text was not read. The previous review's stronger candidate-set/trace claims are not treated as verified here.",
+      "local_extraction_path": null,
+      "previous_review": {"reused": true, "record": "#27", "fit": "Useful for irregular-domain D-optimality, but narrowed because only abstract evidence was accessible."},
+      "evidence": [
+        {
+          "locator": "ScienceDirect abstract, PII 016974399400076X; indexed abstract snippets",
+          "quote": "The D-optimality concept can also be applied to select a design when the classical symmetrical designs cannot be used, such as when the experimental region is irregular in shape, so that the performance of the usual symmetric experimental designs is disappointing.",
+          "quote_basis": "verbatim abstract assembled from two overlapping publisher/index snippets; not a full-text quotation"
+        }
+      ],
+      "transferable_rule": "When classical symmetric designs do not fit the allowable region, permit a model-based D-optimal candidate design, but record the model matrix, candidate region, determinant criterion, and comparison against a feasible classical design.",
+      "limitation": "D-optimality is model- and candidate-region-dependent; it does not certify global prediction, causal adequacy, or constraint feasibility. No exchange algorithm or implementation detail was verified from the abstract.",
+      "claim_anchors": ["C07"],
+      "implementation_implication": "Use only as rationale for a finite-domain option, not as an algorithm specification. The runtime fallback is enumeration of small supplied candidate sets; no new solver is justified by this abstract."
+    },
+    {
+      "source_id": "P03-S09",
+      "subquestion_ids": ["SQ09"],
+      "topics": ["constrained optimal design", "cost constraints", "support points"],
+      "title": "Invited Discussion Paper Constrained Optimization of Experimental Design",
+      "authors": ["R. Dennis Cook", "Valery V. Fedorov"],
+      "year": 1995,
+      "venue": "Statistics",
+      "volume_issue_pages": "26(2), main paper 129-148; discussion continues through p. 178",
+      "doi": "10.1080/02331889508802474",
+      "canonical_url": "https://doi.org/10.1080/02331889508802474",
+      "retrieval_url": "https://www.tandfonline.com/doi/abs/10.1080/02331889508802474",
+      "source_type": "original invited discussion method paper",
+      "evidence_level": "A",
+      "full_text_status": "Abstract and institutional abstract snippets only; full paper was not read.",
+      "local_extraction_path": null,
+      "previous_review": {"reused": false, "record": null, "fit": "Added to make cost/support/auxiliary constraints explicit rather than treating budget as a post-design filter."},
+      "evidence": [
+        {
+          "locator": "Taylor & Francis and University of Minnesota abstract, DOI 10.1080/02331889508802474",
+          "quote": "These constraints may be on the total cost of the experiment, the location of the supporting point, the value of auxiliary objective functions, and so on.",
+          "quote_basis": "verbatim abstract snippet"
+        },
+        {
+          "locator": "Taylor & Francis abstract, DOI 10.1080/02331889508802474",
+          "quote": "The basic idea of the paper is that all corresponding optimization problems can be imbedded in the convex theory of experimental design.",
+          "quote_basis": "verbatim abstract snippet; 'imbedded' retained from source"
+        }
+      ],
+      "transferable_rule": "Put cost, support-location, and auxiliary-objective restrictions into the design problem before optimization; return constraint conflicts and objective tradeoffs instead of selecting an unconstrained optimum and repairing it silently.",
+      "limitation": "Abstract only, and convex continuous-design theory does not by itself solve exact integer runs, nested units, hard schedules, or nonconvex constraints. Pagination differs because some records cite the main paper and others the entire discussion.",
+      "claim_anchors": ["C07", "C08"],
+      "implementation_implication": "Represent hard constraints separately from soft objectives and emit infeasibility/relaxation options. Do not claim convexity or global optimality for the complete laboratory scheduling problem."
+    },
+    {
+      "source_id": "P03-S10",
+      "subquestion_ids": ["SQ09"],
+      "topics": ["finite candidate sets", "constrained designs", "information criteria"],
+      "title": "Construction of constrained experimental designs on finite spaces for a modified Ek-optimality criterion",
+      "authors": ["Dariusz Uciński"],
+      "year": 2020,
+      "venue": "International Journal of Applied Mathematics and Computer Science",
+      "volume_issue_pages": "30(4), 659-677",
+      "doi": "10.34768/amcs-2020-0049",
+      "canonical_url": "https://doi.org/10.34768/amcs-2020-0049",
+      "retrieval_url": "https://zbc.uz.zgora.pl/Content/86180/AMCS_2020_30_4_5.pdf",
+      "source_type": "original algorithm/method paper",
+      "evidence_level": "F",
+      "full_text_status": "Full journal-repository PDF extraction read; metadata cross-checked with ACM/index record.",
+      "local_extraction_path": "/bohr-workspace/user-files/boer/web/AMCS_2020_30_4_5-pdf-tdzspfug.md",
+      "previous_review": {"reused": false, "record": null, "fit": "Added to supply full-text finite-support and resource-constraint evidence missing from the previous abstract-only D-optimal record."},
+      "evidence": [
+        {
+          "locator": "p. 659, Abstract; extraction line 8",
+          "quote": "Such problems arise when experimental designs aiming at minimizing sums of largest asymptotic variances of the least-squares estimators are sought and the design region consists of finitely many support points, subject to the additional constraints that the corresponding design weights are to remain within certain limits.",
+          "quote_basis": "verbatim full text"
+        },
+        {
+          "locator": "pp. 660-661, Introduction; extraction lines 14-15",
+          "quote": "The incorporation of additional linear constraints on the weights is necessary if various resource constraints have to be taken into account.",
+          "quote_basis": "verbatim full text"
+        }
+      ],
+      "transferable_rule": "Define the finite support/candidate network and design weights explicitly, choose an information criterion tied to the estimand, and encode resource bounds as constraints. Check identifiability and criterion behavior after every candidate/weight revision.",
+      "limitation": "The proposed modified-Ek continuous/relaxed design and sensor-network algorithm are not an exact factorial/run scheduler. Candidate discretization can omit good points, advanced solvers exceed the lightweight need, and the paper itself notes constrained finite-space algorithms are less mature.",
+      "claim_anchors": ["C07", "C08"],
+      "implementation_implication": "For small contract-supplied domains, enumerate exact candidates and report feasibility plus estimand/alias effects. Reserve optimal-design scores for cases with an explicit model/criterion; do not import this solver."
+    },
+    {
+      "source_id": "P03-S11",
+      "subquestion_ids": ["SQ08", "SQ09"],
+      "topics": ["sequential revision", "adaptive designs", "inference preservation", "reporting"],
+      "title": "Adaptive designs in clinical trials: why use them, and how to run and report them",
+      "authors": ["Philip Pallmann", "Alun W. Bedding", "Babak Choodari-Oskooei", "Munyaradzi Dimairo", "Laura Flight", "Lisa V. Hampson", "Jane Holmes", "Adrian P. Mander", "Lang'o Odondi", "Matthew R. Sydes", "Sofía S. Villar", "James M. S. Wason", "Christopher J. Weir", "Graham M. Wheeler", "Christina Yap", "Thomas Jaki"],
+      "year": 2018,
+      "venue": "BMC Medicine",
+      "volume_issue_pages": "16, Article 29",
+      "doi": "10.1186/s12916-018-1017-7",
+      "canonical_url": "https://doi.org/10.1186/s12916-018-1017-7",
+      "retrieval_url": "https://eprints.whiterose.ac.uk/128107/1/s12916-018-1017-7.pdf",
+      "source_type": "original methodological guidance/tutorial",
+      "evidence_level": "F",
+      "full_text_status": "Full published-version repository PDF extraction read; DOI and complete author list verified in the paper.",
+      "local_extraction_path": "/bohr-workspace/user-files/boer/web/Adaptive designs in clinical trials- why-crtpt5f4.md",
+      "previous_review": {"reused": true, "record": "#24", "fit": "Directly maps sequential adaptations to prespecification, confidentiality, adjusted inference, simulation, and reporting."},
+      "evidence": [
+        {
+          "locator": "p. 2, 'Why, what and when to adapt in clinical trials'; extraction line 26",
+          "quote": "Scheduled interim looks at the data are allowed while the trial is ongoing, and pre-specified changes to the trial’s course can be made based on analyses of accumulating data, whilst maintaining the validity and integrity of the trial.",
+          "quote_basis": "verbatim full text"
+        },
+        {
+          "locator": "p. 9, 'Type I error rates'; extraction line 103",
+          "quote": "As an example, if unblinded data (with knowledge or use of treatment allocation such that the interim treatment effect can be inferred) are used to adjust the sample size at the interim, then the inflation to the planned type I error can be substantial and needs to be accounted for.",
+          "quote_basis": "verbatim full text"
+        }
+      ],
+      "transferable_rule": "Implement adaptation as a versioned decision tree: scheduled look, data seen/access roles, allowed modification, binding/nonbinding rule, maximum N/resources, stage-combination and adjusted-estimator/CI/p-value method, simulation scenarios, and deviations. Record stage heterogeneity and information leakage.",
+      "limitation": "Clinical tutorial, not one universal algorithm. Adaptations can add operational cost/bias and do not always save resources; adjusted methods are design-specific and unavailable for some designs.",
+      "claim_anchors": ["C09", "C10", "C11"],
+      "implementation_implication": "Separate resource-only revisions from outcome-dependent adaptations. Require a method review for the latter and preserve protocol/version, timing, data access, maximum cap, analysis, and actual versus planned adaptation."
+    },
+    {
+      "source_id": "P03-S12",
+      "subquestion_ids": ["SQ09"],
+      "topics": ["sample-size re-estimation", "promising zone", "sequential inference"],
+      "title": "Adaptive increase in sample size when interim results are promising: A practical guide with examples",
+      "authors": ["Cyrus R. Mehta", "Stuart J. Pocock"],
+      "year": 2011,
+      "venue": "Statistics in Medicine",
+      "volume_issue_pages": "30(28), 3267-3284",
+      "doi": "10.1002/sim.4102",
+      "canonical_url": "https://doi.org/10.1002/sim.4102",
+      "retrieval_url": "https://pubmed.ncbi.nlm.nih.gov/22105690/",
+      "source_type": "original method paper",
+      "evidence_level": "A",
+      "full_text_status": "Abstract and publisher/PubMed snippets only; the repository record was identified but full text was not read.",
+      "local_extraction_path": null,
+      "previous_review": {"reused": false, "record": null, "fit": "Added for the specific inferential problem of increasing N after interim results rather than merely reducing N for budget."},
+      "evidence": [
+        {
+          "locator": "PubMed/Wiley abstract, PMID 22105690, DOI 10.1002/sim.4102",
+          "quote": "If, however, the sample size is only increased when interim results are promising, one can dispense with these non-standard methods of inference.",
+          "quote_basis": "verbatim abstract snippet"
+        }
+      ],
+      "transferable_rule": "Treat sample-size increase after outcome inspection as a specific adaptive method with prespecified zones, conditional-power rule, maximum N, and demonstrated operating characteristics—not as an unrestricted continuation option.",
+      "limitation": "Abstract only; zone boundaries, assumptions, examples, and criticisms were not full-text verified. The quoted promising-zone result is method-specific and must not be generalized to arbitrary unblinded sample-size changes or nonclinical exploratory work.",
+      "claim_anchors": ["C09", "C10"],
+      "implementation_implication": "Reject a generic 'look, then add samples if promising' rule. Require a named validated SSR procedure and simulation/method evidence, or mark the change exploratory/deviation with naive confirmatory inference disallowed."
+    },
+    {
+      "source_id": "P03-S13",
+      "subquestion_ids": ["SQ09"],
+      "topics": ["adaptive design standard", "prospective modifications", "trial integrity"],
+      "title": "Adaptive Designs for Clinical Trials of Drugs and Biologics: Guidance for Industry",
+      "authors": ["U.S. Food and Drug Administration"],
+      "year": 2019,
+      "venue": "U.S. FDA Guidance for Industry, November 2019",
+      "volume_issue_pages": "33-page official PDF",
+      "doi": null,
+      "canonical_url": "https://www.fda.gov/media/78495/download",
+      "retrieval_url": "https://www.fda.gov/media/78495/download",
+      "source_type": "official regulatory guidance",
+      "evidence_level": "O",
+      "full_text_status": "Official 33-page document and November 2019 date identified, but direct and NLM-mirror PDF extraction failed. Only official-document search snippets were read; this is not a full-text review.",
+      "local_extraction_path": null,
+      "previous_review": {"reused": true, "record": "#36", "fit": "Directly distinguishes prospectively planned adaptation from ad hoc revision; evidence level downgraded from previous O with document snippets to strictly official snippets."},
+      "evidence": [
+        {
+          "locator": "FDA guidance, official PDF indexed text, definition of adaptive design",
+          "quote": "For the purposes of this guidance, an adaptive design is defined as a clinical trial design that allows for prospectively planned modifications to one or more",
+          "quote_basis": "verbatim official search snippet; the provider truncates the sentence here, so no completion is supplied"
+        },
+        {
+          "locator": "FDA guidance, official PDF indexed text, sample-size adaptation discussion",
+          "quote": "increased maximum sample size9 relative to a comparable non-adaptive design.",
+          "quote_basis": "verbatim official search snippet; fragment retained explicitly and footnote marker not interpreted"
+        }
+      ],
+      "transferable_rule": "Classify revisions as prospectively planned or unplanned, retain a maximum resource/sample bound, and require prospective statistical/operating-characteristic review for outcome-dependent adaptations.",
+      "limitation": "Only snippets were read, and the guidance is for drug/biologic clinical trials. It does not establish a general nonclinical algorithm or device-failure threshold; the truncated quotes cannot support detailed section-level claims.",
+      "claim_anchors": ["C09", "C10"],
+      "implementation_implication": "Use prospective_planned, unplanned_deviation, and resource_only revision classes plus maximum sample/resource caps. Obtain the full guidance before implementing any detailed regulatory rule."
+    },
+    {
+      "source_id": "P03-S14",
+      "subquestion_ids": ["SQ08", "SQ09"],
+      "topics": ["sequential revision", "data-dependent flexibility", "false positives", "disclosure"],
+      "title": "False-Positive Psychology: Undisclosed Flexibility in Data Collection and Analysis Allows Presenting Anything as Significant",
+      "authors": ["Joseph P. Simmons", "Leif D. Nelson", "Uri Simonsohn"],
+      "year": 2011,
+      "venue": "Psychological Science",
+      "volume_issue_pages": "22(11), 1359-1366",
+      "doi": "10.1177/0956797611417632",
+      "canonical_url": "https://doi.org/10.1177/0956797611417632",
+      "retrieval_url": "https://dmg5c1valy4me.cloudfront.net/wp-content/uploads/2020/09/08145800/simmons-nelson-simonsohn-false_positive_statistics-psycholsci2011.pdf",
+      "source_type": "original simulation/experimental method paper",
+      "evidence_level": "F",
+      "full_text_status": "Full author-hosted PDF extraction read; original 2011 metadata verified separately from a 2024 reprint record.",
+      "local_extraction_path": "/bohr-workspace/user-files/boer/web/simmons-nelson-simonsohn-false_positive_-g53vkm0e.md",
+      "previous_review": {"reused": true, "record": "#18", "fit": "Directly addresses silent inference erosion after data-dependent stopping, exclusion, covariate, condition, and endpoint changes."},
+      "evidence": [
+        {
+          "locator": "p. 1362, 'Requirements for authors', item 1; extraction lines 43-44",
+          "quote": "Authors must decide the rule for terminating data collection before data collection begins and report this rule in the article.",
+          "quote_basis": "verbatim full text"
+        },
+        {
+          "locator": "p. 1362, Table 2; extraction lines 53-58",
+          "quote": "Authors must list all variables collected in a study.",
+          "quote_basis": "verbatim full text"
+        }
+      ],
+      "transferable_rule": "Prespecify stopping, endpoints, conditions, exclusions, covariates, and accumulation; log every post-look change and all alternatives. Label exploratory analyses rather than presenting selected outcomes as confirmatory.",
+      "limitation": "Psychology simulations/examples do not supply a universal alpha correction or universal N. Its 'at least 20 observations per cell or justify cost' proposal is a disclosure heuristic, not a cross-domain design law; transparency alone does not make assumptions valid.",
+      "claim_anchors": ["C09", "C10"],
+      "implementation_implication": "Version stopping and analysis decisions, record data_seen before each change, and trigger confirmatory-inference review after outcome-dependent revisions. Do not impose 20 per cell on the synthetic contracts."
+    }
+  ],
+  "claim_index": [
+    {
+      "claim_id": "C01",
+      "claim": "A testable hypothesis requires an explicit construct-to-observable chain, primary comparison, measurement/unit/timepoint, expected relation, and falsifier; schema completeness or p<alpha is not construct validity.",
+      "source_ids": ["P03-S01"],
+      "case_anchors": ["SYNTH-COLOR-001 residual-based falsification", "SYNTH-ENZYME-003 pH/blocking hypothesis"],
+      "confidence": "high for structural rule; domain validity remains case-specific"
+    },
+    {
+      "claim_id": "C02",
+      "claim": "Control/adjustment choices must follow a declared causal structure, including what not to adjust, rather than automatic inclusion of every measured variable.",
+      "source_ids": ["P03-S02", "P03-S03"],
+      "case_anchors": ["run/order/sheet-position in Case B", "reader/lot/block roles in Case C"],
+      "confidence": "high for review rule; graph correctness is unknown without domain input"
+    },
+    {
+      "claim_id": "C03",
+      "claim": "Each control needs a distinct threat, contrast, acceptance criterion, and supported interpretation; controls are scientific invariants during budget repair unless a reasoned scope change is recorded.",
+      "source_ids": ["P03-S03"],
+      "case_anchors": ["Case A blank versus independent check", "Case B unheated versus sham-handled", "Case C blanks and standards"],
+      "confidence": "high as structural transfer; clinical specifics not transferred"
+    },
+    {
+      "claim_id": "C04",
+      "claim": "N belongs to the independently allocated/treated experimental unit justified by the hypothesis; nested observations do not become independent replication through relabeling or a hierarchical model.",
+      "source_ids": ["P03-S04"],
+      "case_anchors": ["Case B run-level treatment and coupon nesting", "Case C lot-level inference and nested wells", "Case A independently prepared solutions"],
+      "confidence": "high"
+    },
+    {
+      "claim_id": "C05",
+      "claim": "Sample-size justification must name its goal and type. Resource constraints, power, and precision are distinct; unknown effect/variance/design inputs block numeric power/precision claims rather than licensing guesses.",
+      "source_ids": ["P03-S05", "P03-S06", "P03-S04"],
+      "case_anchors": ["No two-lot population/power claim in Case C", "No independent run-replicate claim in Case B"],
+      "confidence": "high"
+    },
+    {
+      "claim_id": "C06",
+      "claim": "Factorial economy must be evaluated against interaction/simple-effect estimands and aliases, not just run count; mandatory full-factorial cells cannot be dropped for convenience.",
+      "source_ids": ["P03-S07"],
+      "case_anchors": ["Case B complete 3x3 temperature-time design and interaction"],
+      "confidence": "moderate-high; abstract-only source"
+    },
+    {
+      "claim_id": "C07",
+      "claim": "Finite allowed values, forbidden combinations, candidate support, hard resource constraints, model terms, and design criterion must be explicit; no silent interpolation or claim of global optimality outside the stated model/domain.",
+      "source_ids": ["P03-S08", "P03-S09", "P03-S10"],
+      "case_anchors": ["Case A reader/volume allowed sets", "Case B nine-cell domain and oven capacities", "Case C dilution and standard sets"],
+      "confidence": "high for structural rule; algorithm choice remains model-specific"
+    },
+    {
+      "claim_id": "C08",
+      "claim": "A resource revision must propagate to N, runs, controls, budget, and schedule and also report the delta in estimand, aliasing, independence, precision/power, and conclusion scope. Feasibility is not inference preservation.",
+      "source_ids": ["P03-S05", "P03-S06", "P03-S07", "P03-S09", "P03-S10"],
+      "case_anchors": ["Case B r=3 to r=2", "Case C technical r=4 to r=3", "Case A preparation r=3 to r=2 and reader revision"],
+      "confidence": "high as review requirement; numerical impact requires case data"
+    },
+    {
+      "claim_id": "C09",
+      "claim": "Sequential outcome-dependent changes require prespecified review/adapt rules, maximum resources, controlled information access, valid stage-wise analysis, and simulation or other operating-characteristic evidence.",
+      "source_ids": ["P03-S11", "P03-S12", "P03-S13", "P03-S14"],
+      "case_anchors": ["Future revisions that inspect readings, as distinct from current prospective price/booking changes"],
+      "confidence": "high for clinical confirmatory settings; structural transfer elsewhere"
+    },
+    {
+      "claim_id": "C10",
+      "claim": "Unplanned data-dependent changes and naive fixed-design estimates/CIs/p-values must not be presented as preserved confirmatory inference; record deviations and use a valid method or downgrade to exploratory.",
+      "source_ids": ["P03-S11", "P03-S12", "P03-S13", "P03-S14"],
+      "case_anchors": ["Any future decision to change dilution/stop after observed enzyme readings"],
+      "confidence": "high; Mehta-Pocock exception is procedure-specific"
+    },
+    {
+      "claim_id": "C11",
+      "claim": "Artifact validity, arithmetic/resource feasibility, inference readiness, and release readiness are separate gates; an unresolved measurement range can block release even when counts and budget pass.",
+      "source_ids": ["P03-S01", "P03-S04", "P03-S11"],
+      "case_anchors": ["Case C missing BP-405 validated absorbance range", "D05 separation of status meanings"],
+      "confidence": "high for the implementation distinction; sources contribute components rather than a clinical ruling on Case C"
+    }
+  ],
+  "direct_implementation_implications": [
+    {
+      "implementation_id": "I01",
+      "priority": "P0",
+      "change": "Add a design-intent object linking hypothesis, construct, primary comparison, outcome/measurand, unit/timepoint, independent variables, expected direction, falsifier, and decision criterion.",
+      "validators": ["Every hypothesis resolves to an observable endpoint and falsifier.", "Every independent/dependent variable has unit, role, and allowed domain/source or explicit unknown."],
+      "claim_ids": ["C01"]
+    },
+    {
+      "implementation_id": "I02",
+      "priority": "P0",
+      "change": "Add BU/EU/OU plus parent_id, allocation_level, treatment_level, measurement_level, interference_assumption, and replicate_type to the experimental-unit model.",
+      "validators": ["N is counted only at justified EU level.", "Nested wells/coupons/reads cannot silently satisfy independent-run/lot/preparation replication.", "Case B emits cell-run confounding when one run per cell; Case C emits no two-lot population/power claim."],
+      "claim_ids": ["C04", "C05"]
+    },
+    {
+      "implementation_id": "I03",
+      "priority": "P0",
+      "change": "Create a control-threat matrix and versioned causal-role/DAG review with treatment, outcome, common cause, mediator, collider, selection, blocking, and unmeasured-assumption roles.",
+      "validators": ["Each control has contrast, threat, linked variables, acceptance, failure action, and inference enabled.", "No covariate is auto-adjusted merely because measured.", "Deleting a mandatory blank/check/sham/standard during revision fails scientific review."],
+      "claim_ids": ["C02", "C03"]
+    },
+    {
+      "implementation_id": "I04",
+      "priority": "P0",
+      "change": "Add sample_size_justification with justification_types, inferential_goal, EU count, effect_size_of_interest and basis, variance basis/model, alpha/power or CI target/tolerance, attrition, resource cap, and sensitivity scenarios.",
+      "validators": ["resource_constraints is not rendered as a priori power.", "Missing effect/variance/design inputs yield not_evaluated and no numeric power/precision claim.", "A budget-driven N reduction recomputes and displays conclusion-scope impact."],
+      "claim_ids": ["C05", "C08"]
+    },
+    {
+      "implementation_id": "I05",
+      "priority": "P0",
+      "change": "Use exact enumeration for small contract-supplied finite domains. Store allowed values, forbidden combinations, model terms/interactions, candidate IDs, hard constraints, soft objective/criterion, and selected-candidate rationale.",
+      "validators": ["Selected values belong to supplied domains; no silent rounding/interpolation.", "All mandatory factorial cells and controls survive.", "Reduced designs expose alias/estimand losses; no global-optimal claim without a demonstrated solver certificate."],
+      "claim_ids": ["C06", "C07"]
+    },
+    {
+      "implementation_id": "I06",
+      "priority": "P0",
+      "change": "Extend change records with inference_impact containing EU/N delta, alias/identifiability delta, precision/power evaluation status, controls/estimands changed, and conclusion_scope_before/after, alongside recomputed budget/schedule deltas.",
+      "validators": ["Resource-only and outcome-dependent revisions are distinguished.", "Feasible after revision cannot imply inference preserved.", "Historical infeasible snapshots remain unchanged."],
+      "claim_ids": ["C08", "C11"]
+    },
+    {
+      "implementation_id": "I07",
+      "priority": "P1",
+      "change": "Add revision_class={resource_only,prospective_outcome_adaptive,unplanned_outcome_deviation,exploratory}, data_seen/access_roles, review_time, allowed_adaptations, stopping/SSR rule version, max_N/resource cap, planned-versus-actual adaptation, analysis_combination_method, and operating_characteristics_evidence.",
+      "validators": ["Outcome-dependent adaptation without a valid prespecified method blocks confirmatory release or is labeled exploratory/deviation.", "A generic 'increase N if promising' rule fails.", "Resource-only revisions do not spuriously trigger clinical alpha-spending requirements but still undergo I06."],
+      "claim_ids": ["C09", "C10"]
+    },
+    {
+      "implementation_id": "I08",
+      "priority": "P0",
+      "change": "Keep artifact_validation_pass, plan_feasible, inference_ready, and release_overall_pass as distinct statuses, with blocking unknowns linked to affected decisions.",
+      "validators": ["Case C remains partial/release-blocked while BP-405 range and final dilution acceptance are unresolved even if arithmetic passes.", "No invented range, readings, reservation, approval, or measured effect is introduced."],
+      "claim_ids": ["C11"]
+    },
+    {
+      "implementation_id": "I09",
+      "priority": "P0",
+      "change": "Implement deterministic lightweight checks first: finite enumeration, exact Decimal arithmetic, per-unit schedule recomputation, and deletion/alias/scope reports. Do not add a heavy optimal-design or adaptive-inference solver.",
+      "validators": ["Offline execution remains possible within runtime limits.", "Abstract-only methods are not encoded as verified formulas.", "Unknown model/criterion produces a transparent unoptimized feasible design rather than a false optimum."],
+      "claim_ids": ["C07", "C08", "C10"]
+    },
+    {
+      "implementation_id": "I10",
+      "priority": "P0",
+      "change": "Add mutation tests: remove a 90C cell or sham control; count three wells as three independent lots; retain r=3 on OV-2; reduce budget by deleting checks; interpolate an unapproved dilution; reduce N without scope delta; add samples after promising readings without a rule; omit effect/variance basis; leave reader range null while claiming complete.",
+      "validators": ["Each mutation produces the intended blocking or scoped-warning outcome, not merely a schema error."],
+      "claim_ids": ["C01", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11"]
+    }
+  ],
+  "conflicts_and_gaps": [
+    {
+      "id": "G01",
+      "type": "scope_transfer",
+      "description": "ICH E10, Pallmann, Mehta-Pocock, and FDA address clinical trials. Their prespecification/integrity structures transfer, but clinical control choices, alpha rules, and regulatory claims do not automatically govern nonclinical calibration, PLA, or enzyme planning.",
+      "action": "Label structural reuse and keep resource-only revisions distinct from outcome-adaptive confirmatory trials."
+    },
+    {
+      "id": "G02",
+      "type": "apparent_method_conflict",
+      "description": "Mehta-Pocock's abstract says a specific promising-only increase can dispense with non-standard inference, whereas Pallmann warns that unblinded sample-size adaptation can inflate type I error and naive adaptive estimates/CIs/p-values can fail.",
+      "resolution": "Not a general license: the former is a particular promising-zone construction; the latter concerns broader adaptations. Require the exact validated procedure and operating characteristics or downgrade the inference."
+    },
+    {
+      "id": "G03",
+      "type": "sample_size_heuristic_conflict",
+      "description": "Simmons et al. propose at least 20 observations per cell or a cost justification, while Lakens treats resource constraints, power, precision, heuristics, and no justification as distinct approaches.",
+      "resolution": "Do not impose 20 per cell. Use the contract's EU structure and an explicit goal/justification; disclose limited information rather than buying pseudoreplicates."
+    },
+    {
+      "id": "G04",
+      "type": "criterion_dependency",
+      "description": "D-, modified-Ek-, power-, precision-, and cost criteria need not select the same design. Uciński also distinguishes criteria that can lose identifiability from the modified criterion intended to avoid that problem.",
+      "resolution": "Require an estimand-linked criterion and report tradeoffs; never call a design universally optimal."
+    },
+    {
+      "id": "G05",
+      "type": "metadata_conflict",
+      "description": "Cook-Fedorov is cited as pp. 129-148 for the main paper and pp. 129-178 when discussion is included.",
+      "resolution": "P03 records main paper 129-148 and explicitly notes the discussion range; DOI is unchanged."
+    },
+    {
+      "id": "G06",
+      "type": "full_text_gap",
+      "description": "P03-S07, S08, S09, and S12 are abstract-only; S13 is official-snippets-only. Direct/PMC/publisher/NLM fetch attempts failed or exceeded extraction limits, and direct curl timed out.",
+      "action": "Do not encode unverified formulas/tables or claim full-text review. Full text is required before implementing detailed factorial-resolution, D-optimal exchange, convex-design, promising-zone, or FDA section rules."
+    },
+    {
+      "id": "G07",
+      "type": "case_quantitative_gap",
+      "description": "The synthetic cases do not provide defensible effect-size, variance, attrition, or target-population inputs for a numeric power/AIPE calculation; Case C has only two lots and Case B one run per cell in the final witness.",
+      "action": "Return not_evaluated with required inputs and scope limits; do not invent power or treat technical replication as a substitute."
+    },
+    {
+      "id": "G08",
+      "type": "algorithm_scope_gap",
+      "description": "The evidence does not supply one lightweight solver that jointly handles exact integer runs, nested randomization, finite candidate sets, deadlines, shared resources, and adaptive inference.",
+      "action": "Use deterministic enumeration and explicit feasibility/scope diagnostics for the current Skill; advanced joint optimization remains a research/implementation task, not a claimed capability."
+    },
+    {
+      "id": "G09",
+      "type": "causal_assumption_gap",
+      "description": "A DAG and control-threat matrix depend on domain assumptions not present in generic schemas; software cannot discover unmeasured confounding or validate interference assumptions.",
+      "action": "Require source/rationale and mark unknown causal roles for clarification instead of auto-adjusting."
+    }
+  ],
+  "completion_assessment": {
+    "operational_hypotheses_variables": "Covered by S01 and C01/I01.",
+    "causal_controls": "Covered by S02-S03 and C02-C03/I03.",
+    "nested_experimental_units": "Covered by S04 and C04/I02.",
+    "sample_size_justification": "Covered by S05-S06 and C05/I04, with quantitative case gap G07.",
+    "finite_candidate_set_constrained_factorial": "Covered by S07-S10 and C06-C08/I05-I06.",
+    "sequential_revision_inference_resource_changes": "Covered by S11-S14 and C09-C10/I07, with clinical transfer and abstract/full-text limitations G01-G02/G06."
+  }
+}

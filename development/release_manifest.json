@@ -1,0 +1,46 @@
+{
+  "schema_version": "experiment-plan-skill-release/v1",
+  "candidate": {
+    "directory": "bohrium/experiment_plan_skill_v2",
+    "archive": "bohrium/experiment_plan_v2_dev/final-candidate-v2.1.2.zip",
+    "archive_sha256": "152524e2e8553bdb67a0149b59389ed49907f1b2e0c819d8eecf7264d0088d2f",
+    "archive_bytes": 73797,
+    "text_files": 15,
+    "uncompressed_bytes": 247898,
+    "largest_file_bytes": 111269,
+    "plan_workbench_version": "2.1.2",
+    "timing_workbench_version": "2.1.0"
+  },
+  "verification": {
+    "mechanism_experiments": {"passed": 60, "total": 60},
+    "core_tests": {"passed": 18, "total": 18, "seeded_delta_roundtrips": 150},
+    "independent_black_box": {"cases_passed": 10, "cases_total": 10, "cli_calls_passed": 19, "cli_calls_total": 19},
+    "stdlib_only_final_behavior_cases": {"passed": 3, "total": 3},
+    "synthetic_behavior_scores": {"baseline": 295, "intermediate": 296, "final": 299, "maximum": 300},
+    "archive_integrity": "passed",
+    "broken_relative_links": 0,
+    "secret_pattern_matches": 0,
+    "cache_files": 0,
+    "symlinks": 0
+  },
+  "dry_run": {
+    "status": "dry_run",
+    "attempt_created": false,
+    "bundle_sha256": "736ae4970ce6a87216669ae19cf2cc4737fc049bc8607054b19f5b65fc61b680",
+    "bundle_bytes": 624855
+  },
+  "official_baseline": {
+    "attempt_id": 180684,
+    "score": 67.6667,
+    "submitted_archive_sha256": "6027b721333a3cb1e6b82391aedbaa79dd5162a97c67a467193eb7a6de9bcb2d",
+    "per_case_failures_available": false
+  },
+  "targeted_research_sources": 50,
+  "formal_resubmission": {
+    "performed": false,
+    "authorized": false,
+    "required_exact_user_phrase": "现在提交"
+  },
+  "github_url_supplied": false,
+  "scope": "Development evidence only; no official score prediction, scientific approval, actual reservation, or measured experimental outcome."
+}

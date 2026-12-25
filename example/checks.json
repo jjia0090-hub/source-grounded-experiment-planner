@@ -1,0 +1,44 @@
+{
+  "schema_version": "plan-checks/v1",
+  "domains": [
+    {"id": "v1-temperature", "result_pointer": "/plans/0/temperature_c", "allowed_values": [20, 25, 30]},
+    {"id": "v1-replicates", "result_pointer": "/plans/0/replicates", "allowed_values": [2, 3]},
+    {"id": "v2-temperature", "result_pointer": "/plans/1/temperature_c", "allowed_values": [20, 25, 30]},
+    {"id": "v2-replicates", "result_pointer": "/plans/1/replicates", "allowed_values": [2, 3]},
+    {"id": "v3-temperature", "result_pointer": "/plans/2/temperature_c", "allowed_values": [20, 25, 30]},
+    {"id": "v3-replicates", "result_pointer": "/plans/2/replicates", "allowed_values": [2, 3]}
+  ],
+  "calculations": [
+    {
+      "id": "v1-cost", "operation": "add",
+      "operands": [{"value": "12.00"}, {"operation": "multiply", "operands": [{"pointer": "/plans/0/replicates"}, {"value": "2.50"}]}],
+      "expected_pointer": "/plans/0/total_cost_cny", "tolerance": "0"
+    },
+    {
+      "id": "v2-cost", "operation": "add",
+      "operands": [{"value": "12.00"}, {"operation": "multiply", "operands": [{"pointer": "/plans/1/replicates"}, {"value": "2.50"}]}],
+      "expected_pointer": "/plans/1/total_cost_cny", "tolerance": "0"
+    },
+    {
+      "id": "v3-cost", "operation": "add",
+      "operands": [{"value": "12.00"}, {"operation": "multiply", "operands": [{"pointer": "/plans/2/replicates"}, {"value": "2.50"}]}],
+      "expected_pointer": "/plans/2/total_cost_cny", "tolerance": "0"
+    }
+  ],
+  "comparisons": [
+    {"id": "v1-budget", "left": {"pointer": "/plans/0/total_cost_cny"}, "operator": "<=", "right": {"value": "20.00"}},
+    {"id": "v2-budget", "left": {"pointer": "/plans/1/total_cost_cny"}, "operator": "<=", "right": {"value": "20.00"}},
+    {"id": "v3-budget", "left": {"pointer": "/plans/2/total_cost_cny"}, "operator": "<=", "right": {"value": "20.00"}}
+  ],
+  "versions": {
+    "id": "candidate-lineage", "collection_pointer": "/plans", "expected_count": 3,
+    "id_key": "version", "parent_key": "parent", "change_records_pointer": "/change_records",
+    "version_key": "version", "changes_key": "changes"
+  },
+  "nonempty_pointers": ["/sources", "/uncertainties"],
+  "forbidden_claims": [
+    {"id": "no-real-quote", "pointer": "/sources/0/note", "patterns": ["actual vendor quote", "已采购", "已批准"]}
+  ],
+  "status_pointer": "/status",
+  "success_values": ["complete"]
+}

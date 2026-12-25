@@ -1,0 +1,73 @@
+{
+  "schema_version": "experiment-plan-research-claim-index/v1",
+  "source_count": 50,
+  "workstreams": {"P01": 12, "P02": 14, "P03": 14, "P04": 10},
+  "claims": [
+    {
+      "id": "C-TIMING",
+      "claim": "Per-unit operations, completion deadlines, capacity and last-read makespan require independent replay.",
+      "sources": ["P01-S01", "P01-S02", "P01-S03", "P01-S05", "P01-S06", "P01-S07", "P01-S08", "P01-S09", "P01-S10", "P01-S11", "P01-S12"],
+      "implementation": ["timing_workbench.py", "references/timing.md"],
+      "verification": ["E42-E54", "E57-E60", "final Case B/C behavior runs"],
+      "limit": "Declared relations are checked; actual throughput, assay tolerances, reservations and optimality are not established."
+    },
+    {
+      "id": "C-DELTA",
+      "claim": "Object-valued guarded changes and sequential deltas can preserve reviewable, exactly replayable revisions.",
+      "sources": ["P02-S01", "P02-S02", "P02-S13", "P02-S14"],
+      "implementation": ["plan_workbench.py diff/replay"],
+      "verification": ["16 core tests", "150 seeded randomized round trips", "E31-E32", "E40"],
+      "limit": "Array deltas are positional and not guaranteed minimal or smaller than snapshots."
+    },
+    {
+      "id": "C-PROVENANCE",
+      "claim": "As-of snapshots and separate annotations reduce retrospective rewriting of historical candidates.",
+      "sources": ["P02-S08", "P02-S09", "P02-S10", "P02-S11", "P02-S12", "P02-S13"],
+      "implementation": ["plan_workbench.py snapshot/annotate", "SKILL.md version workflow"],
+      "verification": ["E33", "E41", "final snapshot/replay review"],
+      "limit": "Hashes are not signatures or immutable storage; lexical checks do not detect every future numeric/value leak."
+    },
+    {
+      "id": "C-SCHEMA",
+      "claim": "Contract validation must state backend capabilities and fail on unsupported or unresolved required features.",
+      "sources": ["P02-S03", "P02-S04", "P02-S05", "P02-S06", "P02-S07", "P04-S09", "P04-S10"],
+      "implementation": ["plan_workbench.py schema backends", "references/checks.md"],
+      "verification": ["E34-E39", "python -S final Case A/B/C validation"],
+      "limit": "The stdlib backend is a tested subset, not full JSON Schema 2020-12 conformance."
+    },
+    {
+      "id": "C-INFERENCE",
+      "claim": "Hypotheses, controls and sample size must be tied to observables, causal threats and independent experimental units.",
+      "sources": ["P03-S01", "P03-S02", "P03-S03", "P03-S04", "P03-S05", "P03-S06"],
+      "implementation": ["references/design.md", "references/quality.md"],
+      "verification": ["baseline/final synthetic behavior comparison", "independent oracle review"],
+      "limit": "The helper cannot prove causal adequacy, source entailment, power or scientific validity."
+    },
+    {
+      "id": "C-REVISION",
+      "claim": "Finite-domain resource revision must report aliases, estimands, EU/N, information and conclusion-scope effects.",
+      "sources": ["P03-S07", "P03-S08", "P03-S09", "P03-S10", "P03-S11", "P03-S12", "P03-S13", "P03-S14"],
+      "implementation": ["references/design.md", "SKILL.md inference-impact workflow"],
+      "verification": ["final Case A/B/C revisions", "independent oracle review"],
+      "limit": "No universal optimum or adaptive-inference procedure is inferred across domains."
+    },
+    {
+      "id": "C-GATES",
+      "claim": "Artifact validity, candidate feasibility, planning completeness and release readiness are distinct states.",
+      "sources": ["P03-C11", "P04-S01", "P04-S03", "P04-S06", "P04-S09"],
+      "implementation": ["SKILL.md three gates", "references/quality.md"],
+      "verification": ["E48-E49", "E55-E56", "three-gate behavior artifacts"],
+      "limit": "Mechanical passes do not establish execution approval or official evaluator success."
+    },
+    {
+      "id": "C-RUNTIME",
+      "claim": "Portable path discovery, early checkpoints, bounded progressive disclosure and real tool lineage improve recoverability.",
+      "sources": ["P04-S01", "P04-S02", "P04-S03", "P04-S04", "P04-S05", "P04-S06", "P04-S07", "P04-S08"],
+      "implementation": ["SKILL.md runtime workflow", "README.md", "run_record.jsonl convention"],
+      "verification": ["stdlib-only behavior validation", "packaging and CLI dry-run"],
+      "limit": "Observed local Skills and CLI conventions are not universal evaluator guarantees."
+    }
+  ],
+  "official_score_claim": null,
+  "synthetic_behavior_score": {"baseline": 295, "candidate": 296, "final": 299, "maximum": 300, "cases": 3}
+}

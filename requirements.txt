@@ -1,0 +1,3 @@
+# Python 3.10+ standard library is sufficient; no pip installation is required.
+# Optional, only when already installed: jsonschema (tested locally with 4.25.1).
+# Optional source tools, only when declared by the runtime: pdftotext/pdftoppm/OCR/renderers.

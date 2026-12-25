@@ -1,0 +1,23 @@
+{
+  "case_id": "SYNTH-EXAMPLE-001",
+  "status": "complete",
+  "plans": [
+    {"version": "v1", "parent": null, "temperature_c": 20, "replicates": 2, "total_cost_cny": 17.0, "duration_min": 40},
+    {"version": "v2", "parent": "v1", "temperature_c": 25, "replicates": 3, "total_cost_cny": 19.5, "duration_min": 50},
+    {"version": "v3", "parent": "v2", "temperature_c": 30, "replicates": 3, "total_cost_cny": 19.5, "duration_min": 50}
+  ],
+  "sources": [
+    {"source_id": "synthetic-case", "locator": "case.json:prospective_resource_contract", "note": "Illustrative scenario input only."}
+  ],
+  "uncertainties": [
+    {"item": "scientific applicability", "reason": "This interface example contains no real scientific source or experimental evidence."}
+  ],
+  "change_records": [
+    {"version": "v2", "parent": "v1", "changes": ["temperature_c", "replicates", "total_cost_cny", "duration_min"]},
+    {"version": "v3", "parent": "v2", "changes": ["temperature_c"]}
+  ],
+  "validation": {
+    "scope": "Illustrative schema and arithmetic only; not scientific, safety, ethics, or official benchmark validation.",
+    "example_expected": "passed"
+  }
+}

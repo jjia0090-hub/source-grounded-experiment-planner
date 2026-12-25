@@ -1,0 +1,432 @@
+{
+  "plan_id": "P02",
+  "status": "complete",
+  "recorded_at_utc": "2026-12-24T18:51:57Z",
+  "subquestion_ids": ["SQ01", "SQ04", "SQ05", "SQ06"],
+  "diagnostic_ids": ["D01", "D04", "D06", "D08", "D09"],
+  "source_count": 14,
+  "stop_condition": {
+    "required": "14 deduplicated official/original sources with exact normative locators",
+    "met": true,
+    "basis": "Fourteen unique canonical URLs: two JSON RFCs, two JSON Schema 2020-12 specifications, three official Python jsonschema documentation pages, two W3C PROV Recommendations, the original FAIR paper, the RO-Crate 1.1 specification, the original RO-Crate paper, one content-addressing RFC, and one merge-patch RFC."
+  },
+  "scope_and_access": {
+    "skill_modified": false,
+    "dependency_constraint": "Python 3.10+ standard library for the baseline; jsonschema and referencing are optional preinstalled adapters, not new requirements.",
+    "full_text_access": false,
+    "access_note": "Targeted web_search results exposed official/original metadata and exact short clause excerpts. web_fetch failed for all attempted documents because the extraction service exhausted its HTML memory budget and its fallback returned HTTP 402; direct curl attempts timed out after 45 seconds. Therefore no source is labeled full-text reviewed.",
+    "behavior_verification": "Local executable probes used the actually installed jsonschema 4.25.1 and Python standard library. Documentation search results identified stable jsonschema documentation as version 4.26.0; these versions are deliberately not conflated."
+  },
+  "sources": [
+    {
+      "source_id": "P02-S01",
+      "title": "JavaScript Object Notation (JSON) Pointer",
+      "resource_type": "normative_standard",
+      "official_or_original": "IETF RFC 6901, Proposed Standard",
+      "creators": ["P. Bryan (editor)", "K. Zyp", "M. Nottingham (editor)"],
+      "publisher": "RFC Editor",
+      "publication_date": "2013-04",
+      "doi": "10.17487/RFC6901",
+      "url": "https://www.rfc-editor.org/rfc/rfc6901.html",
+      "canonical_info_url": "https://www.rfc-editor.org/info/rfc6901/",
+      "access_scope": {"level": "official_indexed_clause_excerpts", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "RFC 6901 §3, Syntax", "quote": "Because the characters '~' (%x7E) and '/' (%x2F) have special meanings in JSON Pointer, '~' needs to be encoded as '~0' and '/' needs to be encoded as '~1' when these characters appear in a reference token.", "supports": ["SQ01", "SQ05", "D01", "D06", "D09"]},
+        {"locator": "RFC 6901 §4, Evaluation", "quote": "Implementations will evaluate each reference token against the document's contents and will raise an error condition if it fails to resolve a concrete value for that token.", "supports": ["SQ01", "D01", "D09"]}
+      ],
+      "transferable_implementation_rule": "Use JSON Pointer as the single internal path representation. Encode '~' before '/', decode '~1' and '~0' only after splitting tokens, preserve numeric object keys as strings, enforce zero-based array indices without leading zeros, and raise a structured unresolved-path error rather than silently skipping.",
+      "stdlib_implementation": "String splitting/replacement, explicit token parser, and recursive dict/list traversal; no package is needed.",
+      "limitations": ["A pointer does not encode provenance or a before/after value.", "Dot-path input needs a separately specified adapter; guessing whether dots or slashes are literal key characters is unsafe.", "RFC 6901 has no JSON Patch '-' append token; that token belongs to patch operations."]
+    },
+    {
+      "source_id": "P02-S02",
+      "title": "JavaScript Object Notation (JSON) Patch",
+      "resource_type": "normative_standard",
+      "official_or_original": "IETF RFC 6902, Proposed Standard",
+      "creators": ["P. Bryan (editor)", "M. Nottingham (editor)"],
+      "publisher": "RFC Editor",
+      "publication_date": "2013-04",
+      "doi": "10.17487/RFC6902",
+      "url": "https://www.rfc-editor.org/rfc/rfc6902.html",
+      "canonical_info_url": "https://www.rfc-editor.org/info/rfc6902/",
+      "access_scope": {"level": "official_indexed_clause_excerpts", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "RFC 6902 §3, Document Structure", "quote": "Operations are applied sequentially in the order they appear in the array.", "supports": ["SQ01", "SQ05", "D06"]},
+        {"locator": "RFC 6902 §4.2, remove", "quote": "The target location MUST exist for the operation to be successful.", "supports": ["SQ01", "SQ05", "D01", "D06"]}
+      ],
+      "transferable_implementation_rule": "Generate deterministic add/remove/replace records in application order; reject missing targets and unsupported operations, apply to a deep copy, and compare the reconstructed value/hash with the declared after state. Retain before values for remove/replace and after values for add/replace in the audit record, even though plain JSON Patch omits remove-before evidence.",
+      "stdlib_implementation": "json, copy.deepcopy, ordered lists, explicit operation dispatch, and hashlib.",
+      "limitations": ["Sequential array indices must be generated and applied carefully; removals are safest from highest to lowest index.", "A diff is not automatically small for tiny documents or insertion-heavy arrays.", "Atomic filesystem commit and patch authenticity are outside RFC 6902."]
+    },
+    {
+      "source_id": "P02-S03",
+      "title": "JSON Schema: A Media Type for Describing JSON Documents",
+      "resource_type": "normative_specification",
+      "official_or_original": "JSON Schema Draft 2020-12 Core specification",
+      "creators": ["Austin Wright", "Henry Andrews", "Ben Hutton", "Greg Dennis"],
+      "publisher": "JSON Schema",
+      "publication_date": "2022-06-16",
+      "version": "2020-12 / draft-bhutton-json-schema-01",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+      "access_scope": {"level": "official_indexed_clause_excerpts", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "Core, section 'Schema Re-Use With \"$defs\"'", "quote": "The \"$defs\" keyword reserves a location for schema authors to inline re-usable JSON Schemas into a more general schema.", "supports": ["SQ06", "D09"]},
+        {"locator": "Core §4.3.1, Extension Vocabularies", "quote": "Unrecognized individual keywords simply have their values collected as annotations, while the behavior with respect to an unrecognized vocabulary can be controlled when declaring which vocabularies are in use.", "supports": ["SQ06", "D08"]}
+      ],
+      "transferable_implementation_rule": "Recursively traverse object properties, array item schemas, combinators, and local $defs/$ref targets with active-reference cycle detection and depth/node budgets. Keep $ref siblings under 2020-12 semantics. Audit declared vocabularies: fail on an unsupported required vocabulary, but do not mislabel every custom annotation keyword as a failed assertion.",
+      "stdlib_implementation": "Recursive functions over dict/list, local JSON Pointer resolution, explicit capability allowlist, and cycle/depth guards.",
+      "limitations": ["A small recursive scaffold is not a complete JSON Schema validator.", "Unknown extension keywords may be annotations; a blanket 'all unknown keywords are invalid' rule would contradict extension semantics.", "External/dynamic references and recursive schemas require explicit resolution and termination policies."]
+    },
+    {
+      "source_id": "P02-S04",
+      "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON",
+      "resource_type": "normative_specification",
+      "official_or_original": "JSON Schema Draft 2020-12 Validation specification",
+      "creators": ["Austin Wright", "Henry Andrews", "Ben Hutton", "Greg Dennis"],
+      "publisher": "JSON Schema",
+      "publication_date": "2022-06-16",
+      "version": "2020-12 / draft-bhutton-json-schema-validation-01",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+      "access_scope": {"level": "official_indexed_clause_excerpts", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "Validation §6.2.4, minimum", "quote": "The value of \"minimum\" MUST be a number, representing an inclusive lower limit for a numeric instance.", "supports": ["SQ06", "D08"]},
+        {"locator": "Validation §6.4.3, uniqueItems", "quote": "Elements in an array value are said to be unique if no two elements of this array are equal.", "supports": ["SQ06", "D08"]},
+        {"locator": "Validation §7, format vocabulary implementation guidance", "quote": "Specifying the Format-Annotation vocabulary and enabling validation in an implementation should not be viewed as being equivalent to specifying the Format-Assertion vocabulary.", "supports": ["SQ06", "D08"]}
+      ],
+      "transferable_implementation_rule": "A claimed validator must cover numeric bounds, string lengths/patterns, array cardinality/uniqueness/contents, object required/property constraints, enum/const, and declared combinators. Record format as annotation-only unless assertion checking is actually enabled.",
+      "stdlib_implementation": "Explicit type-sensitive comparisons, len/re checks with documented dialect limits, canonical-JSON uniqueness for nested values, and recursive allOf/anyOf/oneOf/not outcomes if those keywords are declared supported.",
+      "limitations": ["Python regular expressions and numeric behavior are not a complete ECMA-262/arbitrary-precision implementation.", "Deep JSON equality and bool-versus-number handling need tests.", "A required/type-only check must never be reported as full 2020-12 validation."]
+    },
+    {
+      "source_id": "P02-S05",
+      "title": "Schema Validation",
+      "resource_type": "official_software_documentation",
+      "official_or_original": "Official Python jsonschema documentation",
+      "creators": ["Julian Berman / python-jsonschema project"],
+      "publisher": "Read the Docs",
+      "version": "4.26.0 stable documentation",
+      "url": "https://python-jsonschema.readthedocs.io/en/stable/validate/",
+      "access_scope": {"level": "official_indexed_documentation_excerpts_plus_local_4_25_1_probe", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "Schema Validation, validator selection", "quote": "If no $schema property is found, the default validator class is the latest released draft.", "supports": ["SQ06", "D08"]},
+        {"locator": "Schema Validation, The Validator Interface / iter_errors", "quote": "Lazily yield each of the validation errors in the given instance.", "supports": ["SQ06", "D08"]},
+        {"locator": "Schema Validation, Format Validation", "quote": "By default, as per the specification, no validation is enforced.", "supports": ["SQ06", "D08"]}
+      ],
+      "transferable_implementation_rule": "If jsonschema is already available, select Draft202012Validator explicitly from the declared $schema, call check_schema, collect iter_errors, and construct the validator with FormatChecker only when format assertion is requested. Otherwise invoke the declared stdlib subset or return unsupported/unavailable, never an unqualified pass.",
+      "stdlib_implementation": "The adapter itself needs preinstalled jsonschema; capability detection uses importlib.util/importlib.metadata. The fallback uses only stdlib.",
+      "limitations": ["jsonschema is not standard library and must not become a hidden mandatory dependency.", "Format checking does not prove email deliverability, URI reachability, or real-world validity.", "The local behavior probe used 4.25.1, not the 4.26.0 documentation version."]
+    },
+    {
+      "source_id": "P02-S06",
+      "title": "Handling Validation Errors",
+      "resource_type": "official_software_documentation",
+      "official_or_original": "Official Python jsonschema documentation",
+      "creators": ["Julian Berman / python-jsonschema project"],
+      "publisher": "Read the Docs",
+      "version": "4.26.0 stable documentation",
+      "url": "https://python-jsonschema.readthedocs.io/en/stable/errors/",
+      "access_scope": {"level": "official_indexed_documentation_excerpts_plus_local_4_25_1_probe", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "Handling Validation Errors, anyOf/oneOf discussion", "quote": "With keywords like anyOf, the ValidationError.context attribute can be used to see the sub-errors which caused the failure.", "supports": ["SQ06", "D08"]},
+        {"locator": "Handling Validation Errors, schema paths", "quote": "Since these errors actually came from two separate subschemas, it can be helpful to look at the ValidationError.schema_path attribute as well to see where exactly in the schema each of these errors come from.", "supports": ["SQ06", "D08", "D09"]}
+      ],
+      "transferable_implementation_rule": "Persist instance_pointer, schema_pointer, keyword, message, and nested context for each failure; do not collapse validation to one boolean or only the first exception. Cap error counts/output bytes and report truncation.",
+      "stdlib_implementation": "Lists/dicts, JSON Pointer conversion of deque path components, bounded iteration, and deterministic sorting by path/keyword.",
+      "limitations": ["Best-match selection is useful for display but can hide other failures.", "Unbounded deeply nested errors can exceed runtime/output budgets.", "Message strings can change across jsonschema versions; retain structured keyword and paths for tests."]
+    },
+    {
+      "source_id": "P02-S07",
+      "title": "JSON (Schema) Referencing",
+      "resource_type": "official_software_documentation",
+      "official_or_original": "Official Python jsonschema documentation",
+      "creators": ["Julian Berman / python-jsonschema project"],
+      "publisher": "Read the Docs",
+      "version": "4.26.0 stable documentation",
+      "url": "https://python-jsonschema.readthedocs.io/en/stable/referencing/",
+      "access_scope": {"level": "official_indexed_documentation_excerpts_plus_local_4_25_1_probe", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "JSON (Schema) Referencing, configuration overview", "quote": "Configuring jsonschema for custom referencing behavior is essentially a two step process: Create a referencing.Registry object that behaves the way you wish. Pass the referencing.Registry to your Validator when instantiating it.", "supports": ["SQ06", "D08", "D09"]}
+      ],
+      "transferable_implementation_rule": "Preload only approved local schemas into a registry, pass it explicitly to the validator, prohibit implicit network retrieval in the Skill, and classify unresolved pointers/resources as validation errors or unavailable capabilities rather than success.",
+      "stdlib_implementation": "Without jsonschema/referencing, resolve only local fragment pointers against the loaded root with a cycle detector; reject external and dynamic references explicitly.",
+      "limitations": ["The referencing package is a separate dependency.", "A local-only registry cannot validate contracts that genuinely require unavailable external schemas.", "Retrieval caching alone does not establish trust in remote schemas."]
+    },
+    {
+      "source_id": "P02-S08",
+      "title": "PROV-DM: The PROV Data Model",
+      "resource_type": "normative_recommendation",
+      "official_or_original": "W3C Recommendation",
+      "creators": ["Luc Moreau (editor)", "Paolo Missier (editor)"],
+      "publisher": "W3C",
+      "publication_date": "2013-04-30",
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "access_scope": {"level": "official_indexed_definitions", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "PROV-DM §5.1.1, Entity", "quote": "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary.", "supports": ["SQ04", "D04"]},
+        {"locator": "PROV-DM §5.2.2, Revision", "quote": "A revision is a derivation for which the resulting entity is a revised version of some original.", "supports": ["SQ01", "SQ04", "D04"]}
+      ],
+      "transferable_implementation_rule": "Treat each serialized plan snapshot as a distinct entity with fixed bytes/hash. Link a child to its parent with revision semantics and retain reasons/effects as provenance metadata. Store later annotations as separate entities about the original hash, not by editing the original entity.",
+      "stdlib_implementation": "JSON manifest records with snapshot_id, sha256, parent_id, relation='wasRevisionOf', created_at, and separate annotation records.",
+      "limitations": ["PROV describes relationships; it does not enforce filesystem immutability, authenticity, valid-time semantics, or absence of future-information leakage.", "A generatedAtTime field is not by itself an as-of cutoff guarantee."]
+    },
+    {
+      "source_id": "P02-S09",
+      "title": "PROV-O: The PROV Ontology",
+      "resource_type": "normative_recommendation",
+      "official_or_original": "W3C Recommendation",
+      "creators": ["Timothy Lebo (editor)", "Satya Sahoo (editor)", "Deborah McGuinness (editor)"],
+      "publisher": "W3C",
+      "publication_date": "2013-04-30",
+      "url": "https://www.w3.org/TR/prov-o/",
+      "access_scope": {"level": "official_indexed_definitions", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "PROV-O §3.2, Expanded Properties, prov:hadRevision / prov:wasRevisionOf", "quote": "A revision is a derivation for which the resulting entity is a revised version of some original.", "supports": ["SQ04", "D04"]},
+        {"locator": "PROV-O §3.2, Expanded Properties, prov:specializationOf", "quote": "While prov:specializationOf links a more specific Entity to a more general one", "supports": ["SQ04", "D04"]}
+      ],
+      "transferable_implementation_rule": "Use wasRevisionOf for successive plan entities; do not use it to conflate an immutable snapshot with a later annotation or a general plan concept. A lightweight JSON mapping may use PROV term names but must not claim full PROV-O/RDF conformance without serialization and validation.",
+      "stdlib_implementation": "Stable local identifiers and explicit relation fields in the manifest; optional JSON-LD emission only if required and tested.",
+      "limitations": ["Writing PROV-looking keys in ordinary JSON does not create a valid RDF graph.", "Ontology semantics do not replace access control or tamper-evident storage."]
+    },
+    {
+      "source_id": "P02-S10",
+      "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+      "resource_type": "original_research_article",
+      "official_or_original": "Original FAIR principles paper",
+      "creators": ["Mark D. Wilkinson et al."],
+      "publisher": "Scientific Data 3, 160018",
+      "publication_date": "2016-03-15",
+      "doi": "10.1038/sdata.2016.18",
+      "citation_markdown": "[The FAIR Guiding Principles for scientific data management and stewardship](https://doi.org/10.1038/sdata.2016.18)",
+      "url": "https://www.nature.com/articles/sdata201618",
+      "open_copy_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/",
+      "access_scope": {"level": "original_article_indexed_box_and_metadata", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "Article Box 2, F1 and F2", "quote": "F1. (meta)data are assigned a globally unique and persistent identifier. F2. data are described with rich metadata (defined by R1 below).", "supports": ["SQ04", "SQ05", "D04", "D06"]},
+        {"locator": "Article Box 2, R1.3", "quote": "R1.3. (meta)data meet domain-relevant community standards.", "supports": ["SQ04", "SQ05"]}
+      ],
+      "transferable_implementation_rule": "Give snapshots stable identifiers and rich linkage metadata (case, parent, evidence, created time, digest, contract version). Reuse declared community formats when the output contract permits, rather than inventing an opaque bundle.",
+      "stdlib_implementation": "JSON manifest with hashes, relations, source locators, and schema/contract identifiers.",
+      "limitations": ["A local SHA-256 identifier is not automatically globally persistent or resolvable.", "A local bundle alone does not satisfy searchable registration, access protocols, licensing, preservation, or domain-specific FAIR assessment."]
+    },
+    {
+      "source_id": "P02-S11",
+      "title": "RO-Crate Metadata Specification 1.1",
+      "resource_type": "official_specification",
+      "official_or_original": "RO-Crate community specification",
+      "creators": ["Peter Sefton (editor)", "Eoghan Ó Carragáin (editor)", "Stian Soiland-Reyes (editor)"],
+      "publisher": "Research Object / RO-Crate community",
+      "publication_date": "2021-02-15",
+      "version": "1.1",
+      "url": "https://www.researchobject.org/ro-crate/specification/1.1/",
+      "structure_url": "https://www.researchobject.org/ro-crate/specification/1.1/structure.html",
+      "access_scope": {"level": "official_indexed_structure_clause_and_metadata", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "RO-Crate 1.1, RO-Crate Structure, 'RO-Crate Metadata File (ro-crate-metadata.json)'", "quote": "In new RO-Crates the RO-Crate Metadata File MUST be named ro-crate-metadata.json and appear in the RO-Crate Root.", "supports": ["SQ04", "SQ05", "D04", "D06"]}
+      ],
+      "transferable_implementation_rule": "When a package is requested, place the root metadata at the specified filename and link snapshots, deltas, evidence, and annotations by relative identifiers. For the default lightweight Skill, emit a small manifest first; add RO-Crate only as an optional tested serializer.",
+      "stdlib_implementation": "pathlib, json, and hashlib can write a bounded JSON-LD-shaped graph and files, but semantic validation remains external.",
+      "limitations": ["Writing ro-crate-metadata.json is not proof of RO-Crate conformance.", "Full JSON-LD contextualization, remote contexts, and semantic validation may require non-stdlib tooling.", "RO-Crate packaging does not itself make bytes immutable."]
+    },
+    {
+      "source_id": "P02-S12",
+      "title": "Packaging research artefacts with RO-Crate",
+      "resource_type": "original_research_article",
+      "official_or_original": "Original RO-Crate article",
+      "creators": ["Stian Soiland-Reyes", "Peter Sefton", "Mercè Crosas", "Leyla Jael Castro", "Frederik Coppens", "José M. Fernández", "Daniel Garijo", "Björn Grüning", "Marco La Rosa", "Simone Leo", "Eoghan Ó Carragáin", "Marc Portier", "Ana Trisovic", "RO-Crate Community", "Paul Groth", "Carole Goble"],
+      "publisher": "Data Science 5(2), 97–138",
+      "publication_date": "2022-01-04",
+      "doi": "10.3233/DS-210053",
+      "citation_markdown": "[Packaging research artefacts with RO-Crate](https://doi.org/10.3233/DS-210053)",
+      "url": "https://journals.sagepub.com/doi/10.3233/DS-210053",
+      "preprint_url": "https://arxiv.org/abs/2108.06503",
+      "access_scope": {"level": "structured_literature_record_and_publisher_abstract", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "Article abstract", "quote": "In this paper we introduce RO-Crate, an open, community-driven, and lightweight approach to packaging research artefacts along with their metadata in a machine readable manner.", "supports": ["SQ04", "SQ05"]},
+        {"locator": "Article abstract", "quote": "By applying “just enough” Linked Data standards, RO-Crate simplifies the process of making research outputs FAIR while also enhancing research reproducibility.", "supports": ["SQ04", "SQ05"]}
+      ],
+      "transferable_implementation_rule": "Package only enough structure to make artifacts and relationships machine-readable: immutable snapshot references, compact deltas, source evidence, and retrospective notes. Avoid making full Linked Data processing a prerequisite for the core Skill.",
+      "stdlib_implementation": "A compact JSON manifest and relative file layout are sufficient for the internal checkpoint; optional export can follow RO-Crate.",
+      "limitations": ["The abstract motivates packaging but is not a step-by-step conformance rule.", "Reproducibility claims still depend on complete inputs, code, environment, and source evidence, not packaging alone."]
+    },
+    {
+      "source_id": "P02-S13",
+      "title": "Naming Things with Hashes",
+      "resource_type": "normative_standard",
+      "official_or_original": "IETF RFC 6920, Proposed Standard",
+      "creators": ["S. Farrell", "D. Kutscher", "C. Dannewitz", "B. Ohlman", "A. Keranen", "P. Hallam-Baker"],
+      "publisher": "RFC Editor",
+      "publication_date": "2013-04",
+      "doi": "10.17487/RFC6920",
+      "url": "https://www.rfc-editor.org/rfc/rfc6920.html",
+      "canonical_info_url": "https://www.rfc-editor.org/info/rfc6920/",
+      "access_scope": {"level": "official_indexed_abstract_and_clause_excerpts", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "RFC 6920 Abstract", "quote": "This document defines a set of ways to identify a thing (a digital object in this case) using the output from a hash function.", "supports": ["SQ04", "SQ05", "D04", "D06"]},
+        {"locator": "RFC 6920 §3, Named Information (ni) URI Format", "quote": "Digest Value: The digest value MUST be encoded using the base64url [RFC4648] encoding, with no \"=\" padding.", "supports": ["SQ05", "D06"]},
+        {"locator": "RFC 6920 hash algorithm requirements", "quote": "The sha-256 algorithm as specified in [SHA-256] is mandatory to implement; that is, implementations MUST be able to generate/send and to accept/process names based on a sha-256 hash.", "supports": ["SQ04", "SQ05", "D04", "D06"]}
+      ],
+      "transferable_implementation_rule": "Hash exact stored bytes for integrity and optionally hash deterministic canonical JSON for semantic identity. Store algorithm and digest together and verify on reload. If claiming an ni URI, use base64url without padding; otherwise label the application-specific value plainly as sha256 hex.",
+      "stdlib_implementation": "hashlib.sha256, base64.urlsafe_b64encode(...).rstrip(b'='), and json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False).",
+      "limitations": ["A hash is tamper-evident only against a trusted expected digest; it is not a signature, access control, immutable storage, or proof of authorship.", "Application-specific canonical JSON is not automatically RFC 8785/JCS interoperable, especially for numbers.", "Truncated digests and algorithm agility need explicit policy."]
+    },
+    {
+      "source_id": "P02-S14",
+      "title": "JSON Merge Patch",
+      "resource_type": "normative_standard",
+      "official_or_original": "IETF RFC 7396, Proposed Standard",
+      "creators": ["P. Hoffman", "J. Snell"],
+      "publisher": "RFC Editor",
+      "publication_date": "2014-10",
+      "doi": "10.17487/RFC7396",
+      "url": "https://www.rfc-editor.org/rfc/rfc7396.html",
+      "canonical_info_url": "https://www.rfc-editor.org/info/rfc7396/",
+      "access_scope": {"level": "official_indexed_clause_excerpts", "metadata_verified": true, "quotes_verified": true, "full_text_review": false},
+      "evidence": [
+        {"locator": "RFC 7396 §2, Processing Merge Patch Documents", "quote": "If the patch is anything other than an object, the result will always be to replace the entire target with the entire patch.", "supports": ["SQ05", "D06"]},
+        {"locator": "RFC 7396 §2, Processing Merge Patch Documents", "quote": "Also, it is not possible to patch part of a target that is not an object, such as to replace just some of the values in an array.", "supports": ["SQ05", "D06"]}
+      ],
+      "transferable_implementation_rule": "Do not use merge patch as the primary audit delta. It may be a compact optional update encoding for simple object-only cases, while the reviewable lineage remains explicit add/remove/replace records with before/after evidence and hashes.",
+      "stdlib_implementation": "A small recursive merge is possible, but the Skill should prefer the explicit delta representation for this task.",
+      "limitations": ["Merge-patch null means member removal, so it cannot straightforwardly express setting an object member to JSON null.", "Arrays are replaced wholesale.", "It lacks per-operation before evidence, test guards, and rich sequencing needed for this audit use case."]
+    }
+  ],
+  "executable_probes": [
+    {
+      "probe_id": "P02-PROBE-JSONSCHEMA",
+      "runtime": "Python 3.12; installed jsonschema 4.25.1",
+      "outcome": "pass_with_documented_limits",
+      "observed": {
+        "validator_for_2020_12": "Draft202012Validator",
+        "validator_for_empty_schema": "Draft202012Validator in this runtime",
+        "invalid_minLength_schema": "SchemaError: -1 is less than the minimum of 0",
+        "invalid_instance_errors_without_FormatChecker": 5,
+        "invalid_instance_errors_with_FormatChecker": 7,
+        "without_format_checker": ["minLength at /title", "minimum at /count", "uniqueItems at /items", "minLength at /items/0/name", "minLength at /items/1/name"],
+        "additional_format_errors": ["format at /items/0/email", "format at /items/1/email"],
+        "error_fields_verified": ["absolute_path", "absolute_schema_path", "validator", "message", "context"],
+        "unknown_extension_keyword": "x-future was accepted as a non-assertion annotation",
+        "unresolved_local_ref": "_WrappedReferencingError caused by PointerToNowhere; not a validation pass"
+      },
+      "failed_first_attempt": "Passing format_checker to iter_errors raised TypeError; the corrected and documented construction is Draft202012Validator(schema, format_checker=FormatChecker()).",
+      "limitations": "This is a focused probe, not the official JSON Schema Test Suite, and covers one installed version."
+    },
+    {
+      "probe_id": "P02-PROBE-STDLIB-DELTA",
+      "runtime": "Python standard library only",
+      "outcome": "pass_with_size_caveat",
+      "observed": {
+        "roundtrip": true,
+        "additional_mutation_cases_passed": 4,
+        "escaped_pointer_verified": "/a~1b/~0key",
+        "object_change_paths_hashable": true,
+        "deepcopy_aliasing_test": true,
+        "retrospective_annotation_separate": true,
+        "toy_change_bytes": 266,
+        "toy_whole_before_after_bytes": 186
+      },
+      "limitations": "The toy delta was larger than whole before/after, proving compactness must be measured. The positional array algorithm can emit shifted replacements after middle insertion/removal; keyed/stable-ID arrays need separately tested logic. This helper is not part of the Skill."
+    }
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "P02-R01",
+      "priority": "P0",
+      "addresses": ["SQ01", "D01", "D09"],
+      "title": "Normalize object change entries around JSON Pointer without hashing the objects",
+      "implementation": "Accept the contract's object {path,before,after,downstream_effect}; validate required members and preserve it verbatim. Deep-copy before/after, derive tokens=parse_pointer(path), and index changes by path or tuple(tokens), never set(change_object). Keep op explicit, using missing-field sentinels during processing so JSON null remains a real value. Convert external dot paths only through an explicitly defined adapter.",
+      "acceptance_tests": ["Keys 'a/b' and '~key' produce /a~1b/~0key.", "A dict-valued entry does not raise unhashable type: dict.", "Missing paths, /items/01, and invalid '~2' escapes produce structured errors.", "Mutating source objects after normalization cannot alter recorded values."],
+      "source_ids": ["P02-S01", "P02-S02"],
+      "dependencies": "stdlib"
+    },
+    {
+      "recommendation_id": "P02-R02",
+      "priority": "P0",
+      "addresses": ["SQ06", "D09"],
+      "title": "Generate nested scaffolds recursively with cycle and resource guards",
+      "implementation": "For each declarative field, dispatch on its declared kind. Create a fresh dict for object fields and recurse into every child field; create fresh arrays only under a declared array policy. Follow local $defs/$ref for schema-driven scaffolding, retaining $ref siblings, with an active-reference stack, maximum depth/nodes/array items, and explicit unresolved placeholders. Never reuse a child container between paths.",
+      "acceptance_tests": ["Two nested levels create all required child fields rather than container:null.", "Recursive $ref terminates with an explicit cycle placeholder/error.", "Two sibling objects do not alias.", "An unresolved external reference yields unavailable/unsupported, not a fabricated value."],
+      "source_ids": ["P02-S03", "P02-S07", "P02-S01"],
+      "dependencies": "stdlib for bounded local subset"
+    },
+    {
+      "recommendation_id": "P02-R03",
+      "priority": "P0",
+      "addresses": ["SQ06", "D08"],
+      "title": "Use tiered, fail-closed contract validation",
+      "implementation": "First parse strict JSON and validate the schema itself. Prefer an optional adapter to preinstalled jsonschema Draft202012Validator when present. If absent, run only a declared stdlib subset covering type/required/properties, numeric bounds, string lengths/patterns, array cardinality/uniqueness/items, enum/const, and explicitly implemented combinators. Recursively pre-audit every schema node; any unimplemented assertion keyword, unsupported required vocabulary, unresolved reference, or exceeded budget produces supported=false/blocked/not_validated rather than pass.",
+      "acceptance_tests": ["minLength=1 rejects '' and minimum=1 rejects 0.", "uniqueItems rejects duplicate nested objects independent of key order.", "allOf/anyOf/oneOf/not mutation cases have explicit expected results.", "Unknown $schema, unsupported required $vocabulary, and unavailable jsonschema never yield full-validation pass.", "NaN, Infinity, duplicate keys, and bool-as-integer cases have explicit policies."],
+      "source_ids": ["P02-S03", "P02-S04", "P02-S05", "P02-S07"],
+      "dependencies": "stdlib baseline; optional preinstalled jsonschema + referencing"
+    },
+    {
+      "recommendation_id": "P02-R04",
+      "priority": "P0",
+      "addresses": ["SQ06", "D08", "D09"],
+      "title": "Report structured, complete-enough validation outcomes",
+      "implementation": "Return status per constraint as pass/fail/not_checked/unsupported/error, with instance_pointer, schema_pointer, keyword, message, and nested context. Collect iter_errors when jsonschema is available, cap count and bytes, and set truncated=true when capped. Enable FormatChecker only for requested format assertions and identify formats actually checked. Custom x-* annotations may be reported as unasserted annotations rather than fatal schema errors.",
+      "acceptance_tests": ["A nested error reports both /items/0/name and /properties/items/items/properties/name/minLength.", "Invalid email passes annotation-only mode but fails explicitly enabled FormatChecker mode.", "anyOf retains child context.", "An unresolved $ref raises a classified error and cannot be counted as pass."],
+      "source_ids": ["P02-S04", "P02-S05", "P02-S06", "P02-S07"],
+      "dependencies": "stdlib reporting; optional preinstalled jsonschema"
+    },
+    {
+      "recommendation_id": "P02-R05",
+      "priority": "P1",
+      "addresses": ["SQ04", "D04"],
+      "title": "Freeze as-of snapshots and externalize retrospective annotations",
+      "implementation": "At each version boundary, deep-copy only information available at that cutoff, serialize immediately with allow_nan=false, hash exact bytes, and reload the saved bytes for subsequent comparison. Never regenerate v1/v2 from a final shared template. A later note is {kind:'retrospective', about_snapshot_id, about_sha256, recorded_at, payload}; it must not be inserted into the old snapshot. Link child to parent with wasRevisionOf and record the as-of cutoff separately from annotation time.",
+      "acceptance_tests": ["Scan v1/v2 for v3-only identifiers/conditions and reject leakage.", "Adding an annotation leaves the old snapshot hash unchanged.", "Changing a historical byte fails digest verification.", "Parent links are acyclic and each child's declared parent hash resolves."],
+      "source_ids": ["P02-S08", "P02-S09", "P02-S13"],
+      "dependencies": "stdlib"
+    },
+    {
+      "recommendation_id": "P02-R06",
+      "priority": "P1",
+      "addresses": ["SQ01", "SQ05", "D01", "D06"],
+      "title": "Store bounded leaf deltas plus hashes, and prove reconstruction",
+      "implementation": "Recursively diff objects and positional arrays in deterministic key order. Emit add={path,after}, remove={path,before}, replace={path,before,after}; deep-copy all values. Remove array elements from highest index downward and append additions in order. Include before_sha256, after_sha256, parent_snapshot_id, reasons/downstream_effect, and evidence references. Apply records sequentially to a deep copy and require exact after equality/hash before acceptance. Measure actual bytes and retain a full-snapshot fallback if the delta is larger or exceeds an operation budget.",
+      "acceptance_tests": ["Round-trip randomized JSON values, null add/remove, root replacement, escaped keys, and array insertion/removal.", "Before-guard mismatch rejects the patch without modifying the original.", "Repeated generation yields byte-identical deltas.", "Report delta_bytes, snapshot_bytes, operation_count, and any size fallback rather than claiming universal compression."],
+      "source_ids": ["P02-S01", "P02-S02", "P02-S13", "P02-S14"],
+      "dependencies": "stdlib"
+    },
+    {
+      "recommendation_id": "P02-R07",
+      "priority": "P2",
+      "addresses": ["SQ04", "SQ05", "D04", "D06"],
+      "title": "Use a lightweight manifest; make FAIR/RO-Crate export optional",
+      "implementation": "Manifest entries should carry snapshot_id, exact-byte sha256, canonical-json sha256 if used, parent, as_of, artifact path, contract version, delta reference, and evidence locators. Share immutable evidence by reference where the output contract allows. If packaging is required, export ro-crate-metadata.json at the root and test it; do not add JSON-LD tooling merely to support internal checkpoints.",
+      "acceptance_tests": ["Reload verifies every artifact digest and parent/delta link.", "No duplicated source narrative is needed when a stable evidence reference is permitted.", "Any RO-Crate claim is accompanied by actual root-file and semantic validation evidence.", "No claim of global persistence, FAIR compliance, or immutability is inferred from a local hash."],
+      "source_ids": ["P02-S10", "P02-S11", "P02-S12", "P02-S13"],
+      "dependencies": "stdlib manifest; optional external RO-Crate validator"
+    },
+    {
+      "recommendation_id": "P02-R08",
+      "priority": "P0",
+      "addresses": ["D01", "D04", "D06", "D08", "D09"],
+      "title": "Make adversarial mutation tests the release gate for these mechanisms",
+      "implementation": "Add deterministic tests for object-entry normalization, escaped paths, null versus missing, aliasing, future-content leakage, retrospective hash stability, delta round trips, stale-parent rejection, every supported validation keyword, unsupported keyword outcomes, format on/off, local/external/unresolved references, recursive schema cycles, and error truncation. Run against final serialized bytes and retain the actual report.",
+      "acceptance_tests": ["Each injected fault has a non-pass expected outcome.", "Tests distinguish artifact validity from full JSON Schema support and from scientific feasibility.", "The suite records dependency/version and does not claim official-case generalization."],
+      "source_ids": ["P02-S01", "P02-S02", "P02-S03", "P02-S04", "P02-S05", "P02-S06", "P02-S07", "P02-S08", "P02-S13"],
+      "dependencies": "stdlib unittest/random with fixed seeds; optional jsonschema differential tests"
+    }
+  ],
+  "evidence_matrix": [
+    {"subquestion_id": "SQ01", "diagnostics": ["D01", "D06", "D09"], "source_ids": ["P02-S01", "P02-S02", "P02-S03", "P02-S06"], "conclusion": "Object-valued changes can be normalized deterministically by preserving the object and indexing its validated JSON Pointer path/tokens; real deltas are replayed and checked rather than compared by object hashing.", "completion_condition_assessment": "The deterministic normalizer and mutation-test design are specified and a separate stdlib prototype passed focused tests; the Skill itself was intentionally not modified."},
+    {"subquestion_id": "SQ04", "diagnostics": ["D04"], "source_ids": ["P02-S08", "P02-S09", "P02-S10", "P02-S11", "P02-S12", "P02-S13"], "conclusion": "Snapshot bytes are separate revision entities identified by digests; retrospective annotations are separate records about a prior digest. FAIR and RO-Crate motivate identifiers and packaging but do not enforce as-of isolation.", "completion_condition_assessment": "The snapshot boundary and retrospective metadata are structurally distinct, with hash and future-leak tests specified."},
+    {"subquestion_id": "SQ05", "diagnostics": ["D01", "D06"], "source_ids": ["P02-S01", "P02-S02", "P02-S10", "P02-S11", "P02-S12", "P02-S13", "P02-S14"], "conclusion": "Use explicit add/remove/replace change records with only the required before/after values, snapshot hashes, and shared evidence references. Merge Patch is unsuitable for the primary audit trail because arrays and null semantics lose required precision.", "completion_condition_assessment": "The proposed records contain changed values plus immutable hashes, but compactness is empirical and small-document/array-shift fallbacks remain necessary."},
+    {"subquestion_id": "SQ06", "diagnostics": ["D08", "D09"], "source_ids": ["P02-S03", "P02-S04", "P02-S05", "P02-S06", "P02-S07"], "conclusion": "Full 2020-12 requires more than required/type. An optional official jsonschema adapter provides broad behavior when preinstalled; a stdlib fallback must declare its subset and fail closed on unsupported assertions, unresolved references, formats not checked, and resource-limit exhaustion.", "completion_condition_assessment": "Constraints and unsupported features have explicit outcomes, nested scaffolds recurse, and actual 4.25.1 probes verified key behavior; complete standards conformance is not claimed."}
+  ],
+  "suggested_internal_shapes": {
+    "change_record": {"op": "replace", "path": "/items/0/name", "before": "", "after": "sample A", "downstream_effect": ["recompute labels"], "evidence_refs": ["evidence:contract-01"]},
+    "snapshot_manifest_entry": {"snapshot_id": "plan:v2", "path": "plan_v2.json", "byte_sha256": "<64 lowercase hex>", "canonical_sha256": "<64 lowercase hex or omitted>", "parent_snapshot_id": "plan:v1", "parent_sha256": "<64 lowercase hex>", "relation": "wasRevisionOf", "as_of": "<cutoff supplied by run>", "created_at": "<serialization time>"},
+    "retrospective_annotation": {"kind": "retrospective", "about_snapshot_id": "plan:v1", "about_sha256": "<trusted original digest>", "recorded_at": "<later time>", "payload": {"note": "Later condition; not part of v1 content"}},
+    "validation_issue": {"status": "fail", "instance_pointer": "/count", "schema_pointer": "/properties/count/minimum", "keyword": "minimum", "message": "0 is less than the minimum of 1", "context": []},
+    "unsupported_outcome": {"status": "unsupported", "keyword": "$dynamicRef", "schema_pointer": "/$dynamicRef", "effect": "full JSON Schema validation not claimed"}
+  },
+  "residual_uncertainties": [
+    "Full documents could not be fetched in this runtime; evidence is limited to exact indexed excerpts and structured records, as each source's access_scope states.",
+    "The official jsonschema documentation is 4.26.0 while executable probes used 4.25.1. Pin/version-log the adapter and run conformance tests in the actual target runtime.",
+    "The stdlib delta probe is not a complete JSON Patch implementation and was not installed into the Skill.",
+    "No official hidden-case score or generalization claim follows from these focused tests.",
+    "Cryptographic hashes provide integrity comparison against a trusted digest, not immutable storage, authenticity, global persistence, or FAIR compliance."
+  ]
+}

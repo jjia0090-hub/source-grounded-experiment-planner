@@ -1,0 +1,674 @@
+{
+  "plan_id": "P04",
+  "case_id": "skill-improvement-180684",
+  "subquestion_ids": [
+    "SQ07",
+    "SQ10"
+  ],
+  "status": "complete",
+  "status_scope": "The P04 evidence-collection and synthesis stop condition is met with 10 deduplicated sources. This is not a claim that the baseline Skill, an experiment, or a release has passed validation.",
+  "executed_utc_date": "2026-12-24",
+  "inputs_read": [
+    "research/result.json#question_decomposition[SQ07,SQ10]",
+    "research/result.json#search_plan[P04]",
+    "baseline_skill/SKILL.md",
+    "baseline_skill/README.md",
+    "baseline_skill/SUBMISSION.md",
+    "baseline_skill/references/checks.md",
+    "baseline_skill/references/quality.md",
+    "diagnostics/ten_round_diagnosis.md#D05,D08,D10",
+    "diagnostics/schema_constraint_report.json"
+  ],
+  "source_count": 10,
+  "deduplication": {
+    "method": "One record per distinct inspected document or implementation file. Web result URL, local absolute path, and repository identity were compared; repeated search hits for the Agent Skills specification were merged into P04-S08. Different files in the Playground CLI are retained only when they supply different mechanisms: authoring policy, executable preflight, and submission evidence.",
+    "canonical_ids": [
+      "P04-S01",
+      "P04-S02",
+      "P04-S03",
+      "P04-S04",
+      "P04-S05",
+      "P04-S06",
+      "P04-S07",
+      "P04-S08",
+      "P04-S09",
+      "P04-S10"
+    ],
+    "duplicates_removed": [
+      "Repeated agentskills.io/specification search results",
+      "Repeated Playground CLI command/help views of the bundled authoring guide",
+      "Marketing and generic agent-framework search hits",
+      "Anthropic Skill issue snippets that did not expose the implementation needed for a reusable convention"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "P04-S01",
+      "title": "Paper2Task / Harbor authoring guide bundled with Playground CLI 0.1.61",
+      "source_role": "official_bundled_playground_harbor_guide",
+      "path": "/opt/mamba/lib/node_modules/@paper2arm/playground-cli/skill/paper2arm-forge/SKILL.md",
+      "url": "https://play.bohrium.com/api/docs/authoring-harbor-tasks",
+      "url_access": "The remote URL failed through both web_fetch and direct curl; the quote and line locator below were read only from the installed bundled guide, not from the remote page.",
+      "access_scope": "full_text",
+      "locator": {
+        "lines": "44-46",
+        "section": "Verifier and Oracle"
+      },
+      "quote": "`tests/test.sh` must visibly write `/logs/verifier/reward.json` or `/logs/verifier/reward.txt`; preflight checks the script text but does not execute it. Use absolute paths. Run the Oracle and calibrate full, empty, malformed, hard-coded, and claim-ablated outputs before publication.",
+      "reusable_convention": "Keep bounded static/preflight checks separate from executable Oracle calibration and publication approval. Exercise empty, malformed, hard-coded, and claim-ablated artifacts rather than treating a well-formed package as releasable.",
+      "implementation_limitation": "This guide authors Harbor tasks; it is not the planner's result schema and does not execute scientific review. Its /logs/verifier and tests/** rules must not be copied into a strict case output_contract.",
+      "affects": [
+        {
+          "file": "baseline_skill/SKILL.md",
+          "workflow": "§5 Compile and execute case-derived validation; §6 Finalize",
+          "recommendation": "State that workbench validation is artifact/mechanical evidence only and add a separate development release checklist."
+        },
+        {
+          "file": "baseline_skill/references/quality.md",
+          "workflow": "Q15 Validation integrity and Q16 Artifact consistency",
+          "recommendation": "Require executable held-out, malformed, and claim-ablated development tests before internal release readiness."
+        },
+        {
+          "file": "baseline_skill/SUBMISSION.md",
+          "workflow": "Verified development effects",
+          "recommendation": "Keep synthetic results explicitly distinct from official evaluation and release authorization."
+        }
+      ],
+      "gate_relevance": [
+        "artifact_validation",
+        "release_readiness"
+      ],
+      "tool_lineage": [
+        "T021",
+        "T022"
+      ]
+    },
+    {
+      "source_id": "P04-S02",
+      "title": "Playground CLI task-authoring preflight implementation",
+      "source_role": "official_inspectable_runtime_implementation",
+      "path": "/opt/mamba/lib/node_modules/@paper2arm/playground-cli/src/task-authoring.ts",
+      "url": "https://github.com/Osgood001/playground-cli",
+      "version": "@paper2arm/playground-cli 0.1.61",
+      "access_scope": "full_text",
+      "locator": {
+        "lines": "107-123, 203-208",
+        "section": "validateResources and formatPreflight"
+      },
+      "quote": "A bundled resource path must stay under environment/.",
+      "reusable_convention": "Treat environment/resources.yaml as a declared, bounded input manifest: resolve bundled paths beneath environment/, reject escapes and credentials, inventory hashes, and report errors/warnings without exposing hidden contents. The same implementation says mechanical preflight does not certify scientific correctness.",
+      "implementation_limitation": "The parser intentionally supports only a conservative YAML/TOML subset and performs textual rather than semantic checks. It validates task packages, not plan feasibility. Its optional Forge /app/outputs spelling must not override this planner's actual case paths.",
+      "affects": [
+        {
+          "file": "baseline_skill/SKILL.md",
+          "workflow": "§1 Initialize and §2 Evidence ledger",
+          "recommendation": "Probe the actual manifest and resolve declared resources without assuming a development-machine resources.yaml or permitting path escape."
+        },
+        {
+          "file": "baseline_skill/plan_workbench.py",
+          "workflow": "input_manifest and validation reporting",
+          "recommendation": "Retain SHA-256 inventories and explicit error/warning codes; never label those checks scientific or release proof."
+        },
+        {
+          "file": "baseline_skill/SUBMISSION.md",
+          "workflow": "Packaging hygiene",
+          "recommendation": "Remove generated caches before a future release package; preflight rejects __pycache__ and .pyc artifacts."
+        }
+      ],
+      "gate_relevance": [
+        "artifact_validation",
+        "runtime_adaptability",
+        "release_readiness"
+      ],
+      "tool_lineage": [
+        "T017",
+        "T022",
+        "T050"
+      ]
+    },
+    {
+      "source_id": "P04-S03",
+      "title": "Playground CLI README: submit outputs, traces, and Skill evidence",
+      "source_role": "official_inspectable_playground_submission_documentation",
+      "path": "/opt/mamba/lib/node_modules/@paper2arm/playground-cli/README.md",
+      "url": "https://github.com/Osgood001/playground-cli#readme",
+      "version": "@paper2arm/playground-cli 0.1.61",
+      "access_scope": "full_text",
+      "locator": {
+        "lines": "688-697",
+        "section": "Submit Outputs And Trace / Skill evidence"
+      },
+      "quote": "Only completed native skill-tool calls count as usage evidence.",
+      "reusable_convention": "Bind Skill inclusion to real completed calls and preserve detection evidence, per-file SHA-256 hashes, and the bundled entrypoint in a manifest. Package the trace and Skill evidence atomically; explicit invalid Skill paths fail while missing inferred Skills warn.",
+      "implementation_limitation": "This is a submission-time CLI mechanism, not a requirement to invent tool calls during planning and not evidence of plan quality or a high score. The baseline case contract may have no place for a submission manifest.",
+      "affects": [
+        {
+          "file": "baseline_skill/SKILL.md",
+          "workflow": "§1 checkpointing and §6 finalization",
+          "recommendation": "Append real internal tool lineage under /app/work and reload final artifacts; never synthesize usage evidence."
+        },
+        {
+          "file": "baseline_skill/SUBMISSION.md",
+          "workflow": "Release evidence",
+          "recommendation": "Version and hash Skill files together and use the actual native trajectory for any future Playground submission."
+        }
+      ],
+      "gate_relevance": [
+        "artifact_validation",
+        "release_readiness"
+      ],
+      "tool_lineage": [
+        "T022"
+      ]
+    },
+    {
+      "source_id": "P04-S04",
+      "title": "Installed Personal Skills service README",
+      "source_role": "inspectable_installed_skill_registration_convention",
+      "path": "/bohr-workspace/skills/README.md",
+      "url": null,
+      "access_scope": "full_text",
+      "locator": {
+        "lines": "3-12",
+        "section": "Personal Skills"
+      },
+      "quote": "Global Skill: `<name>/`. Project Skill: `<name>@<workspaceId>/`. `<name>` is lowercase kebab-case (a-z, 0-9, single \"-\"), at most 64 characters, and must equal the `name` in the folder's SKILL.md.",
+      "reusable_convention": "Keep the folder name and SKILL.md frontmatter name consistent, use a portable self-contained directory, write SKILL.md last during registration, and exclude credentials and environment-secret files.",
+      "implementation_limitation": "This is the current workspace service's registration behavior, not proof that every Harbor evaluator uses the same project-suffix mechanism. Registration does not validate output artifacts, plan feasibility, or release quality.",
+      "affects": [
+        {
+          "file": "baseline_skill/SKILL.md",
+          "workflow": "YAML frontmatter and relative resources",
+          "recommendation": "Preserve source-grounded-experiment-planner as the package name and resolve helper/reference files relative to the actual Skill root."
+        },
+        {
+          "file": "baseline_skill/README.md",
+          "workflow": "Dependencies and installation",
+          "recommendation": "Document the portable directory layout and secret-free self-check without treating workspace registration as Harbor scoring."
+        }
+      ],
+      "gate_relevance": [
+        "runtime_adaptability",
+        "release_readiness"
+      ],
+      "tool_lineage": [
+        "T004"
+      ]
+    },
+    {
+      "source_id": "P04-S05",
+      "title": "Installed deep-research-evidence runtime contract",
+      "source_role": "inspectable_installed_agent_skill_runtime_pattern",
+      "path": "/bohr-workspace/skills/deep-research-evidence@9SjonBiEqp1f/references/runtime.md",
+      "url": null,
+      "access_scope": "full_text",
+      "locator": {
+        "lines": "54-66",
+        "section": "状态与可恢复性; 依赖与资源限制"
+      },
+      "quote": "正式执行预算为 64 次模型请求、900 秒、单次响应含推理 16384 tokens。优先使用并行独立检索和共享去重记录，避免重复抓取；保存早期部分结果，再增量完善。",
+      "reusable_convention": "Use an early valid partial checkpoint, incremental immutable work products, shared deduplicated records, and bounded parallel work. Distinguish complete, partial, and failed outcomes and retain real errors.",
+      "implementation_limitation": "The quoted budget belongs to this installed research Skill's declared setting; it is not a universal Playground guarantee. The current task must remain authoritative. These runtime conventions do not establish schedule feasibility or scientific adequacy.",
+      "affects": [
+        {
+          "file": "baseline_skill/SKILL.md",
+          "workflow": "§1 Initialize and §6 Finalize within the execution budget",
+          "recommendation": "Add explicit request/response budgeting and resumable checkpoints while preserving the case's actual limits; reserve a final validation/reload pass."
+        },
+        {
+          "file": "baseline_skill/README.md",
+          "workflow": "Self-check and failure interpretation",
+          "recommendation": "Document partial, infeasible, and execution-failure semantics independently."
+        }
+      ],
+      "gate_relevance": [
+        "plan_feasibility",
+        "runtime_adaptability",
+        "release_readiness"
+      ],
+      "tool_lineage": [
+        "T004"
+      ]
+    },
+    {
+      "source_id": "P04-S06",
+      "title": "Installed deep-research-evidence research_audit.py",
+      "source_role": "inspectable_open_agent_skill_structured_output_audit",
+      "path": "/bohr-workspace/skills/deep-research-evidence@9SjonBiEqp1f/scripts/research_audit.py",
+      "url": null,
+      "version": "research_audit.py 0.2.0",
+      "access_scope": "full_text",
+      "locator": {
+        "lines": "1015-1037",
+        "section": "complete-status tool lineage checks"
+      },
+      "quote": "errors.append(f\"complete result lacks successful tool lineage for plan: {plan_id}\")",
+      "reusable_convention": "Do not permit an unqualified complete result without relevant successful tool lineage. Track verified, failed, and unverified quote counts separately, preserve failed calls, and bind completion to evidence actually produced.",
+      "implementation_limitation": "This auditor targets a deep-research schema, not experimental schedules or budgets. Its structural and quote-containment checks do not prove source entailment, causal adequacy, safety, availability, or release readiness.",
+      "affects": [
+        {
+          "file": "baseline_skill/SKILL.md",
+          "workflow": "§5 validation/status consistency",
+          "recommendation": "Require real final-validator lineage and preserve errors; do not infer feasibility or scientific release from an audit pass."
+        },
+        {
+          "file": "baseline_skill/plan_workbench.py",
+          "workflow": "validation.json status and report metrics",
+          "recommendation": "Expose executed checks, unsupported checks, failure counts, and result SHA-256 rather than a single all-purpose pass Boolean."
+        }
+      ],
+      "gate_relevance": [
+        "artifact_validation",
+        "release_readiness"
+      ],
+      "tool_lineage": [
+        "T004",
+        "T037"
+      ]
+    },
+    {
+      "source_id": "P04-S07",
+      "title": "Installed curve-digitize Bohr/Playground run_case adapter",
+      "source_role": "inspectable_open_agent_skill_conditional_runtime_adapter",
+      "path": "/bohr-workspace/skills/curve-digitize@9SjonBiEqp1f/run_case.py",
+      "url": null,
+      "access_scope": "full_text",
+      "locator": {
+        "lines": "96-125",
+        "section": "main"
+      },
+      "quote": "default_input = Path(\"/input\") if Path(\"/input\").is_dir() else Path.cwd()\n    default_output = Path(\"/app/output\") if Path(\"/app\").is_dir() else Path.cwd() / \"output\"",
+      "reusable_convention": "Use official paths when present, explicit arguments first, portable local fallbacks otherwise, resolve sibling scripts from __file__, probe real imports, and return nonzero while preserving an honest error artifact.",
+      "implementation_limitation": "Do not copy this adapter verbatim: _read_json converts malformed case JSON to {}, and the adapter copies output_contract into result.json, which can violate the baseline's all-and-only contract rule. Its result writes are not atomic and its fallback discovery is domain-specific.",
+      "affects": [
+        {
+          "file": "baseline_skill/SKILL.md",
+          "workflow": "§1 Resolve installed Skill directory and input/resources",
+          "recommendation": "Adopt conditional path discovery and __file__-relative helper resolution, but fail explicitly on malformed or ambiguous case input and never add undeclared fields."
+        },
+        {
+          "file": "baseline_skill/plan_workbench.py",
+          "workflow": "init and error handling",
+          "recommendation": "Retain strict JSON parsing and atomic writes while adding environment-adaptation tests."
+        }
+      ],
+      "gate_relevance": [
+        "artifact_validation",
+        "plan_feasibility",
+        "runtime_adaptability"
+      ],
+      "tool_lineage": [
+        "T023"
+      ]
+    },
+    {
+      "source_id": "P04-S08",
+      "title": "Agent Skills open specification",
+      "source_role": "official_open_agent_skill_format_documentation",
+      "path": null,
+      "url": "https://agentskills.io/specification",
+      "access_scope": "provided_excerpt",
+      "locator": {
+        "html_block": "Specification > File references",
+        "retrieval": "web_search excerpt; full page unavailable through web_fetch and curl"
+      },
+      "quote": "Keep file references one level deep from SKILL.md . Avoid deeply nested reference chains.",
+      "reusable_convention": "Keep the operating procedure in SKILL.md and place directly referenced executable code, references, and assets in shallow, portable directories. The observed specification excerpts also identify SKILL.md as required and scripts/references/assets as optional.",
+      "implementation_limitation": "Only search excerpts were observable, so this source cannot support unobserved frontmatter details or Bohr-specific paths, budgets, dependency installation, scoring, or runtime behavior. Re-verify the full specification before claiming complete conformance.",
+      "affects": [
+        {
+          "file": "baseline_skill/SKILL.md",
+          "workflow": "Resources and limits; links to references/checks.md and references/quality.md",
+          "recommendation": "Retain one-level references and put only imperative status/gate rules in the main Skill; keep implementation detail in checks.md."
+        },
+        {
+          "file": "baseline_skill/README.md",
+          "workflow": "Files and installation",
+          "recommendation": "Keep the directory self-contained and avoid deep reference chains that impede independent reuse."
+        }
+      ],
+      "gate_relevance": [
+        "runtime_adaptability",
+        "release_readiness"
+      ],
+      "tool_lineage": [
+        "T006",
+        "T008",
+        "T015",
+        "T027",
+        "T040",
+        "T041",
+        "T045",
+        "T046"
+      ]
+    },
+    {
+      "source_id": "P04-S09",
+      "title": "python-jsonschema/jsonschema validators.py",
+      "source_role": "genuine_open_source_structured_output_validation_implementation",
+      "path": "/opt/mamba/lib/python3.12/site-packages/jsonschema/validators.py",
+      "url": "https://github.com/python-jsonschema/jsonschema",
+      "version": "jsonschema 4.25.1 (MIT; installed dist-info verified)",
+      "access_scope": "full_text",
+      "locator": {
+        "lines": "1265-1332 and 1335-1410",
+        "section": "validate and validator_for"
+      },
+      "quote": ":func:`~jsonschema.validators.validate` will first verify that the\n    provided schema is itself valid, since not doing so can lead to less\n    obvious error messages and fail in less obvious or consistent ways.",
+      "reusable_convention": "Select a validator from the declared $schema, validate the schema itself, then collect instance errors with stable keyword/path information. Use Draft202012Validator explicitly when that is the contract dialect rather than silently accepting an unknown dialect.",
+      "implementation_limitation": "jsonschema is not declared by the baseline's standard-library-only runtime and has attrs, referencing, jsonschema-specifications, and rpds-py dependencies. Format checks require explicit activation. A schema pass is artifact validation only, never plan feasibility or release readiness.",
+      "affects": [
+        {
+          "file": "baseline_skill/plan_workbench.py",
+          "workflow": "validate_schema and command_validate",
+          "recommendation": "Either extend the stdlib validator and fail loudly on unsupported keywords, or use a declared optional jsonschema backend with check_schema and iter_errors; never silently fall back for an unknown dialect."
+        },
+        {
+          "file": "baseline_skill/references/checks.md",
+          "workflow": "File and invocation; Independent scientific review",
+          "recommendation": "Record validator identity/version, dialect, schema errors, instance errors, unsupported keywords, and format-check scope separately."
+        }
+      ],
+      "gate_relevance": [
+        "artifact_validation"
+      ],
+      "tool_lineage": [
+        "T029",
+        "T030",
+        "T033",
+        "T048"
+      ]
+    },
+    {
+      "source_id": "P04-S10",
+      "title": "python-jsonschema/referencing registry and resolver implementation",
+      "source_role": "genuine_open_source_structured_output_reference_workflow",
+      "path": "/opt/mamba/lib/python3.12/site-packages/referencing/_core.py",
+      "url": "https://github.com/python-jsonschema/referencing",
+      "version": "referencing 0.36.2 (MIT metadata verified)",
+      "access_scope": "full_text",
+      "locator": {
+        "lines": "298-320 and 653-698",
+        "section": "Registry and Resolver.lookup"
+      },
+      "quote": "Pass it a callable which will be called if any URI not present in the\n    registry is accessed. It must either return a `Resource` or else raise a\n    `NoSuchResource` exception indicating that the resource does not exist\n    even according to the retrieval logic.",
+      "reusable_convention": "Resolve references against an explicit immutable registry and make unavailable resources, missing pointers, and unknown anchors typed failures. For this offline Skill, prefer a local-only registry and record unresolved references as validation limitations rather than guessing or retrieving implicitly.",
+      "implementation_limitation": "The installed package is marked Development Status Alpha and adds attrs/rpds-py dependencies. Dynamic network retrieval is inappropriate unless the actual runtime authorizes it. Successful reference resolution still proves neither source entailment nor feasibility or release approval.",
+      "affects": [
+        {
+          "file": "baseline_skill/plan_workbench.py",
+          "workflow": "resolve_ref and validation error handling",
+          "recommendation": "Preserve fail-closed local $ref handling; report remote, missing, and cyclic references explicitly and do not replace them with an empty schema."
+        },
+        {
+          "file": "baseline_skill/SKILL.md",
+          "workflow": "§5 unresolved relations and validation limitations",
+          "recommendation": "Keep unresolved contract references blocking an unqualified complete status while retaining a parseable partial result."
+        }
+      ],
+      "gate_relevance": [
+        "artifact_validation",
+        "runtime_adaptability"
+      ],
+      "tool_lineage": [
+        "T038",
+        "T039",
+        "T042",
+        "T049"
+      ]
+    }
+  ],
+  "three_gate_model": {
+    "artifact_validation": {
+      "question": "Are the final serialized bytes readable and compliant with the actual case contract and executed mechanical relations?",
+      "allowed_states": [
+        "passed",
+        "failed",
+        "execution_failure",
+        "not_run"
+      ],
+      "minimum_evidence": [
+        "final result SHA-256 and reload",
+        "case_id value/type and exact contract keys/types",
+        "validator/tool version and executed check IDs",
+        "all errors, warnings, unsupported keywords, and nonzero tool failures",
+        "actual artifact paths for required companions"
+      ],
+      "does_not_prove": [
+        "schedule/resource feasibility",
+        "source entailment or causal adequacy",
+        "safety, ethics, availability, approval, or measured outcomes",
+        "internal or official release readiness"
+      ],
+      "primary_sources": [
+        "P04-S02",
+        "P04-S06",
+        "P04-S09",
+        "P04-S10"
+      ]
+    },
+    "plan_feasibility": {
+      "question": "Does each candidate have a constraint witness under declared assumptions, a concrete conflict, or unresolved feasibility evidence?",
+      "allowed_states": [
+        "feasible",
+        "conditionally_feasible",
+        "infeasible",
+        "unknown",
+        "not_assessed"
+      ],
+      "minimum_evidence": [
+        "per-candidate finite-domain, arithmetic, budget, dependency, capacity, window, and per-item completion checks",
+        "witness schedule or exact conflicting constraints",
+        "assumptions and unresolved confirmations for conditional feasibility",
+        "revision propagation and independent historical snapshots"
+      ],
+      "does_not_prove": [
+        "artifact schema validity",
+        "reservation, procurement, real availability, or approval",
+        "scientific quality or releasability"
+      ],
+      "historical_rule": "An infeasible historical candidate remains visible and does not get rewritten into a feasible alias. Whether it blocks final completion depends on the actual case contract and the selected final candidate; it never automatically makes the JSON artifact invalid.",
+      "primary_sources": [
+        "P04-S01",
+        "P04-S05",
+        "P04-S07"
+      ]
+    },
+    "release_readiness": {
+      "question": "Have all required scientific, evidence, consistency, risk, human-confirmation, packaging, and independent held-out gates been dispositioned for this deliverable?",
+      "allowed_states": [
+        "ready",
+        "blocked",
+        "not_assessed"
+      ],
+      "minimum_evidence": [
+        "Q01-Q16 pass/fail/not_applicable with reasons and evidence IDs",
+        "no unresolved required artifact error or feasibility conflict for the selected final plan",
+        "full/empty/malformed/hard-coded/claim-ablated and independent held-out development results",
+        "secret/cache-free, hashed, versioned package and real tool/trace lineage",
+        "explicit unresolved safety/ethics/expert/availability decisions"
+      ],
+      "does_not_prove": [
+        "official score or unseen-case generalization",
+        "institutional authorization or experimental execution approval",
+        "server-side package acceptance"
+      ],
+      "composition_rule": "ready requires artifact_validation=passed, the selected final plan feasible or conditionally_feasible with accepted explicit conditions, and every required release gate dispositioned. Any required blocker yields blocked; missing review yields not_assessed. Map this internal state to the current output_contract without adding undeclared result fields.",
+      "primary_sources": [
+        "P04-S01",
+        "P04-S02",
+        "P04-S03",
+        "P04-S06"
+      ]
+    }
+  },
+  "recommendations": [
+    {
+      "recommendation_id": "R01",
+      "priority": "P0",
+      "recommendation": "Replace the single all-purpose overall_pass concept with an internal three-gate report: artifact_validation, per-candidate plan_feasibility, and release_readiness. Keep /app/work/three_gate_report.json when the strict output_contract has no declared place for it.",
+      "source_ids": [
+        "P04-S01",
+        "P04-S06",
+        "P04-S09"
+      ],
+      "affects": [
+        "baseline_skill/plan_workbench.py",
+        "baseline_skill/SKILL.md#§5",
+        "baseline_skill/references/quality.md#Q10,Q14,Q15,Q16"
+      ],
+      "acceptance_test": "Run three mutations: (a) invalid artifact plus feasible witness => artifact failed/release blocked; (b) valid artifact with infeasible v2 but feasible selected v3 => v2 remains infeasible without making JSON invalid; (c) valid feasible final plan plus unresolved required safety/expert gate => release blocked or not_assessed, never ready."
+    },
+    {
+      "recommendation_id": "R02",
+      "priority": "P0",
+      "recommendation": "Close the schema-subset silent-pass defect. Extend the standard-library validator for declared common constraints and emit UNSUPPORTED_SCHEMA_FEATURE for everything unimplemented, or add a declared optional jsonschema backend using validator_for/check_schema/iter_errors. Do not install packages implicitly.",
+      "source_ids": [
+        "P04-S09",
+        "P04-S10"
+      ],
+      "affects": [
+        "baseline_skill/plan_workbench.py#validate_schema,resolve_ref",
+        "baseline_skill/references/checks.md",
+        "baseline_skill/README.md#Dependencies"
+      ],
+      "acceptance_test": "The existing schema_constraint_input mutation must reject empty minLength text and zero minimum count. Also cover maximum/exclusive bounds, multipleOf, string pattern/length, uniqueItems, object property counts, allOf/anyOf/oneOf/not, conditional schemas, unknown $schema, and unresolved/cyclic $ref; compare supported behavior with jsonschema 4.25.1."
+    },
+    {
+      "recommendation_id": "R03",
+      "priority": "P0",
+      "recommendation": "Make validation scope and failure types machine-readable. Preserve the existing documented exit-code meanings (0 pass, 2 validation errors, 1 outer execution failure), but add schema_error, instance_error, unsupported_feature, unresolved_reference, and execution_failure categories instead of collapsing all outcomes.",
+      "source_ids": [
+        "P04-S05",
+        "P04-S06",
+        "P04-S09",
+        "P04-S10"
+      ],
+      "affects": [
+        "baseline_skill/plan_workbench.py",
+        "baseline_skill/references/checks.md#File-and-invocation",
+        "baseline_skill/README.md#Self-check-and-failure-interpretation"
+      ],
+      "acceptance_test": "Malformed JSON, a malformed schema, an invalid instance, an unsupported keyword, an unresolved reference, and an unreadable input must produce distinct report categories and truthful nonzero behavior while retaining parseable reports where possible."
+    },
+    {
+      "recommendation_id": "R04",
+      "priority": "P1",
+      "recommendation": "Add real internal tool lineage at /app/work/run_record.jsonl: unique step_id, actual tool/action, sanitized inputs, ok/error/empty/skipped status, output paths/hashes, errors, and retry links. Require final validation lineage; do not fabricate native Skill calls or put undeclared metadata into result.json.",
+      "source_ids": [
+        "P04-S03",
+        "P04-S06"
+      ],
+      "affects": [
+        "baseline_skill/SKILL.md#§1,§5,§6",
+        "baseline_skill/SUBMISSION.md"
+      ],
+      "acceptance_test": "Delete or corrupt a claimed validation output and confirm complete is blocked. Replay a failed then successful call and confirm both records remain with retry_of linkage and matching output hashes."
+    },
+    {
+      "recommendation_id": "R05",
+      "priority": "P1",
+      "recommendation": "Harden runtime discovery: official /input, /app/work, /app/output, and /skills/weekly-skill remain defaults only when present; resolve plan_workbench.py relative to the Skill entry, treat environment/resources.yaml as optional declared input, reject path escapes/ambiguity, and never auto-run setup.sh or install undeclared dependencies.",
+      "source_ids": [
+        "P04-S01",
+        "P04-S02",
+        "P04-S04",
+        "P04-S07"
+      ],
+      "affects": [
+        "baseline_skill/SKILL.md#§1",
+        "baseline_skill/README.md#Dependencies-and-installation",
+        "baseline_skill/plan_workbench.py#init"
+      ],
+      "acceptance_test": "Run from a different cwd with an alternate Skill root, absent resources.yaml, missing optional PDF tool, ambiguous inputs, malformed case.json, and an escaping resource path. Each must either use a valid explicit fallback or produce a typed honest failure without extra result keys."
+    },
+    {
+      "recommendation_id": "R06",
+      "priority": "P1",
+      "recommendation": "Make the execution budget resumable and case-relative. Checkpoint contract-shaped partial output, input manifest, evidence, each immutable candidate, diffs, and final validation; reserve model requests and response tokens for reload/repair. Use 64 requests/900 seconds/16384 tokens only when the actual task declares them.",
+      "source_ids": [
+        "P04-S05",
+        "P04-S08"
+      ],
+      "affects": [
+        "baseline_skill/SKILL.md#§1,§6",
+        "baseline_skill/README.md#Output"
+      ],
+      "acceptance_test": "Interrupt synthetic runs after initialization, evidence, each candidate, and diff generation; every restart must preserve valid partial JSON, avoid overwriting immutable snapshots, and finish within declared request/time/response limits."
+    },
+    {
+      "recommendation_id": "R07",
+      "priority": "P1",
+      "recommendation": "Use progressive disclosure and compact reusable evidence. Keep the three-gate decision rules in SKILL.md, detailed check grammar in references/checks.md, and shared immutable source/evidence records outside per-version repetition when the contract permits; versions retain choices, deltas, and new risks.",
+      "source_ids": [
+        "P04-S05",
+        "P04-S06",
+        "P04-S08"
+      ],
+      "affects": [
+        "baseline_skill/SKILL.md#§2,§4,Resources-and-limits",
+        "baseline_skill/references/checks.md",
+        "baseline_skill/references/quality.md#Q11,Q12,Q16"
+      ],
+      "acceptance_test": "Verify all SKILL.md file references are one level deep and resolve from the Skill root. On a large synthetic case, confirm shared evidence is not triplicated, version deltas still reconcile to real diffs, and no required evidence is lost."
+    },
+    {
+      "recommendation_id": "R08",
+      "priority": "P1",
+      "recommendation": "Create a development-only release pipeline rather than calling a synthetic validation pass official readiness: unit/mutation/boundary tests, full/empty/malformed/hard-coded/claim-ablated cases, independent held-out cases, final disk reload, secret/cache scan, deterministic hashes, and real submission trace/package dry-run where applicable.",
+      "source_ids": [
+        "P04-S01",
+        "P04-S02",
+        "P04-S03"
+      ],
+      "affects": [
+        "baseline_skill/references/quality.md#Q15,Q16",
+        "baseline_skill/SUBMISSION.md",
+        "baseline_skill/README.md#Maintenance-and-limits"
+      ],
+      "acceptance_test": "A release report lists each gate and blocker. A synthetic 30/30 result cannot set ready if held-out, cache/secret, or final-reload evidence is missing, and no report may infer official scoring from local tests."
+    },
+    {
+      "recommendation_id": "R09",
+      "priority": "P2",
+      "recommendation": "Before a future candidate release, remove generated __pycache__/.pyc content and version/hash the Skill and helper together. This P04 task intentionally did not remove the existing baseline_skill/__pycache__/plan_workbench.cpython-312.pyc file.",
+      "source_ids": [
+        "P04-S02",
+        "P04-S03",
+        "P04-S04"
+      ],
+      "affects": [
+        "baseline_skill/SUBMISSION.md",
+        "baseline_skill/README.md#Maintenance-and-limits"
+      ],
+      "acceptance_test": "A packaging inventory has no generated cache, credentials, development tests, or hidden materials; every included file has SHA-256 and the declared entrypoint resolves from a clean copied directory."
+    }
+  ],
+  "verification": {
+    "source_registry": "10 unique source IDs; 9 local full-text documents/implementations and 1 official-spec provided excerpt.",
+    "jsonschema_oracle": {
+      "tool": "/opt/mamba/bin/python with jsonschema 4.25.1",
+      "schema_check": "passed",
+      "observed_instance_errors": [
+        "/name minLength: '' should be non-empty",
+        "/count minimum: 0 is less than the minimum of 1"
+      ],
+      "interpretation": "Confirms the adaptable artifact-validation mechanism only; no plan or release claim."
+    },
+    "referencing_oracle": {
+      "tool": "/opt/mamba/bin/python with referencing 0.36.2",
+      "reference": "https://invalid.example/missing-schema.json",
+      "observed": "Unresolvable with the default empty Registry; no silent fallback observed"
+    },
+    "candidate_skill_modification": "None. The before/after manifests for all 13 baseline_skill files compared byte-for-byte identical after P04 output creation.",
+    "output_validation": "JSON and JSONL parsed successfully; 10 unique source IDs and 9 recommendations verified; every source has the required fields and resolves to existing tool-lineage IDs; all 9 local quotes matched exact whitespace-normalized source text; P04-S08 remains explicitly excerpt-only; 60 run records have unique step IDs. T057 preserves a path-form-only cmp failure; T058 verified that the absolute-path before/after manifests match.",
+    "network_limitation": "web_fetch failed for all nine requested remote URLs because extraction services returned memory/credit errors; direct curl was also attempted once per URL and timed out after 35 seconds. No repeated curl bypass was attempted. Official local CLI files and installed packages supplied inspectable evidence instead.",
+    "evidence_limitation": "P04-S08 is excerpt-only. No remote page is represented as fully read, and official hidden-case schemas/rubrics remain unavailable."
+  },
+  "candidate_release_assessment": {
+    "artifact_validation": "not_run_by_P04",
+    "plan_feasibility": "not_assessed_by_P04",
+    "release_readiness": "not_assessed_by_P04",
+    "reason": "P04 is a research deliverable. It inspected and behaviorally probed external conventions but did not modify or revalidate the candidate Skill on all cases."
+  }
+}

@@ -1,0 +1,1420 @@
+{
+  "schema_version": "independent-black-box-holdout/v1",
+  "skill_version_observed": "2.1.0",
+  "method": "Novel synthetic UTF-8 inputs; documented CLI only; no source/oracle/official-case access.",
+  "case_count": 10,
+  "cases_passed": 10,
+  "invocation_count": 19,
+  "invocations_passed": 19,
+  "coverage": {
+    "runtime_init_validate": [
+      "H01"
+    ],
+    "literal_unicode_slash_and_pointer_escaping": [
+      "H01",
+      "H02"
+    ],
+    "strict_schema_failures": [
+      "H03"
+    ],
+    "object_valued_versions": [
+      "H04",
+      "H05"
+    ],
+    "delta_replay": [
+      "H06"
+    ],
+    "per_unit_completion_deadline": [
+      "H07"
+    ],
+    "capacity_greater_than_one_event_sweep": [
+      "H08"
+    ],
+    "proposed_throughput_conditional_status": [
+      "H09"
+    ],
+    "occupied_sum_vs_makespan": [
+      "H10"
+    ]
+  },
+  "defects": [
+    {
+      "id": "D01",
+      "severity": "minor",
+      "kind": "documentation/checkpoint semantics",
+      "finding": "init advertised an early partial result but emitted status null; the emitted scaffold failed strict validation until populated.",
+      "evidence": [
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold.json",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold_validation.json"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "minor",
+      "kind": "diagnostic message",
+      "finding": "H03 had eight total errors and seven errors before status consistency, but STATUS_OVERCLAIM reported one unresolved validation error.",
+      "evidence": [
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/validation.json"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "minor",
+      "kind": "manifest provenance on repeated init",
+      "finding": "Repeated init inventoried prior generated reports/scaffolds and the previous manifest itself; the self-entry hash did not match the new manifest bytes.",
+      "evidence": [
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/work/input_manifest.fresh.json",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/work/input_manifest.rerun.json"
+      ]
+    }
+  ],
+  "defect_observations": {
+    "scaffold_status": null,
+    "rerun_manifest_self_entry_count": 1,
+    "rerun_manifest_actual_sha256": "8ab826f758aec5df1f72d9620dca0e1b2c4aaaf0e06d2659a0a1556ef3b570d2",
+    "rerun_manifest_self_hash_valid": false,
+    "h03_error_count_total": 8,
+    "h03_overclaim_messages": [
+      "status 'complete' conflicts with 1 unresolved validation error(s)"
+    ]
+  },
+  "cases": [
+    {
+      "case": "H01",
+      "directory": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive",
+      "invocations": 4,
+      "passed": true,
+      "expected_exits": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "actual_exits": [
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "H02",
+      "directory": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative",
+      "invocations": 1,
+      "passed": true,
+      "expected_exits": [
+        2
+      ],
+      "actual_exits": [
+        2
+      ]
+    },
+    {
+      "case": "H03",
+      "directory": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative",
+      "invocations": 1,
+      "passed": true,
+      "expected_exits": [
+        2
+      ],
+      "actual_exits": [
+        2
+      ]
+    },
+    {
+      "case": "H04",
+      "directory": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive",
+      "invocations": 1,
+      "passed": true,
+      "expected_exits": [
+        0
+      ],
+      "actual_exits": [
+        0
+      ]
+    },
+    {
+      "case": "H05",
+      "directory": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative",
+      "invocations": 1,
+      "passed": true,
+      "expected_exits": [
+        2
+      ],
+      "actual_exits": [
+        2
+      ]
+    },
+    {
+      "case": "H06",
+      "directory": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative",
+      "invocations": 3,
+      "passed": true,
+      "expected_exits": [
+        0,
+        0,
+        2
+      ],
+      "actual_exits": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "case": "H07",
+      "directory": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls",
+      "invocations": 2,
+      "passed": true,
+      "expected_exits": [
+        2,
+        0
+      ],
+      "actual_exits": [
+        2,
+        0
+      ]
+    },
+    {
+      "case": "H08",
+      "directory": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls",
+      "invocations": 2,
+      "passed": true,
+      "expected_exits": [
+        0,
+        2
+      ],
+      "actual_exits": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "H09",
+      "directory": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls",
+      "invocations": 2,
+      "passed": true,
+      "expected_exits": [
+        0,
+        2
+      ],
+      "actual_exits": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "H10",
+      "directory": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls",
+      "invocations": 2,
+      "passed": true,
+      "expected_exits": [
+        0,
+        2
+      ],
+      "actual_exits": [
+        0,
+        2
+      ]
+    }
+  ],
+  "invocations_detail": [
+    {
+      "case": "H01",
+      "invocation": "init",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "init",
+        "--case",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/case.json",
+        "--task",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/task.md",
+        "--work",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/work",
+        "--output",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "exit_match": true,
+      "expected_status": null,
+      "expected_codes": [],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"initialized\", \"contract_kind\": \"json_schema\", \"output\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold.json\", \"manifest\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/work/input_manifest.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H01_init.log",
+      "expectation_match": true
+    },
+    {
+      "case": "H01",
+      "invocation": "validate_scaffold",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "validate",
+        "--case",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/case.json",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/checks.json",
+        "--schema-backend",
+        "auto",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold_validation.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "exit_match": true,
+      "expected_status": "failed",
+      "expected_codes": [
+        "SCHEMA_VALIDATION",
+        "INPUT_ERROR"
+      ],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"failed\", \"errors\": 5, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold_validation.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H01_validate_scaffold.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold_validation.json",
+      "report_exists": true,
+      "report_sha256": "9aa94bad537ab0d6b999e0e10ebf34f21d85e48c0036ee2032eff49d5e82b6da",
+      "report_status": "failed",
+      "finding_codes": [
+        "SCHEMA_VALIDATION",
+        "SCHEMA_VALIDATION",
+        "SCHEMA_VALIDATION",
+        "SCHEMA_VALIDATION",
+        "INPUT_ERROR"
+      ],
+      "warning_codes": [],
+      "observed_summary": {},
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H01",
+      "invocation": "validate",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "validate",
+        "--case",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/case.json",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/result.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/checks.json",
+        "--schema-backend",
+        "auto",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/validation.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "exit_match": true,
+      "expected_status": "passed",
+      "expected_codes": [],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/validation.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H01_validate.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/validation.json",
+      "report_exists": true,
+      "report_sha256": "7868270fa9ff49721a16d8aabc192c0af8b707a3d9cd39bfe46180d729addb3e",
+      "report_status": "passed",
+      "finding_codes": [],
+      "warning_codes": [],
+      "observed_summary": {},
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H01",
+      "invocation": "init_rerun",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "init",
+        "--case",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/case.json",
+        "--task",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/task.md",
+        "--work",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/work",
+        "--output",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "exit_match": true,
+      "expected_status": null,
+      "expected_codes": [],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"initialized\", \"contract_kind\": \"json_schema\", \"output\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold.json\", \"manifest\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/work/input_manifest.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H01_init_rerun.log",
+      "expectation_match": true
+    },
+    {
+      "case": "H02",
+      "invocation": "validate",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "validate",
+        "--case",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative/case.json",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative/result.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative/checks.json",
+        "--schema-backend",
+        "auto",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative/validation.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "exit_match": true,
+      "expected_status": "failed",
+      "expected_codes": [
+        "EMPTY_REQUIRED"
+      ],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative/validation.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H02_validate.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative/validation.json",
+      "report_exists": true,
+      "report_sha256": "e234f2af298315aff762b5ad6edaed3847271f9968bfb7047334399cf47ccf72",
+      "report_status": "failed",
+      "finding_codes": [
+        "EMPTY_REQUIRED",
+        "STATUS_OVERCLAIM"
+      ],
+      "warning_codes": [],
+      "observed_summary": {},
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H03",
+      "invocation": "validate",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "validate",
+        "--case",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/case.json",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/result.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/checks.json",
+        "--schema-backend",
+        "auto",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/validation.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "exit_match": true,
+      "expected_status": "failed",
+      "expected_codes": [
+        "CASE_ID",
+        "SCHEMA_VALIDATION"
+      ],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"failed\", \"errors\": 8, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/validation.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H03_validate.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/validation.json",
+      "report_exists": true,
+      "report_sha256": "3d1cfd92b20a342f569cd906ed4549049cf7f8c1b58f064cc51e352ee93a9564",
+      "report_status": "failed",
+      "finding_codes": [
+        "CASE_ID",
+        "SCHEMA_VALIDATION",
+        "SCHEMA_VALIDATION",
+        "SCHEMA_VALIDATION",
+        "SCHEMA_VALIDATION",
+        "SCHEMA_VALIDATION",
+        "EMPTY_REQUIRED",
+        "STATUS_OVERCLAIM"
+      ],
+      "warning_codes": [],
+      "observed_summary": {},
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H04",
+      "invocation": "validate",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "validate",
+        "--case",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive/case.json",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive/result.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive/checks.json",
+        "--schema-backend",
+        "auto",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive/validation.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "exit_match": true,
+      "expected_status": "passed",
+      "expected_codes": [],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive/validation.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H04_validate.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive/validation.json",
+      "report_exists": true,
+      "report_sha256": "030f483a08903404b560d02348c1f8c4b060dad6ca9b1f289cf9b7f05cb0a391",
+      "report_status": "passed",
+      "finding_codes": [],
+      "warning_codes": [],
+      "observed_summary": {},
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H05",
+      "invocation": "validate",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "validate",
+        "--case",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative/case.json",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative/result.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative/checks.json",
+        "--schema-backend",
+        "auto",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative/validation.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "exit_match": true,
+      "expected_status": "failed",
+      "expected_codes": [
+        "CHANGE_BEFORE_MISMATCH"
+      ],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative/validation.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H05_validate.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative/validation.json",
+      "report_exists": true,
+      "report_sha256": "ef805f16ac164b8205ac4ca415251e60cd98721d9c4f2530a9cfae2639d582a4",
+      "report_status": "failed",
+      "finding_codes": [
+        "CHANGE_BEFORE_MISMATCH",
+        "STATUS_OVERCLAIM"
+      ],
+      "warning_codes": [],
+      "observed_summary": {},
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H06",
+      "invocation": "diff",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "diff",
+        "--before",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/before.json",
+        "--after",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/after.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/delta.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "exit_match": true,
+      "expected_status": null,
+      "expected_codes": [],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"completed\", \"change_count\": 6, \"delta_bytes\": 511, \"after_bytes\": 157, \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/delta.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H06_diff.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/delta.json",
+      "report_exists": true,
+      "report_sha256": "dada113b37c3142517fb770463e4757c690425cf40c9af7c9bf5634ccb8914a6",
+      "report_status": null,
+      "finding_codes": [],
+      "warning_codes": [],
+      "observed_summary": {},
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H06",
+      "invocation": "replay",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "replay",
+        "--before",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/before.json",
+        "--delta",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/delta.json",
+        "--after",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/after.json",
+        "--output",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/replayed.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/replay.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "exit_match": true,
+      "expected_status": "completed",
+      "expected_codes": [],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"completed\", \"operation_count\": 6, \"output\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/replayed.json\", \"after_sha256\": \"07e4733575b91cc7238e25e2829849f5cfa9de903149dae327279907c374d953\", \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/replay.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H06_replay.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/replay.json",
+      "report_exists": true,
+      "report_sha256": "ec2ed0d91f8bf41bee7a0e02bcdf3df2b13edbf8a3a1d63d12326c386d95d59d",
+      "report_status": "completed",
+      "finding_codes": [],
+      "warning_codes": [],
+      "observed_summary": {},
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H06",
+      "invocation": "stale_replay",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/plan_workbench.py",
+        "replay",
+        "--before",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/stale_before.json",
+        "--delta",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/delta.json",
+        "--after",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/after.json",
+        "--output",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/stale_replayed.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/stale_replay.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "exit_match": true,
+      "expected_status": "failed",
+      "expected_codes": [
+        "STALE_BEFORE"
+      ],
+      "expected_warnings": [],
+      "expected_summary": {},
+      "stdout": "{\"status\": \"failed\", \"error\": \"declared before exact-byte hash does not match\", \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/stale_replay.json\"}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H06_stale_replay.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/stale_replay.json",
+      "report_exists": true,
+      "report_sha256": "94607233658ba14355d112f7018270ba1691838300416d5c1b764e074b472c51",
+      "report_status": "failed",
+      "finding_codes": [
+        "STALE_BEFORE"
+      ],
+      "warning_codes": [],
+      "observed_summary": {},
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H07",
+      "invocation": "late",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/timing_workbench.py",
+        "validate",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/late.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/timing_checks.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/late_report.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "exit_match": true,
+      "expected_status": "infeasible",
+      "expected_codes": [
+        "DEADLINE_EXCEEDED"
+      ],
+      "expected_warnings": [],
+      "expected_summary": {
+        "makespan": 21
+      },
+      "stdout": "{\"errors\": 1, \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/late_report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H07_late.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/late_report.json",
+      "report_exists": true,
+      "report_sha256": "78fdfd258bbd3ca81595c35d19bb459baf028db0522b8acd964dfa13bf0e4ef0",
+      "report_status": "infeasible",
+      "finding_codes": [
+        "DEADLINE_EXCEEDED"
+      ],
+      "warning_codes": [],
+      "observed_summary": {
+        "first_start": 0,
+        "last_stop": 12,
+        "last_read": 21,
+        "last_required_event_end": 21,
+        "makespan": 21,
+        "operation_duration_sum": 9,
+        "late_units": [
+          "单元-α"
+        ],
+        "max_demand": 1,
+        "max_demand_by_resource": {
+          "移液器": 1,
+          "读数器": 1
+        },
+        "operation_count": 3,
+        "time_mode": "numeric",
+        "time_unit": "min",
+        "duration_unit": "min"
+      },
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H07",
+      "invocation": "on_time",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/timing_workbench.py",
+        "validate",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/on_time.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/timing_checks.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/on_time_report.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "exit_match": true,
+      "expected_status": "feasible",
+      "expected_codes": [],
+      "expected_warnings": [],
+      "expected_summary": {
+        "makespan": 20
+      },
+      "stdout": "{\"errors\": 0, \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/on_time_report.json\", \"status\": \"feasible\", \"unknowns\": 0, \"warnings\": 0}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H07_on_time.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/on_time_report.json",
+      "report_exists": true,
+      "report_sha256": "5728d2f7ead0da821d17c2bb7b2859bbf6d84fab737fdf080ec9f3986d7df8f2",
+      "report_status": "feasible",
+      "finding_codes": [],
+      "warning_codes": [],
+      "observed_summary": {
+        "first_start": 0,
+        "last_stop": 12,
+        "last_read": 20,
+        "last_required_event_end": 20,
+        "makespan": 20,
+        "operation_duration_sum": 9,
+        "late_units": [],
+        "max_demand": 1,
+        "max_demand_by_resource": {
+          "移液器": 1,
+          "读数器": 1
+        },
+        "operation_count": 3,
+        "time_mode": "numeric",
+        "time_unit": "min",
+        "duration_unit": "min"
+      },
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H08",
+      "invocation": "within_capacity",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/timing_workbench.py",
+        "validate",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/within_capacity.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/timing_checks.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/within_capacity_report.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "exit_match": true,
+      "expected_status": "feasible",
+      "expected_codes": [],
+      "expected_warnings": [],
+      "expected_summary": {
+        "max_demand": 2,
+        "operation_duration_sum": 22
+      },
+      "stdout": "{\"errors\": 0, \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/within_capacity_report.json\", \"status\": \"feasible\", \"unknowns\": 0, \"warnings\": 0}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H08_within_capacity.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/within_capacity_report.json",
+      "report_exists": true,
+      "report_sha256": "c84fdaa2d2f7676442a19c6304ee5a8a15b3347cb34c826acef55564959abf01",
+      "report_status": "feasible",
+      "finding_codes": [],
+      "warning_codes": [],
+      "observed_summary": {
+        "first_start": 0,
+        "last_stop": null,
+        "last_read": 12,
+        "last_required_event_end": 12,
+        "makespan": 12,
+        "operation_duration_sum": 22,
+        "late_units": [],
+        "max_demand": 2,
+        "max_demand_by_resource": {
+          "并行槽": 2
+        },
+        "operation_count": 3,
+        "time_mode": "numeric",
+        "time_unit": "min",
+        "duration_unit": "min"
+      },
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H08",
+      "invocation": "over_capacity",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/timing_workbench.py",
+        "validate",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/over_capacity.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/timing_checks.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/over_capacity_report.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "exit_match": true,
+      "expected_status": "infeasible",
+      "expected_codes": [
+        "RESOURCE_OVERCAPACITY"
+      ],
+      "expected_warnings": [],
+      "expected_summary": {
+        "max_demand": 3
+      },
+      "stdout": "{\"errors\": 1, \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/over_capacity_report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H08_over_capacity.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/over_capacity_report.json",
+      "report_exists": true,
+      "report_sha256": "02c3d2048798e4080ffc770791cdbd31ffb95fd12e0d11fb6eba07403ee32ca6",
+      "report_status": "infeasible",
+      "finding_codes": [
+        "RESOURCE_OVERCAPACITY"
+      ],
+      "warning_codes": [],
+      "observed_summary": {
+        "first_start": 0,
+        "last_stop": null,
+        "last_read": 12,
+        "last_required_event_end": 12,
+        "makespan": 12,
+        "operation_duration_sum": 23,
+        "late_units": [],
+        "max_demand": 3,
+        "max_demand_by_resource": {
+          "并行槽": 3
+        },
+        "operation_count": 3,
+        "time_mode": "numeric",
+        "time_unit": "min",
+        "duration_unit": "min"
+      },
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H09",
+      "invocation": "conditional",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/timing_workbench.py",
+        "validate",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/conditional.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/timing_checks.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/conditional_report.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "exit_match": true,
+      "expected_status": "conditionally_feasible",
+      "expected_codes": [],
+      "expected_warnings": [
+        "MISSING_THROUGHPUT"
+      ],
+      "expected_summary": {},
+      "stdout": "{\"errors\": 0, \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/conditional_report.json\", \"status\": \"conditionally_feasible\", \"unknowns\": 0, \"warnings\": 1}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H09_conditional.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/conditional_report.json",
+      "report_exists": true,
+      "report_sha256": "a12974cbbc0ccc6f72e99406ad3b7ff3a49ab5238ced9d808b29594d810a99cc",
+      "report_status": "conditionally_feasible",
+      "finding_codes": [],
+      "warning_codes": [
+        "MISSING_THROUGHPUT"
+      ],
+      "observed_summary": {
+        "first_start": 0,
+        "last_stop": null,
+        "last_read": 5,
+        "last_required_event_end": 5,
+        "makespan": 5,
+        "operation_duration_sum": 5,
+        "late_units": [],
+        "max_demand": 1,
+        "max_demand_by_resource": {
+          "读数器": 1
+        },
+        "operation_count": 1,
+        "time_mode": "numeric",
+        "time_unit": "min",
+        "duration_unit": "min"
+      },
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H09",
+      "invocation": "overclaim",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/timing_workbench.py",
+        "validate",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/overclaim.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/timing_checks.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/overclaim_report.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "exit_match": true,
+      "expected_status": "infeasible",
+      "expected_codes": [
+        "STATUS_OVERCLAIM"
+      ],
+      "expected_warnings": [
+        "MISSING_THROUGHPUT"
+      ],
+      "expected_summary": {},
+      "stdout": "{\"errors\": 1, \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/overclaim_report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 1}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H09_overclaim.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/overclaim_report.json",
+      "report_exists": true,
+      "report_sha256": "184465a64fab92c1341bcbea10c6a1bd3ebc0c84cfe20aca2fe0dcb275869230",
+      "report_status": "infeasible",
+      "finding_codes": [
+        "STATUS_OVERCLAIM"
+      ],
+      "warning_codes": [
+        "MISSING_THROUGHPUT"
+      ],
+      "observed_summary": {
+        "first_start": 0,
+        "last_stop": null,
+        "last_read": 5,
+        "last_required_event_end": 5,
+        "makespan": 5,
+        "operation_duration_sum": 5,
+        "late_units": [],
+        "max_demand": 1,
+        "max_demand_by_resource": {
+          "读数器": 1
+        },
+        "operation_count": 1,
+        "time_mode": "numeric",
+        "time_unit": "min",
+        "duration_unit": "min"
+      },
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H10",
+      "invocation": "correct_metrics",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/timing_workbench.py",
+        "validate",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/result.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/timing_checks.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/correct_report.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "exit_match": true,
+      "expected_status": "feasible",
+      "expected_codes": [],
+      "expected_warnings": [],
+      "expected_summary": {
+        "makespan": 5,
+        "operation_duration_sum": 10,
+        "operation_count": 2
+      },
+      "stdout": "{\"errors\": 0, \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/correct_report.json\", \"status\": \"feasible\", \"unknowns\": 0, \"warnings\": 0}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H10_correct_metrics.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/correct_report.json",
+      "report_exists": true,
+      "report_sha256": "1e5cb078f8e6fbfa286ae9f59bb4854891c96a4b412b94a2342d08128df6a539",
+      "report_status": "feasible",
+      "finding_codes": [],
+      "warning_codes": [],
+      "observed_summary": {
+        "first_start": 0,
+        "last_stop": null,
+        "last_read": 5,
+        "last_required_event_end": 5,
+        "makespan": 5,
+        "operation_duration_sum": 10,
+        "late_units": [],
+        "max_demand": 2,
+        "max_demand_by_resource": {
+          "双通道": 2
+        },
+        "operation_count": 2,
+        "time_mode": "numeric",
+        "time_unit": "min",
+        "duration_unit": "min"
+      },
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    },
+    {
+      "case": "H10",
+      "invocation": "wrong_sum",
+      "command": [
+        "/opt/mamba/bin/python",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_skill_v2/timing_workbench.py",
+        "validate",
+        "--result",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/result.json",
+        "--checks",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/timing_checks_wrong_sum.json",
+        "--report",
+        "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/wrong_sum_report.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "exit_match": true,
+      "expected_status": "infeasible",
+      "expected_codes": [
+        "METRIC_MISMATCH"
+      ],
+      "expected_warnings": [],
+      "expected_summary": {
+        "makespan": 5,
+        "operation_duration_sum": 10
+      },
+      "stdout": "{\"errors\": 2, \"report\": \"/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/wrong_sum_report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}\n",
+      "stderr": "",
+      "log": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/logs/H10_wrong_sum.log",
+      "report": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/wrong_sum_report.json",
+      "report_exists": true,
+      "report_sha256": "f41db6aa38cbb7fd746377e0dbbf3733371d31ece6f68c595a12ef75632e89cb",
+      "report_status": "infeasible",
+      "finding_codes": [
+        "METRIC_MISMATCH",
+        "STATUS_OVERCLAIM"
+      ],
+      "warning_codes": [],
+      "observed_summary": {
+        "first_start": 0,
+        "last_stop": null,
+        "last_read": 5,
+        "last_required_event_end": 5,
+        "makespan": 5,
+        "operation_duration_sum": 10,
+        "late_units": [],
+        "max_demand": 2,
+        "max_demand_by_resource": {
+          "双通道": 2
+        },
+        "operation_count": 2,
+        "time_mode": "numeric",
+        "time_unit": "min",
+        "duration_unit": "min"
+      },
+      "status_match": true,
+      "codes_match": true,
+      "warnings_match": true,
+      "summary_match": true,
+      "expectation_match": true
+    }
+  ],
+  "artifact_inventory": [
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/case.json",
+      "sha256": "9a27072b46d9ad639a1e835866621ef5d2188c1f7efde3afc8f0a8ce99a6095b",
+      "bytes": 836
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/checks.json",
+      "sha256": "fd3576b5a3b44181a461a0abea0d9f636a83de74c3a71d04a41daa1a8553b272",
+      "bytes": 559
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/result.json",
+      "sha256": "79e152d780eefd379aff4dc47b2b336737d167183e93b4e299facf7d5ecd7d81",
+      "bytes": 122
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold.json",
+      "sha256": "f52f28795fa526fa89631f9307647325d3f2415aa62c67613fc518b4d5da5e8d",
+      "bytes": 119
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/scaffold_validation.json",
+      "sha256": "9aa94bad537ab0d6b999e0e10ebf34f21d85e48c0036ee2032eff49d5e82b6da",
+      "bytes": 3499
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/task.md",
+      "sha256": "f988e3cd7ee3c3923292643b4b54c7cbe4b4786c15a1529f108a563268834e24",
+      "bytes": 80
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/validation.json",
+      "sha256": "7868270fa9ff49721a16d8aabc192c0af8b707a3d9cd39bfe46180d729addb3e",
+      "bytes": 2010
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/work/input_manifest.fresh.json",
+      "sha256": "abfe553cbebf9270674407999100471c6c400e7c5efaa43c646e4ed10088994f",
+      "bytes": 1748
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/work/input_manifest.json",
+      "sha256": "8ab826f758aec5df1f72d9620dca0e1b2c4aaaf0e06d2659a0a1556ef3b570d2",
+      "bytes": 3701
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/work/input_manifest.rerun.json",
+      "sha256": "8ab826f758aec5df1f72d9620dca0e1b2c4aaaf0e06d2659a0a1556ef3b570d2",
+      "bytes": 3701
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H01_init_validate_unicode_positive/work/result.scaffold.json",
+      "sha256": "f52f28795fa526fa89631f9307647325d3f2415aa62c67613fc518b4d5da5e8d",
+      "bytes": 119
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative/case.json",
+      "sha256": "8cdce7d93c59cdf773917c82f404b008b42a93fc5706801720ab55ec0ab1c1d3",
+      "bytes": 836
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative/checks.json",
+      "sha256": "742611cdded0b83267a3288add7e7cccbdb79c58d13b8c4b667f831e0c175f60",
+      "bytes": 341
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative/result.json",
+      "sha256": "7739f9f9b37b3e641750b3988e1c0c4b2045cf1b9b3d597f8a190c68a86c910f",
+      "bytes": 122
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H02_pointer_raw_slash_negative/validation.json",
+      "sha256": "e234f2af298315aff762b5ad6edaed3847271f9968bfb7047334399cf47ccf72",
+      "bytes": 2548
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/case.json",
+      "sha256": "f8d94fe3e56b46ef4846afc42768338da670c1cb54524300bfe4e670ac8d43bf",
+      "bytes": 855
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/checks.json",
+      "sha256": "0e868d1b77f2b6be0622e75a00fab5d103692279995c9d579abad1c0fbdb6f92",
+      "bytes": 334
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/result.json",
+      "sha256": "2f431daa25321073a48173182d9e62686a7545c18c8f5bc0de71665cc0c3ee73",
+      "bytes": 142
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H03_strict_schema_negative/validation.json",
+      "sha256": "3d1cfd92b20a342f569cd906ed4549049cf7f8c1b58f064cc51e352ee93a9564",
+      "bytes": 4430
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive/case.json",
+      "sha256": "6c2ce665faf7a282885bcad6b11c6a07cdde4bc59ea6308ee327bf56972a79c2",
+      "bytes": 2438
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive/checks.json",
+      "sha256": "16a2b32c81f07f5f857e5208b3f34cab9c21aed693e0b9d350697bf5e58d607f",
+      "bytes": 562
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive/result.json",
+      "sha256": "cb898bc12d0a7d8731aec266dcae07479c5f3fa4c4d7d8a7a534256ec1d62786",
+      "bytes": 924
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H04_object_versions_positive/validation.json",
+      "sha256": "030f483a08903404b560d02348c1f8c4b060dad6ca9b1f289cf9b7f05cb0a391",
+      "bytes": 1928
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative/case.json",
+      "sha256": "6c2ce665faf7a282885bcad6b11c6a07cdde4bc59ea6308ee327bf56972a79c2",
+      "bytes": 2438
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative/checks.json",
+      "sha256": "16a2b32c81f07f5f857e5208b3f34cab9c21aed693e0b9d350697bf5e58d607f",
+      "bytes": 562
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative/result.json",
+      "sha256": "f4ac9d9a40d72648afcf66eb32336b6a5ce333bbd0120da6639ef10fa93a6ebe",
+      "bytes": 924
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H05_object_version_stale_before_negative/validation.json",
+      "sha256": "ef805f16ac164b8205ac4ca415251e60cd98721d9c4f2530a9cfae2639d582a4",
+      "bytes": 2538
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/after.json",
+      "sha256": "07e4733575b91cc7238e25e2829849f5cfa9de903149dae327279907c374d953",
+      "bytes": 157
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/before.json",
+      "sha256": "49bb6e442d49e88ab5ab4c5f6d3289968f47f629164ef542bfeef1502d4c63d7",
+      "bytes": 129
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/delta.json",
+      "sha256": "dada113b37c3142517fb770463e4757c690425cf40c9af7c9bf5634ccb8914a6",
+      "bytes": 2957
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/replay.json",
+      "sha256": "ec2ed0d91f8bf41bee7a0e02bcdf3df2b13edbf8a3a1d63d12326c386d95d59d",
+      "bytes": 1058
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/replayed.json",
+      "sha256": "07e4733575b91cc7238e25e2829849f5cfa9de903149dae327279907c374d953",
+      "bytes": 157
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/stale_before.json",
+      "sha256": "a2776310c671c25e1e4f63704d312390a8a460b4ac080cfb443ffec003f6ff28",
+      "bytes": 129
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H06_delta_replay_and_stale_negative/stale_replay.json",
+      "sha256": "94607233658ba14355d112f7018270ba1691838300416d5c1b764e074b472c51",
+      "bytes": 358
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/late.json",
+      "sha256": "47b0e5437da840d4f0ca2f35343e5981d21ba836ea9502c30823212c76cf758a",
+      "bytes": 712
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/late_report.json",
+      "sha256": "78fdfd258bbd3ca81595c35d19bb459baf028db0522b8acd964dfa13bf0e4ef0",
+      "bytes": 2727
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/on_time.json",
+      "sha256": "1dd0c9ad3973fdc2772a3d9facd25de125095ea3b2dafec8559b622a7844088e",
+      "bytes": 709
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/on_time_report.json",
+      "sha256": "5728d2f7ead0da821d17c2bb7b2859bbf6d84fab737fdf080ec9f3986d7df8f2",
+      "bytes": 1977
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H07_completion_deadline_controls/timing_checks.json",
+      "sha256": "8e8f2ac1427b2f2293e97c9d4dc10953bf91236933fb11474f95238701cdeb5e",
+      "bytes": 734
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/over_capacity.json",
+      "sha256": "99d4aac0c8e999f5c91731dbf2d197150c4b44d9f4099a6ba796cb3c726ccccd",
+      "bytes": 580
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/over_capacity_report.json",
+      "sha256": "02c3d2048798e4080ffc770791cdbd31ffb95fd12e0d11fb6eba07403ee32ca6",
+      "bytes": 2663
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/timing_checks.json",
+      "sha256": "aa6a1a0214a304418fcd774142c5d85a4318c00e67ca602e748a2994834ce101",
+      "bytes": 536
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/within_capacity.json",
+      "sha256": "284dc7bdd173c88742a5a8f936eedb189bf3832e87760e71a2627e34db39356b",
+      "bytes": 578
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H08_capacity_two_event_sweep_controls/within_capacity_report.json",
+      "sha256": "c84fdaa2d2f7676442a19c6304ee5a8a15b3347cb34c826acef55564959abf01",
+      "bytes": 1647
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/conditional.json",
+      "sha256": "694ac80e5e5178a5b9047c35ad6bae934dc1d8b51bc66eaba8a36b2998aaf794",
+      "bytes": 293
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/conditional_report.json",
+      "sha256": "a12974cbbc0ccc6f72e99406ad3b7ff3a49ab5238ced9d808b29594d810a99cc",
+      "bytes": 2307
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/overclaim.json",
+      "sha256": "8d3bf5c06cfbd9700d25bc60f5243f7f2ecee11506a10006821f8957d0c5a8e6",
+      "bytes": 290
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/overclaim_report.json",
+      "sha256": "184465a64fab92c1341bcbea10c6a1bd3ebc0c84cfe20aca2fe0dcb275869230",
+      "bytes": 2620
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H09_proposed_throughput_conditional_controls/timing_checks.json",
+      "sha256": "dfd52ae8a5ae514c983c91d2ba482c3cf1456c752088b00c9cd4a806c8331db1",
+      "bytes": 577
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/correct_report.json",
+      "sha256": "1e5cb078f8e6fbfa286ae9f59bb4854891c96a4b412b94a2342d08128df6a539",
+      "bytes": 1584
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/result.json",
+      "sha256": "ece595f738b682547a0e4967bda6ac10005607728b2138a5c5021e7c08f7be7e",
+      "bytes": 407
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/timing_checks.json",
+      "sha256": "06cc91322f0eceb36a845913c2ff2c29c79872ad3773ccf290d7d26783923013",
+      "bytes": 581
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/timing_checks_wrong_sum.json",
+      "sha256": "36ee3dcd144bb487f6c201aeed75b3c16518057bb7dabe9217917d144a9a75ec",
+      "bytes": 580
+    },
+    {
+      "path": "/bohr-workspace/user-files/boer/bohrium/experiment_plan_v2_dev/independent_holdout_v21/cases/H10_occupied_sum_vs_makespan_controls/wrong_sum_report.json",
+      "sha256": "f41db6aa38cbb7fd746377e0dbbf3733371d31ece6f68c595a12ef75632e89cb",
+      "bytes": 2559
+    }
+  ]
+}

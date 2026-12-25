@@ -1,0 +1,287 @@
+{
+  "experiments": 20,
+  "accepted": 20,
+  "candidate_seconds": 13.385599,
+  "results": [
+    {
+      "id": "E31",
+      "change": "object-valued change entries",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E31/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 1.468814
+      },
+      "report_status": "passed",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E32",
+      "change": "stale object before value rejected",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"status\": \"failed\", \"errors\": 1, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E32/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 1.428837
+      },
+      "report_status": "failed",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E33",
+      "change": "future information in historical snapshot",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E33/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 1.400857
+      },
+      "report_status": "failed",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E34",
+      "change": "duplicate JSON key rejected",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"status\": \"failed\", \"errors\": 1, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E34/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 0.358402
+      },
+      "report_status": "failed",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E35",
+      "change": "minLength and minimum enforced",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 1, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E35/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 1.385173
+      },
+      "report_status": "failed",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E36",
+      "change": "nested uniqueItems equality",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"status\": \"failed\", \"errors\": 1, \"warnings\": 1, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E36/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 1.370999
+      },
+      "report_status": "failed",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E37",
+      "change": "combinator validation",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"status\": \"failed\", \"errors\": 1, \"warnings\": 1, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E37/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 1.382707
+      },
+      "report_status": "failed",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E38",
+      "change": "unsupported schema feature fails closed in stdlib",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"stdlib\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E38/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 0.333034
+      },
+      "report_status": "failed",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E39",
+      "change": "literal slash in declarative name",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 1, \"errors_truncated\": false, \"backend\": null, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E39/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 0.332875
+      },
+      "report_status": "passed",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E40",
+      "change": "delta replay exact reconstruction",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"status\": \"completed\", \"operation_count\": 3, \"output\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E40/replayed.json\", \"after_sha256\": \"2af1a33356fecb44e618080442d5414275c2127deb9012ace46701d72b50a8ad\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E40/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 0.54892
+      },
+      "report_status": "completed",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E41",
+      "change": "retrospective annotation preserves historical hash",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"status\": \"annotated\", \"about_snapshot_id\": \"plan:v1\", \"about_sha256\": \"05ea03c4a3ef474e2276a2910f804ae49e759d1107946e8b50df38dc508abc27\", \"output\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E41/report.json\"}",
+        "stderr": "",
+        "elapsed_seconds": 0.381002
+      },
+      "report_status": null,
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E42",
+      "change": "complete per-unit timing witness",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"errors\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E42/report.json\", \"status\": \"feasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.297395
+      },
+      "report_status": "feasible",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E43",
+      "change": "early booking but late completion",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"errors\": 2, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E43/report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.294844
+      },
+      "report_status": "infeasible",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E44",
+      "change": "matched stagger order violation",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"errors\": 5, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E44/report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.413498
+      },
+      "report_status": "infeasible",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E45",
+      "change": "missing final unit stop",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"errors\": 5, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E45/report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.366939
+      },
+      "report_status": "infeasible",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E46",
+      "change": "resource capacity event sweep",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"errors\": 2, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E46/report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.346178
+      },
+      "report_status": "infeasible",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E47",
+      "change": "ISO touching intervals and dependency delays",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"errors\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E47/report.json\", \"status\": \"feasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.322935
+      },
+      "report_status": "feasible",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E48",
+      "change": "unknown throughput remains unknown",
+      "expected_returncode": 3,
+      "actual": {
+        "returncode": 3,
+        "stdout": "{\"errors\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E48/report.json\", \"status\": \"unknown\", \"unknowns\": 1, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.317109
+      },
+      "report_status": "unknown",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E49",
+      "change": "missing deadline explicitly conditional",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"errors\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E49/report.json\", \"status\": \"conditionally_feasible\", \"unknowns\": 0, \"warnings\": 2}",
+        "stderr": "",
+        "elapsed_seconds": 0.324784
+      },
+      "report_status": "conditionally_feasible",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    },
+    {
+      "id": "E50",
+      "change": "dependency delay violation",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"errors\": 2, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/advanced20-v211/E50/report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.310297
+      },
+      "report_status": "infeasible",
+      "accepted": true,
+      "reason": "expected behavior observed"
+    }
+  ]
+}

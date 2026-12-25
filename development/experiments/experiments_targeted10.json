@@ -1,0 +1,136 @@
+{
+  "experiments": 10,
+  "accepted": 10,
+  "results": [
+    {
+      "id": "E51",
+      "change": "occupied sum, elapsed makespan and count agree",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"errors\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/targeted10/E51/report.json\", \"status\": \"feasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.355643
+      },
+      "report_status": "feasible",
+      "accepted": true
+    },
+    {
+      "id": "E52",
+      "change": "occupied aggregate mismatch rejected",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"errors\": 2, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/targeted10/E52/report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.432578
+      },
+      "report_status": "infeasible",
+      "accepted": true
+    },
+    {
+      "id": "E53",
+      "change": "missing required operation rejected",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"errors\": 2, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/targeted10/E53/report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.383498
+      },
+      "report_status": "infeasible",
+      "accepted": true
+    },
+    {
+      "id": "E54",
+      "change": "inactive operation rejected",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"errors\": 2, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/targeted10/E54/report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.376993
+      },
+      "report_status": "infeasible",
+      "accepted": true
+    },
+    {
+      "id": "E55",
+      "change": "planning complete may retain conditional execution explicitly",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"errors\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/targeted10/E55/report.json\", \"status\": \"conditionally_feasible\", \"unknowns\": 0, \"warnings\": 2}",
+        "stderr": "",
+        "elapsed_seconds": 0.405776
+      },
+      "report_status": "conditionally_feasible",
+      "accepted": true
+    },
+    {
+      "id": "E56",
+      "change": "default still rejects complete as unconditional timing success",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"errors\": 1, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/targeted10/E56/report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 2}",
+        "stderr": "",
+        "elapsed_seconds": 0.357388
+      },
+      "report_status": "infeasible",
+      "accepted": true
+    },
+    {
+      "id": "E57",
+      "change": "ISO aggregate metrics",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"errors\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/targeted10/E57/report.json\", \"status\": \"feasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.378675
+      },
+      "report_status": "feasible",
+      "accepted": true
+    },
+    {
+      "id": "E58",
+      "change": "operation count mismatch rejected",
+      "expected_returncode": 2,
+      "actual": {
+        "returncode": 2,
+        "stdout": "{\"errors\": 2, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/targeted10/E58/report.json\", \"status\": \"infeasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.307154
+      },
+      "report_status": "infeasible",
+      "accepted": true
+    },
+    {
+      "id": "E59",
+      "change": "multi-witness occupied sums aggregate separately",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"errors\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/targeted10/E59/report.json\", \"status\": \"feasible\", \"unknowns\": 0, \"warnings\": 0}",
+        "stderr": "",
+        "elapsed_seconds": 0.28965
+      },
+      "report_status": "feasible",
+      "accepted": true
+    },
+    {
+      "id": "E60",
+      "change": "real Case C aggregate metrics remain reproducible",
+      "expected_returncode": 0,
+      "actual": {
+        "returncode": 0,
+        "stdout": "{\"errors\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_v2_dev/experiments/targeted10/E60/report.json\", \"status\": \"conditionally_feasible\", \"unknowns\": 0, \"warnings\": 3}",
+        "stderr": "",
+        "elapsed_seconds": 0.438104
+      },
+      "report_status": "conditionally_feasible",
+      "accepted": true
+    }
+  ]
+}

@@ -1,0 +1,806 @@
+{
+  "label": "v2.1.1-final30",
+  "experiments": 30,
+  "candidate_correct": 30,
+  "baseline_correct": 15,
+  "accepted": 30,
+  "candidate_seconds": 41.450689,
+  "results": [
+    {
+      "id": "E01",
+      "change": "exact Decimal addition",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.405141,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E01/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.264407,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E01/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E02",
+      "change": "reject binary-float-looking stale total",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.355747,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E02/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "ARITHMETIC",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.268064,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E02/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E03",
+      "change": "pack ceiling division",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.393849,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E03/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.245679,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E03/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E04",
+      "change": "reject rounded-down pack count",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.33798,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E04/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "ARITHMETIC",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.257586,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E04/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E05",
+      "change": "fixed plus variable cost",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.456105,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E05/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.274945,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E05/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E06",
+      "change": "budget equality is feasible",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.40478,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E06/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.257652,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E06/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E07",
+      "change": "one-cent budget excess fails",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.383,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E07/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "CONSTRAINT",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.235617,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E07/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E08",
+      "change": "finite-domain endpoint accepted",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.4538,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E08/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.267784,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E08/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E09",
+      "change": "in-range off-grid value rejected",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.396549,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E09/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "DOMAIN",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.309173,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E09/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E10",
+      "change": "categorical domain membership",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.398279,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E10/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.249073,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E10/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E11",
+      "change": "explicit unit conversion membership",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.428953,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E11/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.263835,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E11/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E12",
+      "change": "allowed cross-parameter tuple",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.364026,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E12/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.250645,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E12/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E13",
+      "change": "invalid cross-parameter tuple",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.401897,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E13/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "DOMAIN",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.278539,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E13/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E14",
+      "change": "decimal half-up currency rounding",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.382128,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E14/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.327695,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E14/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E15",
+      "change": "decimal ceiling rounding",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.452559,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E15/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.293373,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E15/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E16",
+      "change": "schedule interval validation",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.460901,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E16/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.314057,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E16/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E17",
+      "change": "schedule interval validation",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.375071,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E17/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "DOUBLE_BOOKING",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.282947,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E17/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E18",
+      "change": "schedule interval validation",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.467929,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E18/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "BOOKING_WINDOW",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.310488,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E18/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E19",
+      "change": "schedule interval validation",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.407963,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E19/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "INTERVAL",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.285146,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E19/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E20",
+      "change": "serialized version lineage",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.396222,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E20/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.228064,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E20/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E21",
+      "change": "serialized version lineage",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.538226,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E21/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "VERSION_ID",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.320442,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E21/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E22",
+      "change": "serialized version lineage",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.478369,
+        "stdout": "{\"status\": \"failed\", \"errors\": 3, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E22/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "STALE_CHANGE_RECORD",
+          "UNRECORDED_CHANGE",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.272309,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E22/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E23",
+      "change": "serialized version lineage",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.390193,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E23/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "UNRECORDED_CHANGE",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.246344,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E23/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E24",
+      "change": "serialized version lineage",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.375312,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E24/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "VERSION_PARENT",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.221218,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E24/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E25",
+      "change": "source excerpt and page resolve",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.410901,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E25/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.246846,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E25/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E26",
+      "change": "wrong evidence page rejected",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.475815,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E26/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "EVIDENCE_LOCATOR",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.274209,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E26/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E27",
+      "change": "source hash mismatch rejected",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.485524,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E27/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "SOURCE_HASH",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.297351,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E27/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E28",
+      "change": "success status conflicts with missing evidence",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "fail",
+      "full": {
+        "observed": "fail",
+        "returncode": 2,
+        "elapsed_seconds": 1.407224,
+        "stdout": "{\"status\": \"failed\", \"errors\": 2, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E28/full-report.json\"}",
+        "stderr": "",
+        "error_codes": [
+          "EMPTY_REQUIRED",
+          "STATUS_OVERCLAIM"
+        ]
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.286311,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E28/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E29",
+      "change": "negated prospective caveat is not a false positive",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 1.388204,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": \"jsonschema\", \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E29/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.254437,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E29/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    },
+    {
+      "id": "E30",
+      "change": "declarative nested field contract",
+      "configuration": "full semantic validator vs baseline without --checks",
+      "expected": "pass",
+      "full": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.378042,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"errors_truncated\": false, \"backend\": null, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E30/full-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "ablated": {
+        "observed": "pass",
+        "returncode": 0,
+        "elapsed_seconds": 0.25283,
+        "stdout": "{\"status\": \"passed\", \"errors\": 0, \"warnings\": 0, \"report\": \"/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/user-files/boer/bohrium/experiment_plan_dev/experiments/v2.1.1-final30/E30/ablated-report.json\"}",
+        "stderr": "",
+        "error_codes": []
+      },
+      "correct": true,
+      "accepted": true,
+      "reason": "expected boundary behavior observed"
+    }
+  ]
+}
